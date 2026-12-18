@@ -1,0 +1,49 @@
+name: MiSABoT derle
+on:
+  push:
+    branches: [main]
+    paths: ['MiSABoT/**', 'testler/**', '.github/workflows/bot.yml']
+  pull_request:
+    paths: ['MiSABoT/**', 'testler/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  derle:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Test
+        run: dotnet test testler/MiSABoT.Testler -c Release
+      - name: OCR modeli
+        shell: bash
+        run: |
+          mkdir -p MiSABoT/Kaynaklar/ocr
+          U=https://huggingface.co/monkt/paddleocr-onnx/resolve/main/languages/latin
+          curl -fsSL --retry 3 -o MiSABoT/Kaynaklar/ocr/rec.onnx "$U/rec.onnx"
+          curl -fsSL --retry 3 -o MiSABoT/Kaynaklar/ocr/dict.txt "$U/dict.txt"
+          ls -l MiSABoT/Kaynaklar/ocr
+      - name: Derle
+        run: dotnet publish MiSABoT/MiSABoT.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o out
+      - name: Ozet
+        shell: bash
+        run: |
+          cd out && ls -l && sha256sum MiSABoT.exe | cut -d' ' -f1 > MiSABoT.exe.sha256 && cat MiSABoT.exe.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MiSABoT
+          path: |
+            out/MiSABoT.exe
+            out/MiSABoT.exe.sha256
+      - name: Yayinla
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' MiSABoT/MiSABoT.csproj)
+          if gh release view "v$V" >/dev/null 2>&1; then echo "v$V zaten var"; exit 0; fi
+          gh release create "v$V" out/MiSABoT.exe out/MiSABoT.exe.sha256 --target "$GITHUB_SHA" --title "MiSABoT $V" --notes "Ekran okuyan MiSABoT. Ilk acilista yonetici izni ister; kurulum gerekmez."

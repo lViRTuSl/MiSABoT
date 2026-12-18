@@ -17,8 +17,17 @@ Sonraki Claude oturumu için. Başka bir oturum da bu depoya yazabilir: yazmadan
   - Ön analiz `Analiz.cs`: yön başına entropi, yazdırılabilir oran, uzunluk alanı tespiti, ilk bayt/boyut dağılımı, okunabilir metinler, misatest araması, etiket pencerelerinde aday boyut imzaları.
 - Derleme: `.github/workflows/kayit.yml` (windows-latest, `dotnet publish`), main'e her itmede csproj `<Version>` için `kayit-vX` release yoksa açar (etiket itme proxy'de kapalı).
 
+## Ekran okuyan bot (MiSABoT/, 18 Ara 2026)
+- Eski botun tüm özellikleri taşındı; eşleme `belgeler/OZELLIKLER.md`.
+- Yapı: `Cekirdek/` (ayar, OCR, okuma, karar, veritabanı, güncelleme, ntfy, Gemini), `Motor/` (partial `Motor`: av, beceri, dönüş, oyun yardımcısı, alan, rapor, komut), `Windows/` (P/Invoke, klavye kancası), `Arayuz/` (WinForms).
+- İşletim sistemine her temas `IPlatform` (`P.I`) üzerinden; testler sahte platformla çalışabilir.
+- Linux'ta derlenir (WindowsDesktop ref paketi HintPath), çalıştırma yalnız Windows. Testler: `dotnet test testler/MiSABoT.Testler`.
+- `.github/workflows/bot.yml`: test → OCR modelini indirip göm → tek exe → csproj `<Version>` için `vX` release yoksa açar (MiSABoT.exe + .sha256). Yeni sürüm için Version'u artır.
+- Güncelleme yalnız `^v\d+\.\d+\.\d+$` etiketlerine bakar (kayit-v* karışmaz).
+- Gerçek oyunda henüz denenmedi; ilk geri bildirimle şablon/oran ayarı gerekebilir.
+
 ## Sıradaki
-- Kullanıcının zip'i gelince `oyun.pcap` + `etiketler.csv` incelenip TASARIM'daki "Ağdan okuma" kesinleşecek.
+- Erdem'in ilk deneme geri bildirimi; sonra Iris çözücüsü ve arka planda toplanan kayıtlar.
 
 ## İlk kayıt sonucu (2026-12-18, 194 sn, 7 etiket; ham kayıt depoya KONMADI)
 - Ana oyun bağlantısı **UDP** (sunucu portu 10803), **şifresiz**: sohbete yazılan `misatest` giden pakette byte hizalı, uzunluk önekli (`08 6d69...`) açıkça göründü.
