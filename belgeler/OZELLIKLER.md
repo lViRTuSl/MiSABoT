@@ -81,7 +81,8 @@ Ağ trafiği (Iris) okuma bu sürümde yok; sonraki aşama.
 
 ## Alan ve mini harita (2.4.1)
 - Mini harita kutusu eski botun yöntemiyle bulunur: ayar/boyut/M simgeleri birkaç ölçekte aday olarak aranır, geometrisi tutan üçlü seçilir. Yeni yer/boy ancak 10 sn sonra tekrar görülünce kabul edilir.
-- En büyüğe getirme eski bot gibi sol tıkla döngüyle yapılır (önce en küçük, sonra büyüt; başa dönerse bir öncekine).
+- En büyüğe getirme eski bot gibi sol tıkla döngüyle yapılır (önce en küçük, sonra büyüt; başa dönerse bir öncekine). 2.4.2: küçülmeden hemen önceki boy en büyük sayılır, kayıtlı boya güvenilmez.
+- 2.4.2: oturum kaydındaki "Value must be set" hatası (seviye okunmadan açılış) giderildi.
 - Alan ölçümü 9 parçalı eşleştirmeyle (en az 2 parça uyuşmalı); sapma birimi mini harita yarı boyunun yüzdesi (eski botla aynı).
 - Dönüş kuralları eski botla aynı: dışarıda ≥2 sn ve dövüş yok; boşta süresi son öldürme/hasar/dönüşten sayılır; sıkışma yalnız hareketsizken.
 - Teşhise alan_olcum.txt, ornekler/alan_* (dönüş anı) ve ornekler/mini_* (tanıma bölgesi + simge adayları) eklenir.

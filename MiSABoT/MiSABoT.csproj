@@ -10,7 +10,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <RootNamespace>MiSABoT</RootNamespace>
     <AssemblyName>MiSABoT</AssemblyName>
-    <Version>2.4.1</Version>
+    <Version>2.4.2</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon Condition="Exists('Kaynaklar\simge.ico')">Kaynaklar\simge.ico</ApplicationIcon>
     <InvariantGlobalization>false</InvariantGlobalization>

@@ -37,8 +37,9 @@ public class SahteEkranTesti
         }
         public bool TusBasili(int vk) => false;
         public (int x, int y) Fare() => (0, 0);
-        public void FareMutlak(double x, double y) { }
-        public void FareDugme(bool sag, bool yukari) { }
+        double fx, fy; public Action<double, double, bool> TikOlay;
+        public void FareMutlak(double x, double y) { fx = x; fy = y; }
+        public void FareDugme(bool sag, bool yukari) { if (!yukari) TikOlay?.Invoke(fx, fy, sag); }
         public void ImlecKoy(int x, int y) { }
         public void TusGonder(IList<int> vk, bool yukari) { if (!yukari) foreach (var v in vk) Basilan.Enqueue(v); }
         public bool EkranGorunur(IEnumerable<Dikdortgen> bolgeler) => true;
@@ -108,6 +109,49 @@ public class SahteEkranTesti
             var l = o.Basilan.ToList(); int z = Tuslar.Vkler("z").First(), e = Tuslar.Vkler("e").First();
             Assert.InRange(l.Count(x => x == z), 2, 5); // 1 sn aralıkla
             Assert.DoesNotContain(e, l);                // "hedef varken" koşullu tuş, hedef yokken basılmaz
+        }
+        finally { Bitir(); }
+    }
+
+    /// <summary>Mini harita: simgeler 1,25 ölçekte de bulunur; boyut düğmesi (sol tık döngüsü) ortadan başlayınca en büyükte durur.</summary>
+    [Fact]
+    public void MiniHaritaBulunurVeEnBuyugeGelir()
+    {
+        var (o, m) = Kur(true, true, "mini");
+        try
+        {
+            var a = Ayarlar.A; a.Alan.Aktif = false; a.Alan.MiniEnBuyuk = false; a.Alan.MiniBoyut = null;
+            const System.Reflection.BindingFlags BF = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            var rnd = new Random(5); int sag = 1259, ust = 40;
+            void Ciz(int w, int h, double olc)
+            {
+                int sol = sag - w + 1, alt = ust + h - 1;
+                lock (o.Ekran)
+                {
+                    for (int y = 0; y < 440; y++) for (int x = 660; x < 1280; x++) o.Ekran.Koy(x, y, 22, 20, 18);
+                    for (int y = ust; y <= alt; y++) for (int x = sol; x <= sag; x++) { byte v = (byte)(70 + ((x / 7 + y / 5) % 3) * 25 + rnd.Next(10)); o.Ekran.Koy(x, y, v, (byte)(v + 10), v); }
+                    foreach (var (ad, sx, sy) in new[] { ("mini_ayar", sag - 21 * olc, alt - 19 * olc), ("mini_boyut", sol - 2 * olc, alt - 12 * olc), ("mini_m", sag - 18 * olc, (double)ust) })
+                    {
+                        var t = Sablon.Al(ad); if (Math.Abs(olc - 1) > 1e-6) t = t.Olcekle(olc);
+                        for (int y = 0; y < t.Y; y++) for (int x = 0; x < t.G; x++) { byte v = t.P[y * t.G + x]; o.Ekran.Koy((int)Math.Round(sx) + x, (int)Math.Round(sy) + y, v, v, v); }
+                    }
+                }
+            }
+            Assert.True(Bekle(() => D.Rect != null && D.Oyunda, 15), "Oyun algılanmadı");
+            var bul = typeof(Motor).GetMethod("MiniKutuBul", BF)!;
+            Ciz(370, 285, 1.25);
+            var b = (Dikdortgen?)bul.Invoke(m, null);
+            Assert.True(b != null, "1,25 ölçekte bulunamadı"); Assert.InRange(b.Value.W, 366, 374); Assert.InRange(b.Value.H, 281, 289); Assert.InRange(b.Value.X, sag - 372, sag - 366);
+
+            var boylar = new[] { (220, 169), (300, 231), (370, 285) }; int i = 1, tik = 0;
+            o.TikOlay = (x, y, s) =>
+            {
+                var (w, h) = boylar[i]; int sol = sag - w + 1, alt = ust + h - 1;
+                if (!s && Math.Abs(x - (sol + 6)) < 8 && Math.Abs(y - (alt - 5)) < 8) { tik++; i = (i + 1) % boylar.Length; Ciz(boylar[i].Item1, boylar[i].Item2, 1); }
+            };
+            Ciz(300, 231, 1);
+            Assert.True((bool)typeof(Motor).GetMethod("MiniEnBuyuk", BF)!.Invoke(m, null), "En büyüğe getirilemedi");
+            Assert.Equal(2, i); Assert.InRange(a.Alan.MiniBoyut[0], 366, 374); Assert.True(a.Alan.MiniEnBuyuk); Assert.InRange(tik, 3, 5);
         }
         finally { Bitir(); }
     }

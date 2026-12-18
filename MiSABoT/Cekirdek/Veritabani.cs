@@ -77,7 +77,7 @@ CREATE TABLE IF NOT EXISTS ocr_test(t REAL, alan TEXT, metin TEXT, guven REAL, d
     {
         using var c = Ac(); using var cmd = c.CreateCommand();
         cmd.CommandText = "INSERT INTO oturum(bas,bit,surum,sv0,tp0,oldurme,arac_sn) VALUES($a,$a,$s,$v,$t,0,0); SELECT last_insert_rowid()";
-        cmd.Parameters.AddWithValue("$a", Zaman.Simdi); cmd.Parameters.AddWithValue("$s", surum); cmd.Parameters.AddWithValue("$v", D.Seviye); cmd.Parameters.AddWithValue("$t", D.Tp);
+        cmd.Parameters.AddWithValue("$a", Zaman.Simdi); cmd.Parameters.AddWithValue("$s", (object)surum ?? DBNull.Value); cmd.Parameters.AddWithValue("$v", (object)D.Seviye ?? DBNull.Value); cmd.Parameters.AddWithValue("$t", (object)D.Tp ?? DBNull.Value);
         OturumId = (long)cmd.ExecuteScalar();
     }
     public static void OturumGuncelle() => Yaz("UPDATE oturum SET bit=$0, sv1=$1, tp1=$2, oldurme=$3, arac_sn=$4, sv0=COALESCE(NULLIF(sv0,0),$1) WHERE id=$5", Zaman.Simdi, D.Seviye, D.Tp, D.Oldurme, D.AracSn, OturumId);

@@ -183,17 +183,16 @@ public partial class Motor
     /// 1) küçülme görülene dek tıkla (en küçük), 2) büyümeyi doğrulayarak ilerle; bilinen en büyüğe varınca ya da başa dönünce dur.</summary>
     bool MiniEnBuyuk()
     {
-        int say = 0; const int EN_COK = 16; int? bilinen = a.Alan.MiniEnBuyuk && a.Alan.MiniBoyut != null ? a.Alan.MiniBoyut[0] : null;
+        // kayıtlı boy eski (hatalı) tanımadan kalmış olabilir: güvenilmez, döngüden ölçülür
+        int say = 0; const int EN_COK = 16; int? bilinen = null;
         bool Yakin(int x, int y) => Math.Abs(x - y) <= 8;
         Dikdortgen? Tikla(Dikdortgen k) { P.Tikla(k.X + 6 * miniOlcek, k.Y + k.H - 5 * miniOlcek); say++; Zaman.Uyu(0.9); return MiniBolge(true); }
-        var b = MiniBolge(true); if (b == null) return false; int onceki = b.Value.W; Dikdortgen? sonuc = null;
-        if (bilinen is int bl && Yakin(b.Value.W, bl)) sonuc = b;
-        while (sonuc == null && say < EN_COK)                           // 1) en küçüğe in
+        var b = MiniBolge(true); if (b == null) return false; int onceki = b.Value.W; Dikdortgen? sonuc = null; bool buyudu = false;
+        while (sonuc == null && say < EN_COK)                           // 1) en küçüğe in; küçülmeden hemen önce büyüdüyse o boy en büyüktür
         {
             var k2 = Tikla(b.Value); if (k2 == null) { b = null; break; }
-            bool kucul = k2.Value.W < b.Value.W - 8; b = k2;
-            if (kucul) break;
-            if (bilinen is int bl2 && Yakin(b.Value.W, bl2)) sonuc = b;
+            if (k2.Value.W < b.Value.W - 8) { if (buyudu) bilinen = b.Value.W; b = k2; break; }
+            buyudu = k2.Value.W > b.Value.W + 8; b = k2;
         }
         int artis = 0;
         while (sonuc == null && b != null && say < EN_COK)               // 2) en küçükten büyüt
