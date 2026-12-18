@@ -39,6 +39,17 @@ public partial class Motor
         a.Rotasyon.Beceriler = r.Beceriler.ToList(); a.Profil = ad; Ayarlar.Kaydet(); return $"Profil: {ad}";
     }
 
+    /// <summary>Bilgi kutusu hücresi: üst satır etiket (Bekleme, Hedef, Hasar…), alt satır değer. Satır bulunamazsa yarılardan okunur.</summary>
+    static (string, string)? HucreOku(Goruntu g)
+    {
+        if (g == null) return null;
+        var sat = Ocr.Oku(g, 2, true).Select(s => s.Metin).Where(s => s.Length > 0).ToList();
+        if (sat.Count >= 2) return (sat[0], string.Join(" ", sat.Skip(1)));
+        int y2 = g.Y / 2; var et = Ocr.SatirOku(g.Kirp(0, 0, g.G, y2).Olcekle(2)).metin; var de = Ocr.SatirOku(g.Kirp(0, y2, g.G, g.Y - y2).Olcekle(2)).metin;
+        if (et.Length > 0 && de.Length > 0) return (et, de);
+        return sat.Count == 1 ? (sat[0], "") : et.Length > 0 ? (et, "") : null;
+    }
+
     static Goruntu Beyaz(Goruntu g)
     {
         var o = new Goruntu(g.G, g.Y);
@@ -85,17 +96,16 @@ public partial class Motor
             if (string.IsNullOrEmpty(ad) || ad == onceki) { uyari.Add($"{i + 1}. kart okunamadı"); continue; }
             onceki = ad;
             var hucre = new List<(string, string)>();
-            foreach (var h in BS_HUCRE)
-            {
-                var sat = Ocr.Oku(Kirp(h[0], h[1], h[0] + 180, h[1] + 40), 2).Select(s => s.Metin).Where(s => s.Length > 0).ToList();
-                if (sat.Count > 0) hucre.Add((sat[0], string.Join(" ", sat.Skip(1))));
-            }
+            foreach (var h in BS_HUCRE) { var c = HucreOku(Kirp(h[0], h[1], h[0] + 180, h[1] + 40)); if (c != null) hucre.Add(c.Value); }
             var kad = Ocr.Metin(Kirp(x - 60, 853, x + 60, 872), 2);
             var b = Karar.BeceriAyristir(hucre, Metin.AdBirlestir(ad, kad), Ocr.Metin(Kirp(305, 586, 1170, 605), 2), Ocr.Metin(Kirp(305, 660, 1170, 682), 2));
+            if (!Karar.BilgiOkundu(hucre)) { b = b with { Tur = "bilinmiyor" }; uyari.Add($"{b.Ad}: bilgi kutusu okunamadı (bara konmadı)"); }
             if (b.Bekleme == null && b.Tur != "kapali") uyari.Add($"{b.Ad}: bekleme süresi okunamadı (3 sn yazıldı)");
             kartlar.Add(b); kartNo.Add(i); simge.Add(ikon);
         }
         if (kartlar.Count == 0) { P.TusBir("v"); return (null, "Hiç beceri okunamadı. " + string.Join("; ", uyari)); }
+        if (kartlar.Count(b => b.Tur == "bilinmiyor") * 2 >= kartlar.Count)
+        { P.TusBir("v"); return (null, "Beceri bilgi kutusu okunamadı (bekleme, hedef, hasar). Tablo ve bar değişmedi. Oyunu 1920×1080 ya da pencerede net yazıyla deneyin."); }
         Goruntu YuvaImg(string k) => Kirp(Karar.YUVA[k] * 1920 - 28, Karar.YUVA_Y * 1080 - 30, Karar.YUVA[k] * 1920 + 28, Karar.YUVA_Y * 1080 + 26);
         var surukle = new List<string>(); var tusOf = new Dictionary<int, string>();
         foreach (var (i, k) in Karar.YuvaPlani(kartlar))
@@ -121,7 +131,7 @@ public partial class Motor
             if (kartlar[i].Tur == "hedefli" && tusOf.TryGetValue(i, out var t) && !"1234".Contains(t)) uyari.Add($"{kartlar[i].Ad} hedefli ama {t} yuvasında (1-4 dolu)");
             if (!tusOf.ContainsKey(i)) uyari.Add($"{kartlar[i].Ad} barda yok ve boş yuva bulunamadı (tuşsuz)");
         }
-        int TurS(string t) => t == "hedefli" ? 0 : t == "alan" ? 1 : 2;
+        int TurS(string t) => t == "hedefli" ? 0 : t == "alan" ? 1 : t == "kapali" ? 2 : 3;
         var sira = Enumerable.Range(0, kartlar.Count).OrderBy(i => TurS(kartlar[i].Tur)).ThenBy(i => tusOf.TryGetValue(i, out var k) ? Array.IndexOf(Karar.BECERI_YUVALAR, k) : 99).ThenBy(i => i);
         var satir = sira.Select(i => Karar.BeceriSatiri(kartlar[i], tusOf.GetValueOrDefault(i))).ToList();
         int hd = kartlar.Count(b => b.Tur == "hedefli"), al = kartlar.Count(b => b.Tur == "alan"), kp = kartlar.Count(b => b.Tur == "kapali");

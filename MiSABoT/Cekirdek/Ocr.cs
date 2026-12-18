@@ -111,11 +111,14 @@ public static class Ocr
     }
 
     /// <summary>Yazı satırlarını yatay izdüşümle bulur: her satırda arka plandan belirgin ayrışan piksel oranı.</summary>
-    public static List<(int y, int h)> Satirlar(Goruntu g, int enAzH = 6)
+    /// <param name="uyarla">Eşik sabit 55 yerine kırpıntının kendi karşıtlığından (soluk/altın yazı, koyu yarı saydam zemin için).</param>
+    public static List<(int y, int h)> Satirlar(Goruntu g, int enAzH = 6, bool uyarla = false)
     {
         var gri = g.Gri(); int W = gri.G, Hh = gri.Y; var sira = gri.P.OrderBy(x => x).ToArray(); int arka = sira[sira.Length / 2];
+        int esik = 55;
+        if (uyarla) { var fark = gri.P.Select(x => Math.Abs(x - arka)).OrderBy(x => x).ToArray(); esik = (int)Uyum.Clamp(fark[(int)(fark.Length * 0.99)] * 0.45, 18, 55); }
         var mur = new double[Hh];
-        for (int y = 0; y < Hh; y++) { int c = 0; for (int x = 0; x < W; x++) if (Math.Abs(gri.P[y * W + x] - arka) > 55) c++; mur[y] = (double)c / W; }
+        for (int y = 0; y < Hh; y++) { int c = 0; for (int x = 0; x < W; x++) if (Math.Abs(gri.P[y * W + x] - arka) > esik) c++; mur[y] = (double)c / W; }
         var l = new List<(int, int)>(); int bas = -1, bosluk = 0;
         for (int y = 0; y <= Hh; y++)
         {
@@ -131,12 +134,12 @@ public static class Ocr
         return l;
     }
     /// <summary>Çok satırlı kırpıntı: satırlara böler ve okur. Küçük yazılar büyütülür.</summary>
-    public static List<Satir> Oku(Goruntu g, double buyut = 1)
+    public static List<Satir> Oku(Goruntu g, double buyut = 1, bool uyarla = false)
     {
         var l = new List<Satir>(); if (g == null || oturum == null) return l;
         if (buyut != 1) g = g.Olcekle(buyut);
         var t0 = Zaman.Simdi;
-        foreach (var (y, h) in Satirlar(g, (int)(6 * buyut)))
+        foreach (var (y, h) in Satirlar(g, (int)(6 * buyut), uyarla))
         {
             var (m, gv) = SatirOku(g.Kirp(0, y, g.G, h)); if (m.Length > 0) l.Add(new Satir(m, gv, (int)(y / buyut), (int)(h / buyut)));
         }

@@ -23,8 +23,10 @@ public static class Program
         if (args.Length >= 2 && args[0] == "--onizleme") { Arayuz.AnaForm.Onizle(args[1], args.Length > 2 ? float.Parse(args[2], System.Globalization.CultureInfo.InvariantCulture) : 1f); return; }
         bool devamli = args.Contains("--guncellendi") || args.Contains("--yeniden") || args.Contains("--geri");
         using var mx = new Mutex(true, "Global\\MiSABoT", out bool ilk);
-        if (!ilk && !(devamli && mx.WaitOne(20000)))
-        {
+        if (!ilk && devamli) { try { ilk = mx.WaitOne(20000); } catch (AbandonedMutexException) { ilk = true; } }
+        if (!ilk)
+        {   // Otomatik başlatmada (bekçi/güncelleme) ileti gösterme; yalnız elle ikinci kez açılınca bir kez söyle.
+            if (devamli) return;
             MessageBox.Show("MiSABoT zaten çalışıyor (saat yanındaki simgeye bakın).", "MiSABoT", MessageBoxButtons.OK, MessageBoxIcon.Information); return;
         }
         

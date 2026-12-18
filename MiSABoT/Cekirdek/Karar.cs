@@ -149,9 +149,12 @@ public static class Karar
         string tur = !hasar || (gor && hedef != true) ? "kapali" : hedef == true || (hedef == null && alan == false) ? "hedefli" : "alan";
         return new BeceriBilgi(Metin.AdDuzelt(ad), bek, haz, hedef, alan, hasar, yakin, menzil, gor, uzak, tur);
     }
+    /// <summary>Bilgi kutusundan en az bir bilinen etiket (Bekleme/Hazırlık/Hedef/Alan/Hasar/Menzil) okundu mu? Okunmadıysa beceri "pasif" sayılmaz, "bilinmiyor" olur.</summary>
+    public static bool BilgiOkundu(IEnumerable<(string et, string de)> hucreler) =>
+        hucreler.Any(h => new[] { "BEKLEME", "HAZIR", "HEDEF", "ALAN", "HASAR", "MENZIL" }.Any(Metin.TrSade(h.et ?? "").StartsWith));
     public static Beceri BeceriSatiri(BeceriBilgi b, string tus)
     {
-        bool kapali = b.Tur == "kapali";
+        bool kapali = b.Tur != "hedefli" && b.Tur != "alan";
         return new Beceri
         {
             Aktif = !kapali, Ad = string.IsNullOrEmpty(b.Ad) ? "Beceri" : b.Ad, Tus = tus ?? "",

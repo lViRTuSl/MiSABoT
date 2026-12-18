@@ -32,3 +32,46 @@ Eski bot (lViRTuSl/MisaYardimci, Python) ve Android uygulamasındaki her özelli
 | — (yeni) | Gemini'ye sor (anahtar yalnız ayarda) | Cekirdek/Gemini.cs |
 
 Ağ trafiği (Iris) okuma bu sürümde yok; sonraki aşama.
+
+## Eski botun kuralları (misa_yardimci.py + DEVIR_NOTU, 17–18 Ara; MiSABoT'ta aynen)
+
+### Beceri öğrenme (V sayfası)
+- Her şey V sayfasından okunur; ad/sınıf listesi yok (yeni beceriler ve diğer sınıflar aynı kuralla). AKTİF sekmesi, en çok 7 kart (x = 370 + 121,5·i, y = 826; 1920×1080'e göre, pencereye oranlanır). Simge doygunluğu < 40 = kart yok.
+- Bilgi kutusundaki 8 hücre ETİKETE göre okunur (sıra beceriye göre değişir; ör. Hançer Girdabı'nda Hedef satırı yok): Bekleme, Hazırlık, Hedef, Alan, Hasar, Menzil.
+- Tür:
+  - **hedefli**: "Hasar" var ve Hedef "Gerekli" (ya da Hedef yok, Alan "Tek hedef").
+  - **alan**: "Hasar" var, Hedef "Gerektirmez" ya da Alan "Alan hasarı".
+  - **pasif (kapalı)**: "Hasar" yok, ya da ad/etiket/açıklamada görünmez·kaybol·gizlen·saklan geçiyor ve hedef gerektirmiyor. Hedefli + hasarlı ışınlanma (Geri Adım: "gözden kaybol, arkasında belir, sapla") hedefli sayılır.
+  - **bilinmiyor** (MiSABoT ek güvenliği): bilgi kutusundan hiçbir etiket okunamadıysa pasif SAYILMAZ; bara konmaz, uyarı verilir. Kartların yarısı ya da fazlası okunamazsa tablo ve bar hiç değişmez.
+- Yuvalar (bar her öğrenmede baştan kurulur, dolu olsa da):
+  - hedefliler kart sırasıyla **1-2-3-4** (taşarsa 5, F1, F2),
+  - alanlar kalanlardan **4-5-F1-F2** (taşarsa 3, 2, 1),
+  - pasifler **F3 → F2 → F1** (sonra 5…1); hedefli/alan F3'e konmaz.
+  - **F4 = MP iksiri, F5 = HP iksiri**, beceri konmaz.
+- Sürükleme kartın V sayfasındaki gerçek sırasından tutar (okunamayan kart atlanınca kayma olmaz); bırakınca simge eşleşmesi ≥ 0,72 ile doğrulanır, tutmazsa bir kez yavaş sürüklenir, yine tutmazsa tuş yazılmaz + uyarı.
+- Tabloya: basma aralığı = bekleme / 3 (en az 1 sn, okunamazsa 3 sn), hazırlama = hazırlık + 0,3 (en çok 3). Pasifler tuşuyla ama kapalı (⛔) girer, kullanıcı açabilir.
+- Hedefli: mesafe 0, "yalnız dövüşte" işaretsiz (Z/R zaten hedefe yürür). Yakın alan: yalnız dövüşte. Uzak (menzil > 3 m ya da etikette uzak/büyü/menzil/ok): mesafe = menzil, dövüş şartı yok.
+- Öğrenme sırasında bot durur, F9 durdurur; sonuç "Otomatik" profiline yazılır, eski liste "Kendi ayarım"da saklanır.
+
+### Rotasyon
+- Sıradaki beceriden başlanır (1,2,3,4,5,F1,F2,1,…); kapalı, tuşu geçersiz ya da hedef türü uymayan atlanır.
+- Yakın alan (dövüş) becerisi: hedef ≤ 2 m ise her zaman; hedefin canı < %99,5 ve ≤ 3 m ise bas; mesafe okunamazsa yalnız can azaldıysa.
+- Diğerleri: mesafe sınırı > 0 ve hedef daha uzaksa basılmaz ("yaklaşılıyor"); mesafe okunamazsa engellenmez.
+- HP, rotasyonun "en az HP" değerinin altındaysa beceri basılmaz (pot eşiği becerileri durdurmaz). Oyuncu hedefe saldırma kapalıysa oyuncuya beceri yok.
+- Tuş kuyruğu önceliği: alan dönüşü > pot > hedef > sürekli > beceri. Kuyruğa girmeyen basış sayılmaz.
+
+### Pot
+- Kaynak önce bar üstündeki sayılar (1,5 sn tazeyse); yoksa renk. Renk düşüşünde kısa titremeye basılmaz: genişlik doğruysa 0,6 sn, değilse 1,2 sn bekler, potu asla kesmez.
+
+### Hedef ve sürekli tuşlar
+- Z ile hedef seçilir (R yaklaşıp vurur, düz vuruş yok); can azalmazsa TAB. Hedef paneli okunamazsa körlemesine kip (Z sonrası beceriler).
+- "En uzak hedef" (0 = sınırsız) yalnız taze ve dokunulmamış (can ≥ %99) hedefe uygulanır; alan sınırına yaklaşınca ≤ 15 m.
+- Sürekli tuşlar insan gibi küçük sapmayla basılır; makro halkası dönüyorsa tekrar basılmaz. Uzak hedefe R ile yürünmez.
+- Portal: açık = hep saldır, kapalı = hep TAB, otomatik = portal HP'si 30 sn'de %10 düşmüyorsa 5 dk kapat; atlama serisi Z R TAB TAB ×2.
+
+### Alan, köy, binek
+- Alan dışına çıkınca merkeze döner; vurulan hedef (can < %99) en çok 20 sn bitirilir. Ani büyük sıçrama tek ölçümle kabul edilmez.
+- Merkeze dönüş av gerçekten durduysa: 3 takılma + 30 sn kıpırdamama (sıkışma), 8 uzak hedef + 120 sn boş, ya da 180 sn av yok.
+- Yeniden bağlandıktan sonra merkeze zorla dönülmez, doğrudan saldırılır.
+- Binekteyken beceriler pasifse H ile inilir; 2 basışta inilemezse 20 sn sonra yeniden. Oyunun yardımcısı çalışırken binek ve alan bizim işimiz değil.
+- Köye düşünce: kapalı / durdur / alana dön (kayıtlı merkeze koş).

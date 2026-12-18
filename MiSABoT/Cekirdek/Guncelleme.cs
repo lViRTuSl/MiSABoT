@@ -100,7 +100,12 @@ public static class Guncelleme
 /// güncellemeden sonra yeni sürüm 90 sn içinde "sağlıklı" yazmazsa eski sürüme döner ve telefona bildirir.</summary>
 public static class Bekci
 {
-    public static string Klasor => Path.Combine(Path.GetDirectoryName(Guncelleme.Exe)!, "bekci");
+    static string kok;
+    /// <summary>Kalp dosyasının klasörü. Bekçi kopyası bekci/ içinden çalıştığı için ana exe'ye göre ayarlanır (yoksa bekci/bekci okunurdu).</summary>
+    public static string Klasor => kok ?? Path.Combine(Path.GetDirectoryName(Guncelleme.Exe)!, "bekci");
+    public static void AnaExe(string exe) => kok = Path.Combine(Path.GetDirectoryName(exe)!, "bekci");
+    /// <summary>Ana MiSABoT açık mı (tek örnek kilidi var mı)?</summary>
+    public static bool AnaAcik() { try { using var m = Mutex.OpenExisting("Global\\MiSABoT"); return true; } catch { return false; } }
     static string KalpDosya => Path.Combine(Klasor, "kalp.json");
     public record KalpBilgi(int Pid, double T, bool Saglikli, string Cikis, int YeniPid, string Surum);
     static bool saglikli;
@@ -123,7 +128,8 @@ public static class Bekci
         {
             Directory.CreateDirectory(Klasor); var kopya = Path.Combine(Klasor, "MiSABoT.exe");
             using var m = new Mutex(false, "Global\\MiSABoT-bekci", out _);
-            bool calisiyor = !m.WaitOne(0); if (!calisiyor) m.ReleaseMutex();
+            bool calisiyor; try { calisiyor = !m.WaitOne(0); } catch (AbandonedMutexException) { calisiyor = false; }
+            if (!calisiyor) m.ReleaseMutex();
             if (calisiyor) return;
             if (!File.Exists(kopya) || new FileInfo(kopya).Length != new FileInfo(Guncelleme.Exe).Length) File.Copy(Guncelleme.Exe, kopya, true);
             Process.Start(new ProcessStartInfo(kopya, $"--bekci {Uyum.Pid} \"{Guncelleme.Exe}\"") { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = Klasor });
@@ -138,13 +144,16 @@ public static class Bekci
     /// <summary>Bekçi süreci döngüsü.</summary>
     public static void Calis(int pid, string exe)
     {
+        AnaExe(exe);
         using var m = new Mutex(false, "Global\\MiSABoT-bekci", out _);
-        if (!m.WaitOne(0)) return;
-        var yeniden = new List<double>(); double izBas = Zaman.Unix; bool guncellemeIzle = false;
+        try { if (!m.WaitOne(0)) return; } catch (AbandonedMutexException) { }
+        var yeniden = new List<double>(); double izBas = Zaman.Unix; bool guncellemeIzle = false; double onceki = Zaman.Unix;
         while (true)
         {
             Thread.Sleep(3000);
             var k = Oku(); var t = Zaman.Unix;
+            if (t - onceki > 15) izBas = t; // bilgisayar uykudan döndü: kalbi bayat sayıp sağlıklı botu öldürme
+            onceki = t;
             if (Yasiyor(pid))
             {
                 if (guncellemeIzle && k != null && k.Pid == pid && k.Saglikli) { guncellemeIzle = false; Gunluk.Yaz("Bekçi: yeni sürüm sağlıklı"); }
@@ -156,6 +165,11 @@ public static class Bekci
                 continue;
             }
             if (k?.Cikis == "normal") return;
+            if (AnaAcik())
+            {   // Başka bir MiSABoT zaten açık (elle açıldı ya da kendisi yeniden başladı): ikinciyi başlatma, onu izle.
+                Thread.Sleep(5000); var k2 = Oku(); if (k2 != null && k2.Pid != pid && Yasiyor(k2.Pid)) { pid = k2.Pid; izBas = Zaman.Unix; guncellemeIzle = false; continue; }
+                if (!Yasiyor(pid) && AnaAcik()) return; continue;
+            }
             if (k?.Cikis == "yeniden") { Thread.Sleep(1500); pid = Calistir(exe, "--yeniden"); izBas = Zaman.Unix; if (pid == 0) return; continue; }
             if (k?.Cikis == "guncelleme")
             {
