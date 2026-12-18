@@ -156,6 +156,7 @@ public static class Bekci
                 continue;
             }
             if (k?.Cikis == "normal") return;
+            if (k?.Cikis == "yeniden") { Thread.Sleep(1500); pid = Calistir(exe, "--yeniden"); izBas = Zaman.Unix; if (pid == 0) return; continue; }
             if (k?.Cikis == "guncelleme")
             {
                 if (k.YeniPid > 0 && Yasiyor(k.YeniPid)) { pid = k.YeniPid; guncellemeIzle = true; izBas = t; continue; }

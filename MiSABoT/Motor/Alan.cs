@@ -198,7 +198,7 @@ public partial class Motor
     }
 
     // ---------- alan öğretme (3 adım, F12) ----------
-    void AlanOgretBaslat()
+    public void AlanOgretBaslat()
     {
         if (D.AlanOgret > 0) { D.AlanOgret = 0; Gunluk.Yaz("Alan öğretme iptal"); return; }
         if (D.Rect == null) return;
