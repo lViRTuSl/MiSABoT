@@ -22,8 +22,11 @@ jobs:
           name: MisaKayit
           path: out/MisaKayit.exe
       - name: Yayinla
-        if: startsWith(github.ref, 'refs/tags/kayit-v')
+        if: github.ref == 'refs/heads/main'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${GITHUB_REF_NAME}" out/MisaKayit.exe --title "MisaKayit ${GITHUB_REF_NAME#kayit-}" --notes "Pasif ag kaydi + on analiz araci. Npcap gerekir."
+        run: |
+          V=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' arac/MisaKayit/MisaKayit.csproj)
+          if gh release view "kayit-v$V" >/dev/null 2>&1; then echo "kayit-v$V zaten var"; exit 0; fi
+          gh release create "kayit-v$V" out/MisaKayit.exe --target "$GITHUB_SHA" --title "MisaKayit $V" --notes "Pasif ag kaydi + on analiz araci. Npcap gerekir."
