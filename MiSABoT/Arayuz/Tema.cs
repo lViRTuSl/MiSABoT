@@ -33,7 +33,7 @@ static class Tema
     /// <summary>Etiketi kabın genişliğine göre satıra kaydırır (sabit genişlik yerine).</summary>
     public static T Sar<T>(T l, Control kap, int pay = 0) where T : Label
     {
-        l.AutoSize = true; void Ayar() => l.MaximumSize = new Size(Math.Max(100, kap.ClientSize.Width - kap.Padding.Horizontal - S(pay)), 0);
+        l.AutoSize = true; void Ayar() => l.MaximumSize = new Size(Math.Max(40, kap.ClientSize.Width - kap.Padding.Horizontal - l.Margin.Horizontal - S(pay)), 0);
         kap.Resize += (_, _) => Ayar(); Ayar(); return l;
     }
     static Padding P(Padding p) => new(S(p.Left), S(p.Top), S(p.Right), S(p.Bottom));
@@ -240,7 +240,8 @@ sealed class Secici : Control
         {
             var r = new RectangleF(k + i * w, k, w, Height - 2 * k - 1);
             if (i == sec) Tema.Doldur(g, Tema.Vurgu, r, Tema.S(6f)); else if (i == ust) Tema.Doldur(g, Tema.Ac(Tema.Kart2, 12), r, Tema.S(6f));
-            TextRenderer.DrawText(g, l[i].ad, Font, Rectangle.Round(r), i == sec ? Color.White : Tema.Soluk, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+            var f = TextRenderer.MeasureText(l[i].ad, Font).Width > r.Width - 6 ? Tema.FKucuk : Font;
+            TextRenderer.DrawText(g, l[i].ad, f, Rectangle.Round(r), i == sec ? Color.White : Tema.Soluk, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
         }
     }
 }

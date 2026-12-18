@@ -36,7 +36,6 @@ jobs:
         shell: pwsh
         continue-on-error: true
         run: |
-          try { Set-DisplayResolution -Width 2560 -Height 1600 -Force } catch { Write-Host "Cozunurluk degismedi: $_" }
           foreach ($o in '1', '1.25', '1.5') {
             $p = Start-Process -FilePath out/MiSABoT.exe -ArgumentList '--onizleme', "$PWD/onizleme", $o -PassThru
             if (-not $p.WaitForExit(180000)) { $p.Kill() }

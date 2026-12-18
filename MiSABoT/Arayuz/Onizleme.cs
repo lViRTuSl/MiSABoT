@@ -18,17 +18,18 @@ public partial class AnaForm
         D.Oldurme = 37; D.TpKazanc = 4.6; D.PotSay["hp"] = 12; D.PotSay["mp"] = 5;
         Application.EnableVisualStyles(); Application.SetCompatibleTextRenderingDefault(false);
         var f = new AnaForm(new Motor(), new Program.DevamBilgi(false, false, 0)) { StartPosition = FormStartPosition.Manual, Location = new Point(0, 0), MaximumSize = new Size(8000, 8000) };
-        f.zaman.Stop(); f.Show();
+        f.zaman.Stop();
+        // Form ekrandan büyük olamaz (Windows sınırı); içeriği pencere istemci alanı boyutunda bir panele taşıyıp öyle çiziyoruz.
+        var kap = new Panel { BackColor = Tema.Bg, Font = f.Font, ForeColor = f.ForeColor }; while (f.Controls.Count > 0) kap.Controls.Add(f.Controls[0]); kap.CreateControl();
         var rapor = new List<string>(); int yuzde = (int)Math.Round(olcek * 100);
         foreach (var (w, h) in new[] { (1240, 840), (1000, 680) })
         {
-            f.Size = new Size(Tema.S(w), Tema.S(h)); Application.DoEvents();
-            if (f.Width != Tema.S(w) || f.Height != Tema.S(h)) rapor.Add($"{yuzde}-{w}x{h} | UYARI pencere ekrana sığmadı: {f.Width}x{f.Height} (ekran {Screen.PrimaryScreen.Bounds.Size})");
+            kap.Size = new Size(Tema.S(w - 16), Tema.S(h - 39)); kap.PerformLayout(); Application.DoEvents();
             for (int i = 0; i < f.tabs.TabPages.Count; i++)
             {
                 f.tabs.SelectedIndex = i; f.Guncelle(); for (int n = 0; n < 6; n++) { Application.DoEvents(); Thread.Sleep(40); }
                 var ad = $"{yuzde}-{w}x{h}-{i}-{f.tabs.TabPages[i].Baslik}".Replace(' ', '_');
-                using (var b = new Bitmap(f.Width, f.Height)) { f.DrawToBitmap(b, new Rectangle(0, 0, f.Width, f.Height)); b.Save(Path.Combine(klasor, ad + ".png"), ImageFormat.Png); }
+                using (var b = new Bitmap(kap.Width, kap.Height)) { kap.DrawToBitmap(b, new Rectangle(0, 0, kap.Width, kap.Height)); b.Save(Path.Combine(klasor, ad + ".png"), ImageFormat.Png); }
                 var once = rapor.Count; Denetle(f.tabs.TabPages[i], rapor);
                 for (int k = once; k < rapor.Count; k++) rapor[k] = ad + " | " + rapor[k];
             }
@@ -71,7 +72,7 @@ public partial class AnaForm
         if (c is Secici sc)
         {
             var alan = (c.Width - 2 * Tema.S(3)) / Math.Max(1, sc.Adlar.Length);
-            foreach (var a in sc.Adlar) { var yw = TextRenderer.MeasureText(a, c.Font).Width; if (yw > alan - 4) r.Add($"KISA Secici'{a}' yazı {yw} > alan {alan - 4}"); }
+            foreach (var a in sc.Adlar) { var yw = TextRenderer.MeasureText(a, Tema.FKucuk).Width; if (yw > alan - 6) r.Add($"KISA Secici'{a}' yazı {yw} > alan {alan - 4}"); }
         }
         var gor = c.Controls.Cast<Control>().Where(x => x.Visible && x.Width > 0 && x.Height > 0).ToList();
         var sinir = c is ScrollableControl s && s.AutoScroll ? new Rectangle(0, 0, c.ClientSize.Width, int.MaxValue / 2) : c.ClientRectangle;

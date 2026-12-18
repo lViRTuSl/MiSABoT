@@ -111,13 +111,14 @@ public sealed partial class AnaForm : Form
         var kHed = Tema.Kartla("Hedef", Kutu(lHedef, CubukSatir("Can", cHd, lHd), lHedef2));
 
         // Bu oturum: eşit kutucuklar
-        var ot = new TableLayoutPanel { ColumnCount = 5, RowCount = 1, Height = 66, BackColor = Tema.Kart };
+        var ot = new TableLayoutPanel { ColumnCount = 5, RowCount = 1, AutoSize = true, BackColor = Tema.Kart }; ot.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         foreach (var (k, ad) in new[] { ("sure", "Süre"), ("oldurme", "Öldürme"), ("hp", "HP pot"), ("mp", "MP pot"), ("tp", "TP kazanç") })
         {
             ot.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20));
             var l = new[] { Tema.Etiket(ad, Tema.FKucuk, Tema.Soluk), Tema.Etiket("-", Tema.FDeger), Tema.Etiket("", Tema.FKucuk, Tema.Soluk) }; ist[k] = l;
-            foreach (var x in l) { x.Margin = new Padding(0, 1, 0, 1); x.AutoEllipsis = true; }
-            ot.Controls.Add(Yigin(new Panel { Dock = DockStyle.Fill, BackColor = Tema.Kart, Margin = Padding.Empty }, l));
+            foreach (var x in l) x.Margin = new Padding(0, 1, 0, 1);
+            var kutu = Yigin(new Panel { Dock = DockStyle.Fill, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, BackColor = Tema.Kart, Margin = new Padding(0, 0, 6, 0) }, l);
+            Tema.Sar(l[0], kutu); Tema.Sar(l[2], kutu); ot.Controls.Add(kutu);
         }
         var kOt = Tema.Kartla("Bu oturum", ot);
         Yigin(sol, kDurum, kYap, kUyari, kKar, kHed, kOt);
