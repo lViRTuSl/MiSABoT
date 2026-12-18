@@ -1,15 +1,3 @@
-2026-12-18 18:55:01 Hata (rapor): Value must be set.
-2026-12-18 18:55:01 AKTİF
-2026-12-18 18:55:02 Mini harita boyutu değişmiş; alanı yeniden öğret ya da büyüt
-2026-12-18 18:56:03 Mini harita boyutu değişmiş; alanı yeniden öğret ya da büyüt
-2026-12-18 18:56:21 🔊 Oyun yardımcısının süresi bitti. Devralıyorum.
-2026-12-18 18:56:21 Bar genişliği sayılarla doğrulandı
-2026-12-18 18:56:25 Alana dönüyorum (devral)
-2026-12-18 18:56:28 Bar genişliği sayılarla doğrulandı
-2026-12-18 18:56:36 Bar genişliği sayılarla doğrulandı
-2026-12-18 18:56:39 Bar genişliği sayılarla doğrulandı
-2026-12-18 18:56:42 Bar genişliği sayılarla doğrulandı
-2026-12-18 18:56:46 🔊 Sunucu bağlantısı koptu. Yeniden bağlanıyorum.
 2026-12-18 18:56:46 Bar genişliği sayılarla doğrulandı
 2026-12-18 18:56:49 Bar genişliği sayılarla doğrulandı
 2026-12-18 18:56:53 Bar genişliği sayılarla doğrulandı
@@ -297,4 +285,16 @@
 2026-12-18 20:08:13 Bar genişliği sayılarla doğrulandı
 2026-12-18 20:09:33 Bar genişliği sayılarla doğrulandı
 2026-12-18 20:10:13 Bar genişliği sayılarla doğrulandı
+2026-12-18 20:11:24 Bar genişliği sayılarla doğrulandı
+2026-12-18 20:12:16 Bar genişliği sayılarla doğrulandı
+2026-12-18 20:12:36 Bar genişliği sayılarla doğrulandı
+2026-12-18 20:12:42 Bar genişliği sayılarla doğrulandı
+2026-12-18 20:13:10 🔊 Oyun yardımcısının süresi bitti. Devralıyorum.
+2026-12-18 20:13:15 Alana dönüyorum (devral)
+2026-12-18 20:13:20 Bar genişliği sayılarla doğrulandı
+2026-12-18 20:13:27 Bar genişliği sayılarla doğrulandı
+2026-12-18 20:13:32 Bar genişliği sayılarla doğrulandı
+2026-12-18 20:14:16 Bar genişliği sayılarla doğrulandı
+2026-12-18 20:14:32 Bar genişliği sayılarla doğrulandı
+2026-12-18 20:14:39 Bar genişliği sayılarla doğrulandı
 
