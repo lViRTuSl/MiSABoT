@@ -16,6 +16,7 @@ Kullanıcı hiç müdahale etmeden saatlerce doğru çalışan, hafif, tek parç
 - **Durum makinesi:** Bot her an tek bir durumdadır (giriş ekranı, yükleniyor, avda, hedef arıyor, takıldı, öldü, çanta dolu, bağlantı koptu, panel açık…). Her durumun algılanması ve çözüm adımları ayrı; bilinmeyen durumda güvenli bekleme + ekran görüntüsüyle bildirim.
 - **Bekçi süreç:** Ayrı küçük süreç; bot ya da oyun donarsa/kapanırsa yeniden açar, tek kopya kuralını uygular.
 - **Kalibrasyon:** Sabit koordinat yok. Açılışta ekrandaki işaretler (bar çerçeveleri, simgeler) bulunur; çözünürlük/ölçek değişince yeniden. Seviye atlayınca ya da yeni beceri gelince V sayfası yeniden öğrenilir.
+- **Gemini yardımcısı (sonraki aşama):** Ücretsiz Gemini modelleri alt ajan gibi kullanılır (ör. tanınmayan ekran/durum yorumu, olağandışı paket deseni özeti); asıl işi bot kendisi yapar, Gemini yoksa da çalışır. API anahtarını Erdem uygulamanın ayar ekranına kendisi girer, yalnız yerelde saklanır; sohbete ya da depoya girmez. Ücretsiz kota ve hız sınırına göre seyrek ve toplu çağrı, sınır aşılınca sessizce atlanır.
 - **Uzaktan:** ntfy ile anında komut ve bildirim; telefonda bildirim butonlarıyla yönetim (ayrı uygulama şart değil).
 - **Yayın:** Biriken gerçek oyun görüntüleri her sürümden önce CI'da test edilir; okuyamayan sürüm yayınlanmaz. Yeni sürüm ~60 sn sağlıklı çalışmazsa kendiliğinden eskiye döner. Kütüphane sürümleri sabit.
 - **Geçiş:** Yeni bot önce eski botun yanında yalnız izleyerek çalışır; aynı kararları verdiği görülünce yerini alır.
