@@ -29,7 +29,7 @@ public sealed partial class AnaForm
 
     void BecerilerSayfa()
     {
-        var s = new TabPage("Beceriler") { Padding = new Padding(10) }; tabs.TabPages.Add(s);
+        var s = new Sayfa("Beceriler"); tabs.TabPages.Add(s);
         var t = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 7, ColumnCount = 1 };
         foreach (var y in new[] { 22, 50, 40, 22, 25, 22, 25 }) t.RowStyles.Add(y < 30 && y != 25 ? new RowStyle(SizeType.Absolute, 26) : new RowStyle(SizeType.Percent, y));
         foreach (var g in new[] { gRot, gBuff, gSur }) { g.AllowUserToAddRows = true; g.DataError += (_, e) => e.ThrowException = false; g.CellEndEdit += (_, _) => Ayarlar.Kaydet(); g.UserDeletedRow += (_, _) => Ayarlar.Kaydet(); }
@@ -63,7 +63,7 @@ public sealed partial class AnaForm
     readonly DataGridView gYar = new() { Dock = DockStyle.Fill, ReadOnly = true, AllowUserToAddRows = false };
     void YaratiklarSayfa()
     {
-        var s = new TabPage("Yaratıklar") { Padding = new Padding(10) }; tabs.TabPages.Add(s);
+        var s = new Sayfa("Yaratıklar"); tabs.TabPages.Add(s);
         var ust = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true };
         ust.Controls.AddRange(new Control[] { Tema.Dugme("Yenile", YaratikYenile), Tema.Dugme("Not / element", YaratikDuzenle), Tema.Dugme("Sil", YaratikSil), Tema.Dugme("CSV", () => CsvAktar(gYar, "yaratiklar")),
             Tema.Etiket("Başlığa tıklayıp sıralayın · TP%/dk en yüksek = en verimli av", Tema.FKucuk, Tema.Soluk) });
@@ -103,7 +103,7 @@ public sealed partial class AnaForm
     readonly DataGridView gVerOt = new() { Dock = DockStyle.Top, Height = 250, ReadOnly = true, AllowUserToAddRows = false }, gVerYr = new() { Dock = DockStyle.Fill, ReadOnly = true, AllowUserToAddRows = false };
     void VerimlilikSayfa()
     {
-        var s = new TabPage("Verimlilik") { Padding = new Padding(10) }; tabs.TabPages.Add(s);
+        var s = new Sayfa("Verimlilik"); tabs.TabPages.Add(s);
         var ust = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true };
         ust.Controls.AddRange(new Control[] { Tema.Dugme("Hesapla", VerimYenile), Tema.Etiket("TP %/sa yalnız aynı seviyedeki oturumlar arasında karşılaştırılabilir. Oturum: en az 10 dk · yaratık: en az 20 dövüş.", Tema.FKucuk, Tema.Soluk) });
         s.Controls.Add(gVerYr); s.Controls.Add(Tema.Etiket("YARATIKLAR", Tema.FBaslik, Tema.Soluk)); s.Controls[^1].Dock = DockStyle.Top;
@@ -126,7 +126,7 @@ public sealed partial class AnaForm
     readonly DataGridView gSoz = new() { Dock = DockStyle.Fill, ReadOnly = true, AllowUserToAddRows = false }; Label lSoz;
     void SozlukSayfa()
     {
-        var s = new TabPage("Ad Sözlüğü") { Padding = new Padding(10) }; tabs.TabPages.Add(s);
+        var s = new Sayfa("Ad Sözlüğü"); tabs.TabPages.Add(s);
         lSoz = Tema.Etiket("", null, Tema.Soluk);
         var ust = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true }; ust.Controls.AddRange(new Control[] { Tema.Dugme("Yenile", SozYenile), Tema.Dugme("Seçili adı düzelt…", SozDuzelt), lSoz });
         var alt = Tema.Etiket("Yaratık adları hedef panelindeki yazıdan OCR ile okunur; aynı yaratığın farklı okunuşları tek ada bağlanır. Türkçe harfi eksik bir adı (Kilicci → Kılıççı) seçip bir kez doğru yazın: o adın bütün okunuşları bundan sonra doğru adla kaydedilir.", Tema.FKucuk, Tema.Soluk);
@@ -153,7 +153,7 @@ public sealed partial class AnaForm
     readonly DataGridView gOg = new() { Dock = DockStyle.Fill, ReadOnly = true, AllowUserToAddRows = false };
     void OgrenilenSayfa()
     {
-        var s = new TabPage("Öğrenilenler") { Padding = new Padding(10) }; tabs.TabPages.Add(s);
+        var s = new Sayfa("Öğrenilenler"); tabs.TabPages.Add(s);
         var ust = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true };
         ust.Controls.AddRange(new Control[] { Tema.Dugme("Analiz et", OgYenile), Tema.Dugme("Rapor yaz", () => Arka(() => { m.RaporYaz(); return "misabot_rapor.json ve misabot_ozet.md yazıldı."; })),
             Tema.Dugme("Klasörü aç", () => Process.Start(new ProcessStartInfo(Ayarlar.Klasor) { UseShellExecute = true })) });
@@ -176,7 +176,7 @@ public sealed partial class AnaForm
     // ---------------- Telefon (ntfy) ve Gemini ----------------
     void TelefonSayfa()
     {
-        var s = new TabPage("Telefon") { Padding = new Padding(14), AutoScroll = true }; tabs.TabPages.Add(s);
+        var s = new Sayfa("Telefon"); tabs.TabPages.Add(s);
         var f = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true };
         var u = a.Uzak;
         f.Controls.Add(Tema.Etiket("TELEFONDAN İZLEME VE KONTROL (ntfy)", Tema.FBaslik, Tema.Soluk));
@@ -185,8 +185,8 @@ public sealed partial class AnaForm
         tSun.Leave += (_, _) => { u.Sunucu = tSun.Text.Trim().TrimEnd('/'); Ayarlar.Kaydet(); };
         f.Controls.Add(Satir2("Sunucu", tSun)); f.Controls.Add(Satir2("Bildirim konusu", tKonu, Tema.Dugme("Kopyala", () => Clipboard.SetText(Uzak.Link))));
         f.Controls.Add(Satir2("Komut konusu", tKomut, Tema.Dugme("Kopyala", () => Clipboard.SetText(Uzak.KomutKonu))));
-        var chA = new CheckBox { Text = "Telefon bağlantısı açık", Checked = u.Aktif, AutoSize = true }; chA.Click += (_, _) => { u.Aktif = chA.Checked; Ayarlar.Kaydet(); };
-        var chB = new CheckBox { Text = "Bildirim gönder", Checked = u.Bildirim, AutoSize = true }; chB.Click += (_, _) => { u.Bildirim = chB.Checked; Ayarlar.Kaydet(); };
+        var chA = new Anahtar { Text = "Telefon bağlantısı açık", Checked = u.Aktif, AutoSize = true }; chA.Click += (_, _) => { u.Aktif = chA.Checked; Ayarlar.Kaydet(); };
+        var chB = new Anahtar { Text = "Bildirim gönder", Checked = u.Bildirim, AutoSize = true }; chB.Click += (_, _) => { u.Bildirim = chB.Checked; Ayarlar.Kaydet(); };
         f.Controls.Add(chA); f.Controls.Add(chB);
         f.Controls.Add(Satir2("", Tema.Dugme("Deneme bildirimi", () => Arka(() => Uzak.Test() ? "Gönderildi, telefona bakın." : "Gönderilemedi: " + Uzak.SonHata)),
             Tema.Dugme("Yeni konu", () =>
@@ -199,7 +199,7 @@ public sealed partial class AnaForm
 
         f.Controls.Add(Tema.Etiket(" ")); f.Controls.Add(Tema.Etiket("GEMINI (İSTEĞE BAĞLI)", Tema.FBaslik, Tema.Soluk));
         var g = a.Gemini;
-        var chG = new CheckBox { Text = "Gemini yardımcısı açık", Checked = g.Aktif, AutoSize = true }; chG.Click += (_, _) => { g.Aktif = chG.Checked; Ayarlar.Kaydet(); };
+        var chG = new Anahtar { Text = "Gemini yardımcısı açık", Checked = g.Aktif, AutoSize = true }; chG.Click += (_, _) => { g.Aktif = chG.Checked; Ayarlar.Kaydet(); };
         var tAn = new TextBox { Width = 330, UseSystemPasswordChar = true, Text = g.Anahtar }; tAn.Leave += (_, _) => { g.Anahtar = tAn.Text.Trim(); Ayarlar.Kaydet(); };
         var tMo = new TextBox { Width = 200, Text = g.Model }; tMo.Leave += (_, _) => { g.Model = tMo.Text.Trim(); Ayarlar.Kaydet(); };
         f.Controls.Add(chG); f.Controls.Add(Satir2("API anahtarı", tAn, Tema.Dugme("Göster", () => tAn.UseSystemPasswordChar = !tAn.UseSystemPasswordChar))); f.Controls.Add(Satir2("Model", tMo));
@@ -216,7 +216,7 @@ public sealed partial class AnaForm
     // ---------------- Ayarlar ----------------
     void AyarlarSayfa()
     {
-        var s = new TabPage("Ayarlar") { Padding = new Padding(10) }; tabs.TabPages.Add(s);
+        var s = new Sayfa("Ayarlar"); tabs.TabPages.Add(s);
         var pg = new PropertyGrid { Dock = DockStyle.Fill, SelectedObject = Ayarlar.A, ToolbarVisible = false, HelpVisible = true, PropertySort = PropertySort.Categorized,
             ViewBackColor = Tema.Kart, ViewForeColor = Tema.Yazi, LineColor = Tema.Kart2, CategoryForeColor = Tema.Soluk, HelpBackColor = Tema.Kart, HelpForeColor = Tema.Yazi, CategorySplitterColor = Tema.Kart2 };
         pg.PropertyValueChanged += (_, _) => { Ayarlar.Kaydet(); D.Gozlem = a.GozlemModu; D.SeviyeElle = a.SeviyeElle; AnahtarlariYenile(); };
@@ -233,7 +233,7 @@ public sealed partial class AnaForm
     List<(string b, string m)> kilavuz;
     void KilavuzSayfa()
     {
-        var s = new TabPage("Kılavuz") { Padding = new Padding(10) }; tabs.TabPages.Add(s);
+        var s = new Sayfa("Kılavuz"); tabs.TabPages.Add(s);
         kilavuz = new(); string metin = "";
         try { using var st = typeof(AnaForm).Assembly.GetManifestResourceStream("kilavuz.md"); if (st != null) metin = new StreamReader(st).ReadToEnd(); } catch { }
         foreach (var p in metin.Split("## ", StringSplitOptions.RemoveEmptyEntries)) { var i = p.IndexOf('\n'); if (i > 0) kilavuz.Add((p[..i].Trim(), p[(i + 1)..].Trim())); }

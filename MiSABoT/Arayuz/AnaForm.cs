@@ -3,11 +3,11 @@ using System.Diagnostics;
 
 namespace MiSABoT.Arayuz;
 
-/// <summary>Ana pencere: Ana Sayfa, Beceriler, Yaratıklar, Verimlilik, Ad Sözlüğü, Öğrenilenler, Telefon, Ayarlar, Kılavuz. Tepsi simgesi ve oyun üstü panel.</summary>
+/// <summary>Ana pencere: solda menü (Genel, Beceriler, Yaratıklar, Verimlilik, Ad Sözlüğü, Öğrenilenler, Telefon, Ayarlar, Kılavuz. Tepsi simgesi ve oyun üstü panel.</summary>
 public sealed partial class AnaForm : Form
 {
     readonly Motor m; Ayar a => Ayarlar.A;
-    readonly TabControl tabs = new() { Dock = DockStyle.Fill };
+    readonly Gezgin tabs = new();
     readonly System.Windows.Forms.Timer zaman = new() { Interval = 250 };
     readonly NotifyIcon tepsi = new() { Text = "MiSABoT" };
     readonly Dictionary<string, Icon> simgeler = new(); string tepsiDurum;
@@ -15,10 +15,13 @@ public sealed partial class AnaForm : Form
 
     public AnaForm(Motor m, Program.DevamBilgi devam)
     {
-        this.m = m; Text = $"MiSABoT v{Guncelleme.Surum}"; Width = 1080; Height = 780; MinimumSize = new Size(940, 700); StartPosition = FormStartPosition.CenterScreen;
-        BackColor = Tema.Bg; ForeColor = Tema.Yazi; Font = Tema.F; KeyPreview = true;
+        this.m = m; Text = $"MiSABoT v{Guncelleme.Surum}"; Width = 1240; Height = 840; MinimumSize = new Size(1000, 680); StartPosition = FormStartPosition.CenterScreen;
+        BackColor = Tema.Bg; ForeColor = Tema.Yazi; Font = Tema.F; KeyPreview = true; Tema.KoyuBaslik(this);
         try { Icon = Icon.ExtractAssociatedIcon(Guncelleme.Exe); } catch { }
-        Controls.Add(tabs);
+        lTeshis = new Label { Dock = DockStyle.Bottom, Height = 26, Font = Tema.FKucuk, ForeColor = Tema.Soluk, BackColor = Tema.Kenar, Padding = new Padding(16, 0, 16, 0), TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = true };
+        Controls.Add(tabs); Controls.Add(lTeshis);
+        lSurum = new Label { Dock = DockStyle.Top, Height = 40, Font = Tema.FKucuk, ForeColor = Tema.Soluk, BackColor = Tema.Kenar, AutoEllipsis = true };
+        tabs.MenuAlt.Controls.Add(lSurum);
         AnaSayfa(); BecerilerSayfa(); YaratiklarSayfa(); VerimlilikSayfa(); SozlukSayfa(); OgrenilenSayfa(); TelefonSayfa(); AyarlarSayfa(); KilavuzSayfa();
         Tema.Uygula(this);
         TepsiKur(); PanelDegis();
@@ -45,82 +48,108 @@ public sealed partial class AnaForm : Form
         kapaniyor = true; zaman.Stop(); tepsi.Visible = false; panel?.Close(); D.Calis = false; base.OnFormClosing(e);
     }
 
-    // ---------------- Ana Sayfa ----------------
-    Label lDurum, lMesaj, lYap, lAlan, lHedef, lHedef2, lUyari, lTeshis, lHp, lMp, lTp, lHd; Panel pYap; string yapBolum = "Başlarken";
+    // ---------------- Genel ----------------
+    Label lDurum, lMesaj, lYap, lAlan, lHedef, lHedef2, lUyari, lTeshis, lSurum, lHp, lMp, lTp, lHd; Kart kYap, kUyari; string yapBolum = "Başlarken";
     readonly Cubuk cHp = new() { Renk = Tema.Kirmizi }, cMp = new() { Renk = Tema.Mavi }, cTp = new() { Renk = Tema.Mor }, cHd = new() { Renk = Tema.Sari };
-    readonly Dictionary<string, Label[]> ist = new(); Button bBas; readonly Dictionary<string, CheckBox> anahtar = new();
-    ComboBox cbPortal, cbKoy, cbOy; NumericUpDown nUzak; CheckBox chPanel;
-    static readonly (string k, string ad)[] PORTAL = { ("kapali", "Kapalı"), ("acik", "Açık"), ("oto", "Otomatik") }, KOY = { ("kapali", "Kapalı"), ("durdur", "Durdur"), ("don", "Alana dön") }, OYY = { ("kapali", "Kapalı"), ("oto", "Süre bitince devral"), ("acik", "Hep açık") };
+    readonly Dictionary<string, Label[]> ist = new(); YDugme bBas; readonly Dictionary<string, CheckBox> anahtar = new();
+    Secici cbPortal, cbKoy, cbOy; NumericUpDown nUzak; Anahtar chPanel;
+    static readonly (string k, string ad)[] PORTAL = { ("kapali", "Kapalı"), ("acik", "Açık"), ("oto", "Otomatik") }, KOY = { ("kapali", "Kapalı"), ("durdur", "Durdur"), ("don", "Alana dön") }, OYY = { ("kapali", "Kapalı"), ("oto", "Süre bitince"), ("acik", "Hep açık") };
 
-    TableLayoutPanel Satir(params Control[] c)
+    /// <summary>Alt alta dizilen (Dock=Top) denetimleri sırasıyla ekler.</summary>
+    static T Yigin<T>(T p, params Control[] c) where T : Control { for (int i = c.Length - 1; i >= 0; i--) { c[i].Dock = DockStyle.Top; p.Controls.Add(c[i]); } return p; }
+    static Panel Kutu(params Control[] c) => Yigin(new Panel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, BackColor = Tema.Kart }, c);
+    /// <summary>Etiket · çubuk · değer satırı.</summary>
+    static TableLayoutPanel CubukSatir(string ad, Cubuk c, Label deger)
     {
-        var t = new TableLayoutPanel { ColumnCount = c.Length, AutoSize = true, Dock = DockStyle.Top, BackColor = Tema.Kart };
-        for (int i = 0; i < c.Length; i++) { t.ColumnStyles.Add(c[i] is Cubuk ? new ColumnStyle(SizeType.Percent, 100) : new ColumnStyle(SizeType.AutoSize)); c[i].Anchor = AnchorStyles.Left | AnchorStyles.Right; t.Controls.Add(c[i], i, 0); }
-        return t;
+        var t = new TableLayoutPanel { ColumnCount = 3, RowCount = 1, Height = 30, BackColor = Tema.Kart, Margin = Padding.Empty };
+        t.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 44)); t.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100)); t.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 170));
+        var l = Tema.Etiket(ad, Tema.FKalin, Tema.Soluk); l.Anchor = AnchorStyles.Left; c.Anchor = AnchorStyles.Left | AnchorStyles.Right; c.Margin = new Padding(0, 0, 14, 0);
+        deger.AutoSize = false; deger.Dock = DockStyle.Fill; deger.TextAlign = ContentAlignment.MiddleRight; deger.Margin = Padding.Empty;
+        t.Controls.Add(l, 0, 0); t.Controls.Add(c, 1, 0); t.Controls.Add(deger, 2, 0); return t;
     }
-    FlowLayoutPanel Akis(FlowDirection y = FlowDirection.TopDown) => new() { FlowDirection = y, AutoSize = true, WrapContents = false, Dock = DockStyle.Top, BackColor = Tema.Kart };
+    static Label Bosluk(int h) => new() { Height = h, BackColor = Color.Transparent };
 
     void AnaSayfa()
     {
-        var sayfa = new TabPage("Ana Sayfa") { Padding = new Padding(10) }; tabs.TabPages.Add(sayfa);
-        var sag = new FlowLayoutPanel { Dock = DockStyle.Right, Width = 270, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true, Padding = new Padding(10, 0, 0, 0) };
-        var sol = new Panel { Dock = DockStyle.Fill, AutoScroll = true };
-        sayfa.Controls.Add(sol); sayfa.Controls.Add(sag);
-        var kartlar = new List<Control>();
-        var dk = Akis(); lDurum = Tema.Etiket("", Tema.FBuyuk); lMesaj = Tema.Etiket("", null, Tema.Soluk); dk.Controls.AddRange(new Control[] { lDurum, lMesaj }); kartlar.Add(Tema.Kartla(null, dk));
-        pYap = new Panel { Dock = DockStyle.Top, Height = 54, BackColor = Color.FromArgb(52, 44, 22), Padding = new Padding(10, 6, 10, 6), Margin = new Padding(0, 0, 0, 8) };
-        lYap = new Label { Dock = DockStyle.Fill, ForeColor = Tema.Sari }; var bk = Tema.Dugme("Kılavuz", () => KilavuzAc(yapBolum)); bk.Dock = DockStyle.Right;
-        pYap.Controls.Add(lYap); pYap.Controls.Add(bk); kartlar.Add(pYap);
-        lHp = Tema.Etiket(""); lMp = Tema.Etiket(""); lTp = Tema.Etiket(""); lAlan = Tema.Etiket("", null, Tema.Soluk);
-        var kk = Akis(); foreach (var (ad, c, l) in new[] { ("HP", cHp, lHp), ("MP", cMp, lMp), ("TP", cTp, lTp) }) { c.Width = 300; kk.Controls.Add(Satir(Tema.Etiket(ad, null, Tema.Soluk), c, l)); }
-        kk.Controls.Add(lAlan); kartlar.Add(Tema.Kartla("Karakter", kk));
-        lHedef = Tema.Etiket("", Tema.FKalin); lHd = Tema.Etiket(""); lHedef2 = Tema.Etiket("", null, Tema.Soluk); cHd.Width = 300;
-        var hk = Akis(); hk.Controls.Add(lHedef); hk.Controls.Add(Satir(Tema.Etiket("Can", null, Tema.Soluk), cHd, lHd)); hk.Controls.Add(lHedef2); kartlar.Add(Tema.Kartla("Hedef", hk));
-        var ot = new TableLayoutPanel { ColumnCount = 5, RowCount = 3, AutoSize = true, BackColor = Tema.Kart };
-        int c_ = 0; foreach (var (k, ad) in new[] { ("sure", "Süre"), ("oldurme", "Öldürme"), ("hp", "HP pot"), ("mp", "MP pot"), ("tp", "TP kazanç") })
-        {
-            var l = new[] { Tema.Etiket(ad, null, Tema.Soluk), Tema.Etiket("-", Tema.FKalin), Tema.Etiket("", Tema.FKucuk, Tema.Soluk) }; ist[k] = l;
-            for (int r = 0; r < 3; r++) { l[r].Margin = new Padding(0, 0, 22, 0); ot.Controls.Add(l[r], c_, r); }
-            c_++;
-        }
-        kartlar.Add(Tema.Kartla("Bu oturum", ot));
-        lUyari = Tema.Etiket("", null, Tema.Sari); lUyari.Dock = DockStyle.Top; kartlar.Add(lUyari);
-        lTeshis = Tema.Etiket("", Tema.FKucuk, Tema.Soluk); lTeshis.Dock = DockStyle.Bottom; sol.Controls.Add(lTeshis);
-        for (int i = kartlar.Count - 1; i >= 0; i--) sol.Controls.Add(kartlar[i]);
+        var sayfa = new Sayfa("Genel"); tabs.TabPages.Add(sayfa);
+        var izgara = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, ColumnCount = 2, RowCount = 1, BackColor = Tema.Bg };
+        izgara.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 60)); izgara.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40));
+        var sol = new Panel { Dock = DockStyle.Fill, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, BackColor = Tema.Bg, Margin = new Padding(0, 0, 8, 0) };
+        var sag = new Panel { Dock = DockStyle.Fill, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, BackColor = Tema.Bg, Margin = new Padding(8, 0, 0, 0) };
+        izgara.Controls.Add(sol, 0, 0); izgara.Controls.Add(sag, 1, 0); sayfa.Controls.Add(izgara);
 
-        bBas = Tema.Dugme("▶  BAŞLAT   F8", () => m.AcKapa(), 250); bBas.Height = 44; bBas.Font = Tema.FKalin; sag.Controls.Add(bBas);
-        sag.Controls.Add(Tema.Dugme("⚙  Ayarlar", () => tabs.SelectedIndex = 7, 250));
-        var oz = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, AutoSize = true, Width = 250, BackColor = Tema.Kart, Padding = new Padding(8), Margin = new Padding(3, 8, 3, 3) };
-        oz.Controls.Add(Tema.Etiket("ÖZELLİKLER", Tema.FBaslik, Tema.Soluk));
-        foreach (var (k, ad) in new[] { ("hp_pot", "HP pot"), ("mp_pot", "MP pot"), ("rot", "Beceri rotasyonu (F7)"), ("buff_aktif", "Bufflar"), ("oto", "Otomatik hedef (Z / TAB)"), ("alan", "Alan sınırı"),
-                                         ("baglan", "Kopunca yeniden bağlan"), ("olunce_durdur", "Ölünce durdur"), ("gozlem_modu", "Gözlem (yalnız izle)"), ("oyun_yard", "Oyunun yardımcısını kullan (Y)") })
+        // Durum: büyük yazı + başlat düğmesi
+        lDurum = Tema.Etiket("", Tema.FBuyuk); lMesaj = new Label { AutoSize = false, Height = 22, ForeColor = Tema.Soluk, AutoEllipsis = true };
+        bBas = Tema.Dugme("Başlat  ·  F8", () => m.AcKapa(), 170, DugmeTur.Basari); bBas.Height = 46; bBas.Font = Tema.FKalin; bBas.Dock = DockStyle.Right;
+        var ust = new Panel { Height = 62, BackColor = Tema.Kart }; var yazi = Kutu(lDurum, lMesaj); yazi.Dock = DockStyle.Fill;
+        var sarici = new Panel { Dock = DockStyle.Right, Width = 170, BackColor = Tema.Kart, Padding = new Padding(0, 8, 0, 8) }; sarici.Controls.Add(bBas); bBas.Dock = DockStyle.Fill;
+        ust.Controls.Add(yazi); ust.Controls.Add(sarici);
+        var kDurum = new Kart(); kDurum.Controls.Add(ust); ust.Dock = DockStyle.Top;
+
+        // Sıradaki adım
+        lYap = new Label { AutoSize = false, Height = 40, ForeColor = Tema.Yazi, AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft };
+        var bk = Tema.Dugme("Kılavuzda aç", () => KilavuzAc(yapBolum), 120, DugmeTur.Hayalet); bk.Dock = DockStyle.Right;
+        var yp = new Panel { Height = 40, BackColor = Tema.Kart }; yp.Controls.Add(lYap); lYap.Dock = DockStyle.Fill; yp.Controls.Add(bk);
+        kYap = new Kart { Baslik = "Sıradaki adım", Serit = Tema.Sari }; kYap.Controls.Add(yp); yp.Dock = DockStyle.Top;
+
+        lUyari = new Label { AutoSize = true, ForeColor = Tema.Sari, MaximumSize = new Size(2000, 0) };
+        kUyari = Tema.Kartla("Uyarılar", lUyari);
+
+        // Karakter
+        lHp = Tema.Etiket(""); lMp = Tema.Etiket(""); lTp = Tema.Etiket(""); lAlan = Tema.Etiket("", Tema.FKucuk, Tema.Soluk);
+        var kKar = Tema.Kartla("Karakter", Kutu(CubukSatir("HP", cHp, lHp), CubukSatir("MP", cMp, lMp), CubukSatir("TP", cTp, lTp), Bosluk(6), lAlan));
+
+        // Hedef
+        lHedef = Tema.Etiket("", Tema.FKalin); lHd = Tema.Etiket(""); lHedef2 = Tema.Etiket("", Tema.FKucuk, Tema.Soluk);
+        var kHed = Tema.Kartla("Hedef", Kutu(lHedef, CubukSatir("Can", cHd, lHd), lHedef2));
+
+        // Bu oturum: eşit kutucuklar
+        var ot = new TableLayoutPanel { ColumnCount = 5, RowCount = 1, Height = 66, BackColor = Tema.Kart };
+        foreach (var (k, ad) in new[] { ("sure", "Süre"), ("oldurme", "Öldürme"), ("hp", "HP pot"), ("mp", "MP pot"), ("tp", "TP kazanç") })
         {
-            var ch = new CheckBox { Text = ad, AutoSize = true, BackColor = Tema.Kart, Checked = m.AnahtarOku(k) }; anahtar[k] = ch;
+            ot.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20));
+            var l = new[] { Tema.Etiket(ad, Tema.FKucuk, Tema.Soluk), Tema.Etiket("-", Tema.FDeger), Tema.Etiket("", Tema.FKucuk, Tema.Soluk) }; ist[k] = l;
+            foreach (var x in l) { x.Margin = new Padding(0, 1, 0, 1); x.AutoEllipsis = true; }
+            ot.Controls.Add(Yigin(new Panel { Dock = DockStyle.Fill, BackColor = Tema.Kart, Margin = Padding.Empty }, l));
+        }
+        var kOt = Tema.Kartla("Bu oturum", ot);
+        Yigin(sol, kDurum, kYap, kUyari, kKar, kHed, kOt);
+
+        // Özellikler
+        var oz = new List<Control>();
+        foreach (var (k, ad) in new[] { ("hp_pot", "HP pot"), ("mp_pot", "MP pot"), ("rot", "Beceri rotasyonu  (F7)"), ("buff_aktif", "Bufflar"), ("oto", "Otomatik hedef"), ("alan", "Alan sınırı"),
+                                         ("baglan", "Kopunca yeniden bağlan"), ("olunce_durdur", "Ölünce durdur"), ("gozlem_modu", "Gözlem: yalnız izle"), ("oyun_yard", "Oyunun yardımcısını kullan") })
+        {
+            var ch = new Anahtar { Text = ad, Checked = m.AnahtarOku(k), BackColor = Tema.Kart }; anahtar[k] = ch;
             ch.Click += (_, _) => { var s = m.AnahtarYaz(k, ch.Checked); if (ch.Checked != m.AnahtarOku(k)) { ch.Checked = m.AnahtarOku(k); MessageBox.Show(this, s, "MiSABoT"); } if (k == "gozlem_modu") D.Gozlem = a.GozlemModu; };
-            oz.Controls.Add(ch);
+            oz.Add(ch);
         }
-        ComboBox Secim((string k, string ad)[] l, string deger, Action<string> yaz, string baslik)
-        {
-            var cb = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 130 }; cb.Items.AddRange(l.Select(x => x.ad).ToArray());
-            cb.SelectedIndex = Math.Max(0, Array.FindIndex(l, x => x.k == deger)); cb.SelectionChangeCommitted += (_, _) => yaz(l[cb.SelectedIndex].k);
-            oz.Controls.Add(Satir(Tema.Etiket(baslik), cb)); return cb;
-        }
-        cbPortal = Secim(PORTAL, a.Otohedef.PortalMod, v => m.Komut("portal " + v, false), "Portal");
-        cbKoy = Secim(KOY, a.KoyMod, v => m.Komut("koymod " + v, false), "Köyde");
-        cbOy = Secim(OYY, a.OyunYard ? a.OyunYardMod : "kapali", v => m.Komut("oyuny " + v, false), "Oyun yard.");
-        nUzak = new NumericUpDown { Width = 70, Maximum = 200, DecimalPlaces = 0, Value = (decimal)Uyum.Clamp(a.Otohedef.MaxMesafe, 0, 200) };
+        var kOz = Tema.Kartla("Özellikler", Kutu(oz.ToArray()));
+
+        // Davranış
+        Secici Sec((string k, string ad)[] l, string deger, Action<string> yaz) { var s = new Secici(l) { Deger = deger }; s.Secildi += yaz; return s; }
+        cbPortal = Sec(PORTAL, a.Otohedef.PortalMod, v => m.Komut("portal " + v, false));
+        cbKoy = Sec(KOY, a.KoyMod, v => m.Komut("koymod " + v, false));
+        cbOy = Sec(OYY, a.OyunYard ? a.OyunYardMod : "kapali", v => m.Komut("oyuny " + v, false));
+        nUzak = new NumericUpDown { Width = 80, Maximum = 200, DecimalPlaces = 0, Value = (decimal)Uyum.Clamp(a.Otohedef.MaxMesafe, 0, 200), Dock = DockStyle.Right };
         nUzak.ValueChanged += (_, _) => { a.Otohedef.MaxMesafe = (double)nUzak.Value; Ayarlar.Kaydet(); };
-        oz.Controls.Add(Satir(Tema.Etiket("En uzak hedef m (0=sınırsız)"), nUzak));
-        chPanel = new CheckBox { Text = "Oyun üstü panel", AutoSize = true, BackColor = Tema.Kart, Checked = a.Panel.Aktif }; chPanel.Click += (_, _) => { a.Panel.Aktif = chPanel.Checked; Ayarlar.Kaydet(); PanelDegis(); };
-        oz.Controls.Add(chPanel); sag.Controls.Add(oz);
-        var ar = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, AutoSize = true, Width = 250, BackColor = Tema.Kart, Padding = new Padding(8), Margin = new Padding(3, 8, 3, 3) };
-        ar.Controls.Add(Tema.Etiket("ARAÇLAR", Tema.FBaslik, Tema.Soluk));
+        var uz = new Panel { Height = 32, BackColor = Tema.Kart }; var lu = new Label { Text = "En uzak hedef (m, 0 = sınırsız)", Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft }; uz.Controls.Add(lu); uz.Controls.Add(nUzak);
+        chPanel = new Anahtar { Text = "Oyun üstü panel", Checked = a.Panel.Aktif, BackColor = Tema.Kart }; chPanel.Click += (_, _) => { a.Panel.Aktif = chPanel.Checked; Ayarlar.Kaydet(); PanelDegis(); };
+        Label Alt(string t) => Tema.Etiket(t, Tema.FKucuk, Tema.Soluk);
+        var kDav = Tema.Kartla("Davranış", Kutu(Alt("Portal"), cbPortal, Alt("Köye düşünce"), cbKoy, Alt("Oyunun yardımcısı"), cbOy, Bosluk(4), uz, chPanel));
+
+        // Araçlar: iki sütunlu düğmeler
+        var ar = new TableLayoutPanel { ColumnCount = 2, RowCount = 3, AutoSize = true, BackColor = Tema.Kart };
+        ar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50)); ar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
         foreach (var (t, f) in new (string, Action)[] { ("Barları yeniden bul", m.OtoSifirla), ("Elle kalibre  (F9)", m.ElleKalibrasyonBaslat), ("Teşhis kaydet", () => D.Teshis = true),
-                                                         ("İstatistik grafiği", IstatGoster), ("Gemini'ye sor", GeminiSor), ("Rapor paketi (Masaüstü)", () => Arka(() => "Masaüstüne kondu: " + Path.GetFileName(m.RaporPaketi()))) })
-            ar.Controls.Add(Tema.Dugme(t, f, 230));
-        sag.Controls.Add(ar);
-        sag.Controls.Add(Tema.Etiket("Oyunda: F8 başlat/durdur · F7 rotasyon · F9 kalibre · F12 alan merkezi · F10 kapat · Ctrl+F10 yeniden başlat", Tema.FKucuk, Tema.Soluk));
-        ((Label)sag.Controls[^1]).MaximumSize = new Size(250, 0);
+                                                         ("İstatistik", IstatGoster), ("Gemini'ye sor", GeminiSor), ("Rapor paketi", () => Arka(() => "Masaüstüne kondu: " + Path.GetFileName(m.RaporPaketi()))) })
+        { var b = Tema.Dugme(t, f, 0); b.AutoSize = false; b.Dock = DockStyle.Fill; b.Margin = new Padding(0, 0, 6, 6); ar.Controls.Add(b); }
+        var kAr = Tema.Kartla("Araçlar", ar);
+        var kis = new Label { AutoSize = true, MaximumSize = new Size(2000, 0), Font = Tema.FKucuk, ForeColor = Tema.Soluk, BackColor = Tema.Bg, Padding = new Padding(4, 0, 4, 0),
+            Text = "F8 başlat/durdur  ·  F7 rotasyon  ·  F9 kalibre  ·  F12 alan merkezi  ·  F10 kapat  ·  Ctrl+F10 yeniden başlat" };
+        Yigin(sag, kOz, kDav, kAr, kis);
+        sag.Resize += (_, _) => kis.MaximumSize = new Size(Math.Max(100, sag.Width - 8), 0);
+        sol.Resize += (_, _) => lUyari.MaximumSize = new Size(Math.Max(100, sol.Width - 40), 0);
     }
 
     void Arka(Func<string> is_)
@@ -139,9 +168,7 @@ public sealed partial class AnaForm : Form
     void AnahtarlariYenile()
     {
         foreach (var (k, ch) in anahtar) if (ch.Checked != m.AnahtarOku(k)) ch.Checked = m.AnahtarOku(k);
-        cbPortal.SelectedIndex = Math.Max(0, Array.FindIndex(PORTAL, x => x.k == a.Otohedef.PortalMod));
-        cbKoy.SelectedIndex = Math.Max(0, Array.FindIndex(KOY, x => x.k == a.KoyMod));
-        cbOy.SelectedIndex = Math.Max(0, Array.FindIndex(OYY, x => x.k == (a.OyunYard ? a.OyunYardMod : "kapali")));
+        cbPortal.Deger = a.Otohedef.PortalMod; cbKoy.Deger = a.KoyMod; cbOy.Deger = a.OyunYard ? a.OyunYardMod : "kapali";
     }
 
     (string metin, string bolum)? Siradaki()
@@ -207,11 +234,11 @@ public sealed partial class AnaForm : Form
         try
         {
             var renk = D.Gozlem ? Tema.Sari : D.Donus ? Tema.Mavi : D.Acik ? Tema.Yesil : Tema.Soluk;
-            lDurum.Text = D.Gozlem ? "◉  GÖZLEM: tuşa basılmaz" : D.Donus ? "◆  MERKEZE DÖNÜYOR" : D.Acik ? "●  ÇALIŞIYOR" : "○  DURDU"; lDurum.ForeColor = renk;
+            lDurum.Text = D.Gozlem ? "● Gözlemde" : D.Donus ? "● Merkeze dönüyor" : D.Acik ? "● Çalışıyor" : "● Durdu"; lDurum.ForeColor = renk;
             lMesaj.Text = D.Mesaj.Length > 100 ? D.Mesaj[..100] : D.Mesaj;
             cHp.Deger = D.Hp; cMp.Deger = D.Mp; cTp.Deger = D.Tp ?? 0;
-            lHp.Text = $"{D.HpSayi}   %{D.Hp:0}"; lMp.Text = $"{D.MpSayi}   %{D.Mp:0}";
-            var hiz = HudTpHiz(); lTp.Text = $"Sv{D.Seviye?.ToString() ?? "-"}   %{(D.Tp is double tp ? tp.ToString("0.00") : "-")}" + (hiz is double h ? $"  ·  {h:0.00}%/dk" : "");
+            lHp.Text = $"{D.HpSayi}  ·  %{D.Hp:0}"; lMp.Text = $"{D.MpSayi}  ·  %{D.Mp:0}";
+            var hiz = HudTpHiz(); lTp.Text = $"Sv {D.Seviye?.ToString() ?? "-"}  ·  %{(D.Tp is double tp ? tp.ToString("0.00") : "-")}" + (hiz is double h ? $"  ·  {h:0.00}/dk" : "");
             lAlan.Text = a.Alan.Aktif ? $"Alan: merkezden {(D.AlanKayip ? "eşleşmiyor" : D.AlanSapma is double sp ? $"%{sp:0}" : "-")} / sınır %{a.Alan.Yaricap:0}" + (D.Binek ? "  ·  binekte" : "") : "Alan sınırı kapalı" + (D.Binek ? "  ·  binekte" : "");
             var (hb, hc, hs) = HedefVeri(); lHedef.Text = hb; lHd.Text = hc; cHd.Deger = D.Hedef ? D.HedefHp : 0; lHedef2.Text = string.Join("\n", hs);
             var sure = Math.Max(Zaman.Simdi - D.Baslangic, 1); var sa = sure / 3600;
@@ -219,10 +246,10 @@ public sealed partial class AnaForm : Form
             Is("sure", $"{(int)(sure / 3600)}:{(int)(sure % 3600 / 60):00}", "saat:dk"); Is("oldurme", D.Oldurme.ToString(), $"{D.Oldurme / sa:0} / saat");
             Is("hp", D.PotSay["hp"].ToString(), $"{D.PotSay["hp"] / sa:0} / saat"); Is("mp", D.PotSay["mp"].ToString(), $"{D.PotSay["mp"] / sa:0} / saat");
             Is("tp", $"%{D.TpKazanc:0.0}", $"%{D.TpKazanc / sa:0.0} / saat" + (hiz is double h2 && h2 > 0 && D.Tp is double t2 ? $" · seviyeye ~{(100 - t2) / h2:0} dk" : ""));
-            var uy = Uyarilar(); lUyari.Text = string.Join("\n", uy);
-            var yp = Siradaki(); pYap.Visible = yp != null; if (yp is { } y) { lYap.Text = "YAPILACAK  ·  " + y.metin; yapBolum = y.bolum; }
-            var oc = D.OcrSay; lTeshis.Text = $"v{Guncelleme.Surum} · OCR: {(Ocr.Hazir ? "hazır" : Ocr.Durum)} · hedef okuma {oc["hedef_ok"]}/{oc["hedef_ok"] + oc["hedef_yok"]} · {D.OcrMs:0} ms · HP kaynağı {D.HpKaynak} · reddedilen {D.RedSay} · son: {D.SonHedefMetin[..Math.Min(40, D.SonHedefMetin.Length)]} · {Guncelleme.Durum}";
-            bBas.Text = D.Acik ? "■  DURDUR   F8" : "▶  BAŞLAT   F8"; bBas.BackColor = D.Acik ? Color.FromArgb(110, 40, 40) : Color.FromArgb(30, 90, 60);
+            var uy = Uyarilar(); var ut = string.Join("\n", uy.Select(x => "•  " + x.Replace("⚠  ", ""))); if (lUyari.Text != ut) lUyari.Text = ut; kUyari.Visible = uy.Count > 0;
+            var yp = Siradaki(); kYap.Visible = yp != null; if (yp is { } y) { lYap.Text = y.metin; yapBolum = y.bolum; }
+            var oc = D.OcrSay; lSurum.Text = $"v{Guncelleme.Surum}\n{(Guncelleme.Hazir != null ? Guncelleme.Hazir + " hazır" : "güncel")}"; lTeshis.Text = $"OCR: {(Ocr.Hazir ? "hazır" : Ocr.Durum)} · hedef okuma {oc["hedef_ok"]}/{oc["hedef_ok"] + oc["hedef_yok"]} · {D.OcrMs:0} ms · HP kaynağı {D.HpKaynak} · reddedilen {D.RedSay} · son: {D.SonHedefMetin[..Math.Min(40, D.SonHedefMetin.Length)]} · {Guncelleme.Durum}";
+            var bt = D.Acik ? "Durdur  ·  F8" : "Başlat  ·  F8"; if (bBas.Text != bt) { bBas.Text = bt; bBas.Tur = D.Acik ? DugmeTur.Tehlike : DugmeTur.Basari; }
             if (anahtar["rot"].Checked != a.Rotasyon.Aktif) anahtar["rot"].Checked = a.Rotasyon.Aktif;
             if (!ReferenceEquals(bagliBeceri, a.Rotasyon.Beceriler)) IzgaralariBagla();
             panel?.Yenile(this, uy);

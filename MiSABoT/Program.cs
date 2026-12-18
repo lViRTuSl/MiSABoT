@@ -19,6 +19,7 @@ public static class Program
     static void Main(string[] args)
     {
         if (args.Length >= 3 && args[0] == "--bekci") { P.I = new WinPlatform(); Ayarlar.Klasor = Path.GetDirectoryName(args[2]) + Path.DirectorySeparatorChar; Ayarlar.Yukle(); Bekci.Calis(int.Parse(args[1]), args[2]); return; }
+        if (args.Length >= 2 && args[0] == "--onizleme") { Arayuz.AnaForm.Onizle(args[1]); return; }
         bool devamli = args.Contains("--guncellendi") || args.Contains("--yeniden") || args.Contains("--geri");
         using var mx = new Mutex(true, "Global\\MiSABoT", out bool ilk);
         if (!ilk && !(devamli && mx.WaitOne(20000)))

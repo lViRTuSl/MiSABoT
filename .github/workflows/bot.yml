@@ -32,6 +32,18 @@ jobs:
         shell: bash
         run: |
           cd out && ls -l && sha256sum MiSABoT.exe | cut -d' ' -f1 > MiSABoT.exe.sha256 && cat MiSABoT.exe.sha256
+      - name: Onizleme
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $p = Start-Process -FilePath out/MiSABoT.exe -ArgumentList '--onizleme', "$PWD/onizleme" -PassThru
+          if (-not $p.WaitForExit(120000)) { $p.Kill() }
+          Get-ChildItem onizleme
+      - uses: actions/upload-artifact@v4
+        with:
+          name: onizleme
+          path: onizleme/*.png
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         with:
           name: MiSABoT
