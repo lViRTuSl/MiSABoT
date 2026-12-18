@@ -1,19 +1,19 @@
-# MiSABoT özeti — v2.4.1 — 2026-12-18 19:29:58
+# MiSABoT özeti — v2.4.2 — 2026-12-18 19:35:36
 
 Seviye 55 · TP %41 · TP %41,531 (473.916.316 / 1.141.101.000) · hız için 2. okuma bekleniyor
 
 ## Son 24 saat
-- Oyunda 70 dk (araç açık 35 dk, kör saldırı 0 dk), savaş oranı %50
-- Öldürme 51 (43,4/saat) · ölüm 0 · TP %5,96/saat
-- Araç: pot 0/saat, beceri 1458/saat · kullanıcı tuşu 60/saat
+- Oyunda 76 dk (araç açık 35 dk, kör saldırı 0 dk), savaş oranı %53
+- Öldürme 51 (40,3/saat) · ölüm 0 · TP %34,67/saat
+- Araç: pot 0/saat, beceri 1353/saat · kullanıcı tuşu 56/saat
 
 ## Mod karşılaştırması (gozlem/oyun = oyunun oto avı, arac = MiSABoT, elle = siz)
 - arac: {"dk":34,"oldurme_saat":74.799999999999997,"tp_saat":1.7,"pot_saat":0,"ort_hp":97.400000000000006,"hp30_alti_oran":0}
-- elle: {"dk":35,"oldurme_saat":11.9,"tp_saat":11.9,"pot_saat":0,"ort_hp":87.599999999999994,"hp30_alti_oran":1.7}
+- elle: {"dk":41,"oldurme_saat":10.300000000000001,"tp_saat":10.300000000000001,"pot_saat":0,"ort_hp":89.299999999999997,"hp30_alti_oran":1.5}
 
 ## Okuma sağlığı
-- Hedef paneli okuma %51 (827/1606), TP okuma 491/529
-- hedef okuma %51 · TP okuma %93 · 1 hata (en çok: rapor) · 1 iş parçacığı yeniden başladı
+- Hedef paneli okuma %100 (895/895), TP okuma 254/283
+- hedef okuma %100 · TP okuma %90 · 0 hata
 
 ## En verimli yaratıklar (TP%/dk)
 - Kristal Sirth Akrep (Sv46): 0 %/dk · ölüm 2,4 sn · alınan hasar %0,2 · 8 öldürme
@@ -26,17 +26,17 @@ Seviye 55 · TP %41 · TP %41,531 (473.916.316 / 1.141.101.000) · hız için 2.
 - Engerek Okçu (Sv45): 0 %/dk · ölüm 2,2 sn · alınan hasar %0,2 · 2 öldürme
 
 ## Öğrenilen alışkanlıklar
-- beceri 4: bekleme ~ sn, sıra 0,85, 171 kullanım
-- beceri F1: bekleme ~ sn, sıra 0,88, 204 kullanım
-- beceri F2: bekleme ~ sn, sıra 0,88, 169 kullanım
-- beceri 5: bekleme ~ sn, sıra 0,92, 328 kullanım
-- beceri 2: bekleme ~ sn, sıra 1,07, 306 kullanım
-- beceri F3: bekleme ~ sn, sıra 1,39, 185 kullanım
-- beceri 1: bekleme ~ sn, sıra 2,22, 48 kullanım
-- beceri r: bekleme ~ sn, sıra 2,38, 41 kullanım
-- beceri q: bekleme ~ sn, sıra 2,5, 51 kullanım
-- beceri 3: bekleme ~ sn, sıra 2,59, 60 kullanım
-- beceri e: bekleme ~ sn, sıra 3,04, 58 kullanım
+- beceri 4: bekleme ~ sn, sıra 0,87, 204 kullanım
+- beceri F1: bekleme ~ sn, sıra 0,88, 261 kullanım
+- beceri F2: bekleme ~ sn, sıra 0,89, 222 kullanım
+- beceri 5: bekleme ~ sn, sıra 0,92, 371 kullanım
+- beceri 2: bekleme ~ sn, sıra 1,1, 323 kullanım
+- beceri F3: bekleme ~ sn, sıra 1,38, 228 kullanım
+- beceri 1: bekleme ~ sn, sıra 2,36, 60 kullanım
+- beceri 3: bekleme ~ sn, sıra 2,63, 83 kullanım
+- beceri r: bekleme ~ sn, sıra 2,71, 44 kullanım
+- beceri q: bekleme ~ sn, sıra 2,81, 54 kullanım
+- beceri e: bekleme ~ sn, sıra 3,33, 60 kullanım
 
 Dosyalar: misabot_rapor.json, misabot.db (olay, anlik, karsilasma, yaratik, oturum, saatlik, gunluk), ornekler/, hatalar.txt
 
