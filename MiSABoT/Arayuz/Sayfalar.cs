@@ -221,9 +221,30 @@ public sealed partial class AnaForm
         var g = a.Gemini;
         var chG = new Anahtar { Text = "Gemini yardımcısı açık", Checked = g.Aktif, AutoSize = true }; chG.Click += (_, _) => { g.Aktif = chG.Checked; Ayarlar.Kaydet(); };
         var tAn = new TextBox { Width = 330, UseSystemPasswordChar = true, Text = g.Anahtar }; tAn.Leave += (_, _) => { g.Anahtar = tAn.Text.Trim(); Ayarlar.Kaydet(); };
-        var tMo = new TextBox { Width = 200, Text = g.Model }; tMo.Leave += (_, _) => { g.Model = tMo.Text.Trim(); Ayarlar.Kaydet(); };
-        f.Controls.Add(chG); f.Controls.Add(Satir2("API anahtarı", tAn, Tema.Dugme("Göster", () => tAn.UseSystemPasswordChar = !tAn.UseSystemPasswordChar))); f.Controls.Add(Satir2("Model", tMo));
-        f.Controls.Add(Satir2("", Tema.Dugme("Dene", () => { g.Anahtar = tAn.Text.Trim(); g.Model = tMo.Text.Trim(); Ayarlar.Kaydet(); Arka(() => Gemini.Sor("Tek kelimeyle cevap ver: merhaba") ?? "Cevap yok: anahtarı ve modeli kontrol edin."); })));
+        var cMo = new ComboBox { Width = 240, DropDownStyle = ComboBoxStyle.DropDownList };
+        void MoDoldur() { cMo.Items.Clear(); cMo.Items.Add("otomatik"); foreach (var m in g.Modeller) cMo.Items.Add(m); if (!cMo.Items.Contains(g.Model)) cMo.Items.Add(g.Model); cMo.SelectedItem = g.Model; }
+        MoDoldur(); cMo.SelectedIndexChanged += (_, _) => { if (cMo.SelectedItem is string m && m != g.Model) { g.Model = m; Ayarlar.Kaydet(); } };
+        var lKu = Tema.Etiket("Kullanılan: " + (string.IsNullOrEmpty(g.Kullanilan) ? "henüz yok" : g.Kullanilan), Tema.FKucuk, Tema.Soluk);
+        void AnAl() { g.Anahtar = tAn.Text.Trim(); Ayarlar.Kaydet(); }
+        f.Controls.Add(chG); f.Controls.Add(Satir2("API anahtarı", tAn, Tema.Dugme("Göster", () => tAn.UseSystemPasswordChar = !tAn.UseSystemPasswordChar)));
+        f.Controls.Add(Satir2("Model", cMo, Tema.Dugme("Modelleri getir", () => { AnAl(); Arka(() => { var l = Gemini.Modeller(); try { BeginInvoke(MoDoldur); } catch { } return l.Count == 0 ? "Modeller alınamadı: " + Gemini.SonHata : $"{l.Count} model bulundu. Otomatik seçim sırası: " + string.Join(", ", Gemini.Sirala(l).Take(3)); }); })));
+        f.Controls.Add(lKu);
+        f.Controls.Add(Satir2("", Tema.Dugme("Dene", () => { AnAl(); Arka(() => { var r = Gemini.Sor("Tek kelimeyle cevap ver: merhaba"); try { BeginInvoke(() => lKu.Text = "Kullanılan: " + g.Kullanilan); } catch { } return r; }); })));
+        f.Controls.Add(Tema.Etiket("Otomatik: anahtarınızın listelediği modellerden hydrogen varsa o, yoksa ya da hata verirse en yeni flash seçilir.", Tema.FKucuk, Tema.Soluk));
+
+        f.Controls.Add(Tema.Etiket(" ")); f.Controls.Add(Tema.Etiket("GEMINI ANALİZİ", Tema.FBaslik, Tema.Soluk));
+        f.Controls.Add(Tema.Etiket("Botun özeti, alan ölçümleri, ağ dinleme, olaylar ve hatalar kısaltılıp Gemini'ye yorumlatılır. Model eğitilmez; önceki analizlerden öğrenilenler her seferinde bağlam olarak verilir. Raporlar: gemini klasörü.", Tema.FKucuk, Tema.Soluk));
+        var nDk = new NumericUpDown { Width = 70, Minimum = 0, Maximum = 1440, Value = (decimal)Math.Max(0, Math.Min(1440, g.AnalizDk)) }; nDk.ValueChanged += (_, _) => { g.AnalizDk = (double)nDk.Value; Ayarlar.Kaydet(); };
+        var chO = new Anahtar { Text = "Ayar önerilerini otomatik uygula", Checked = g.OtoUygula, AutoSize = true }; chO.Click += (_, _) => { g.OtoUygula = chO.Checked; Ayarlar.Kaydet(); };
+        var lb = new ListBox { Width = 560, Height = 150, HorizontalScrollbar = true };
+        var lOz = Tema.Etiket(Analiz.Son?.Ozet ?? "Henüz analiz yok.", Tema.FKucuk); lOz.MaximumSize = new Size(560, 0);
+        void BuDoldur() { lb.Items.Clear(); if (Analiz.Son == null) return; foreach (var b in Analiz.Son.Bulgular.OrderByDescending(b => b.Onem)) lb.Items.Add(b); lOz.Text = Analiz.Son.Ozet; lKu.Text = "Kullanılan: " + g.Kullanilan; }
+        lb.DoubleClick += (_, _) => { if (lb.SelectedItem is Analiz.Bulgu b) Bilgi(b.Baslik + ": " + b.Aciklama); };
+        f.Controls.Add(Satir2("Her (dk, 0=kapalı)", nDk, Tema.Dugme("Şimdi analiz et", () => { AnAl(); Arka(() => { var r = Analiz.Calistir("elle"); try { BeginInvoke(BuDoldur); } catch { } return r; }); })));
+        f.Controls.Add(chO); f.Controls.Add(lOz); f.Controls.Add(lb);
+        f.Controls.Add(Satir2("", Tema.Dugme("Seçili öneriyi uygula", () => { if (lb.SelectedItem is Analiz.Bulgu b) { Bilgi(Analiz.Uygula(b)); lb.Items[lb.SelectedIndex] = b; } else Bilgi("Önce listeden ayar önerisi olan bir bulgu seçin."); }),
+            Tema.Dugme("Raporu aç", () => { var d = Analiz.SonDosya ?? Path.Combine(Ayarlar.Klasor, "gemini_son.md"); if (File.Exists(d)) System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(d) { UseShellExecute = true }); else Bilgi("Henüz rapor yok."); })));
+        BuDoldur();
         f.Controls.Add(Tema.Etiket("Anahtar yalnız bu bilgisayardaki ayar dosyasında durur; raporlara ve rapor paketine yazılmaz. Anahtarı sohbete yazmayın.", Tema.FKucuk, Tema.Soluk));
 
         f.Controls.Add(Tema.Etiket(" ")); f.Controls.Add(Tema.Etiket("TEŞHİS YÜKLEME (GITHUB)", Tema.FBaslik, Tema.Soluk));

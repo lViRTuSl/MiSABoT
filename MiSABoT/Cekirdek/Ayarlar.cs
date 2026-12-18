@@ -41,7 +41,12 @@ public class Kalibrasyon
 }
 public class UzakAyar { public bool Aktif { get; set; } = true; public string Konu { get; set; } = ""; public string Sunucu { get; set; } = "https://ntfy.sh"; public bool Bildirim { get; set; } = true; }
 public class TeshisAyar { public bool Aktif { get; set; } = true; public string Depo { get; set; } = "lViRTuSl/MiSABoT"; public string Dal { get; set; } = "teshis"; public string Anahtar { get; set; } = ""; }
-public class GeminiAyar { public bool Aktif { get; set; } public string Anahtar { get; set; } = ""; public string Model { get; set; } = "gemini-2.5-flash"; }
+public class GeminiAyar
+{
+    public bool Aktif { get; set; } public string Anahtar { get; set; } = ""; public string Model { get; set; } = "otomatik";
+    public List<string> Modeller { get; set; } = new(); public double ModelT { get; set; } public string Kullanilan { get; set; } = "";
+    public double AnalizDk { get; set; } = 60; public bool OtoUygula { get; set; } public double SonAnaliz { get; set; }
+}
 
 public class Ayar
 {
@@ -108,7 +113,7 @@ public static class Ayarlar
         var a = JsonSerializer.Deserialize<Ayar>(json, J) ?? Ayar.Varsayilan();
         a.Hp ??= new(); a.Mp ??= new() { Tus = "F4", Esik = 20 }; a.Buffler ??= new(); a.Rotasyon ??= new(); a.Rotasyon.Beceriler ??= new(); a.Surekli ??= new();
         a.Otohedef ??= new(); a.Ocr ??= new(); a.COkuma ??= new(); a.Arayuz ??= new(); a.Guncelleme ??= new(); a.Alan ??= new(); a.Panel ??= new();
-        a.Kalibrasyon ??= new(); a.Kalibrasyon.Alanlar ??= new(); a.Kalibrasyon.Slot ??= new(); a.Uzak ??= new(); a.Gemini ??= new(); a.Teshis ??= new(); a.Profiller ??= new();
+        a.Kalibrasyon ??= new(); a.Kalibrasyon.Alanlar ??= new(); a.Kalibrasyon.Slot ??= new(); a.Uzak ??= new(); a.Gemini ??= new(); a.Gemini.Modeller ??= new(); if (string.IsNullOrWhiteSpace(a.Gemini.Model) || a.Gemini.Model == "gemini-2.5-flash") a.Gemini.Model = "otomatik"; a.Teshis ??= new(); a.Profiller ??= new();
         // eski sürümde yanlış okunmuş beceri adları bilinen listeyle düzeltilir (ör. "Colgedekaybol" → "Gölgede Kaybol")
         foreach (var r in a.Profiller.Values.Prepend(a.Rotasyon)) foreach (var b in r?.Beceriler ?? new()) if (b?.Ad != null && Karar.Bilinen(b.Ad) is { } k && k.ad != b.Ad) b.Ad = k.ad;
         foreach (var x in new[] { a.KoyMod }) if (x is not ("kapali" or "durdur" or "don")) a.KoyMod = "kapali";

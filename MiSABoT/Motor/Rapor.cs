@@ -19,7 +19,7 @@ public partial class Motor
         {
             Zaman.Uyu(1); double t = Zaman.Simdi;
             if (Zaman.Unix - sonTem >= 86400 && t - bas >= 600) { sonTem = Zaman.Unix; try { Vt.Temizle(); } catch (Exception e) { Hata("vt_temizle", e); } }
-            if (t - son >= 300) { son = t; try { Vt.OturumGuncelle(); RaporYaz(); } catch (Exception e) { Hata("rapor", e); } Teshis.Arkada(); }
+            if (t - son >= 300) { son = t; try { Vt.OturumGuncelle(); RaporYaz(); } catch (Exception e) { Hata("rapor", e); } Analiz.Zamanla(t - bas); Teshis.Arkada(); }
         }
         try { Vt.OturumGuncelle(); RaporYaz(); } catch (Exception e) { Hata("rapor_son", e); }
     }

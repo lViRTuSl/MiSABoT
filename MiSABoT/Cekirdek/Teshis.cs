@@ -74,7 +74,7 @@ public static class Teshis
                 var p = Path.Combine(Ayarlar.Klasor, ad); if (!File.Exists(p)) return;
                 try { string[] l; using (var fs = new FileStream(p, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete)) using (var sr = new StreamReader(fs, Encoding.UTF8)) l = sr.ReadToEnd().Replace("\r", "").Split('\n'); dosyalar[hedef] = Encoding.UTF8.GetBytes(string.Join("\n", l.Skip(Math.Max(0, l.Length - satir))) + "\n"); } catch { }
             }
-            Son("misabot_ozet.md", "rapor/OZET.md", 400); Son("hatalar.txt", "rapor/hatalar.txt", 300); Son("gunluk.txt", "rapor/gunluk.txt", 300); Son("alan_olcum.txt", "rapor/alan_olcum.txt", 900);
+            Son("misabot_ozet.md", "rapor/OZET.md", 400); Son("hatalar.txt", "rapor/hatalar.txt", 300); Son("gunluk.txt", "rapor/gunluk.txt", 300); Son("alan_olcum.txt", "rapor/alan_olcum.txt", 900); Son("gemini_son.md", "rapor/gemini_son.md", 400); Son("gemini_bilgi.json", "rapor/gemini_bilgi.json", 200);
             var ayar = JsonSerializer.Deserialize<Ayar>(JsonSerializer.Serialize(Ayarlar.A, Ayarlar.J), Ayarlar.J);
             ayar.Gemini.Anahtar = ""; ayar.Uzak.Konu = ""; ayar.Teshis.Anahtar = "";
             dosyalar["rapor/ayarlar.json"] = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(ayar, Ayarlar.J));
