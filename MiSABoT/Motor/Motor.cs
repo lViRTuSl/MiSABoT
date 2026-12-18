@@ -24,7 +24,7 @@ public partial class Motor
                 while (D.Calis)
                 {
                     try { f(); return; }
-                    catch (Exception e) { Gunluk.Yaz($"Hata ({ad}): {e.Message}"); Hata(ad, e); Zaman.Uyu(2); }
+                    catch (Exception e) { Gunluk.Yaz($"Hata ({ad}): {e.Message}"); Hata(ad, e); lock (HataSay) HataSay["yeniden:" + ad] = HataSay.GetValueOrDefault("yeniden:" + ad) + 1; Zaman.Uyu(2); }
                 }
             }) { IsBackground = true, Name = ad };
             Ipler.Add(t); t.Start();
@@ -42,6 +42,7 @@ public partial class Motor
     }
     public static void Hata(string yer, Exception e)
     {
+        lock (HataSay) HataSay[yer] = HataSay.GetValueOrDefault(yer) + 1;
         try { File.AppendAllText(Path.Combine(Ayarlar.Klasor, "hatalar.txt"), $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} [{yer}] {e}\n\n"); } catch { }
     }
 
