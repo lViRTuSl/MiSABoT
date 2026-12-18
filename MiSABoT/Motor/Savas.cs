@@ -62,7 +62,7 @@ public partial class Motor
                             else if (!(md <= 2 || (hasar && md <= 3))) { D.Mesaj = $"Hedef uzak ({md:0} m) — yaklaşılıyor"; continue; }
                         }
                         if (!b.Dovus && b.Mesafe > 0 && D.Hedef && D.HedefMesafe > b.Mesafe) { D.Mesaj = $"Hedef uzak ({D.HedefMesafe:0} m) — yaklaşılıyor"; continue; }
-                        if (t - SonD("r:" + b.Ad) >= b.Bekleme) { is_ = ("r:" + b.Ad, b.Tus, b.Ad, b.Cast, "Beceri"); rotI = i + 1; break; }
+                        if (t - SonD("r:" + b.Ad) >= (b.Tekrar > 0 ? b.Tekrar : b.Bekleme)) { is_ = ("r:" + b.Ad, b.Tus, b.Ad, b.Cast, "Beceri"); rotI = i + 1; break; }
                     }
             }
             if (is_ is { } x)

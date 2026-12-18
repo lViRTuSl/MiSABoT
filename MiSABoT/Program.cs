@@ -20,6 +20,7 @@ public static class Program
     {
         if (args.Length >= 3 && args[0] == "--bekci") { P.I = new WinPlatform(); Ayarlar.Klasor = Path.GetDirectoryName(args[2]) + Path.DirectorySeparatorChar; Ayarlar.Yukle(); Bekci.Calis(int.Parse(args[1]), args[2]); return; }
         if (args.Length >= 2 && args[0] == "--arsiv-ayikla") { Arsiv.Komut(args); return; }
+        if (args.Length >= 2 && args[0] == "--arayuz-testi") { Environment.ExitCode = Arayuz.AnaForm.ArayuzTesti(args[1]); return; }
         if (args.Length >= 2 && args[0] == "--onizleme") { Arayuz.AnaForm.Onizle(args[1], args.Length > 2 ? float.Parse(args[2], System.Globalization.CultureInfo.InvariantCulture) : 1f); return; }
         bool devamli = args.Contains("--guncellendi") || args.Contains("--yeniden") || args.Contains("--geri");
         using var mx = new Mutex(true, "Global\\MiSABoT", out bool ilk);

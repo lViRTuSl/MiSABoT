@@ -42,6 +42,13 @@ jobs:
           }
           Get-ChildItem onizleme | Measure-Object | Select-Object Count
           Get-Content onizleme/rapor.txt
+      - name: Arayuz testi
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath out/MiSABoT.exe -ArgumentList '--arayuz-testi', "$PWD/arayuz" -PassThru
+          if (-not $p.WaitForExit(240000)) { $p.Kill(); Write-Host "ZAMAN ASIMI (pencere kilitlendi?)"; exit 1 }
+          Get-Content arayuz/arayuz_testi.txt
+          if ($p.ExitCode -ne 0) { exit 1 }
       - name: Onizleme dali
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         continue-on-error: true

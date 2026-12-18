@@ -23,7 +23,8 @@ public class KararTestleri
         Assert.Equal("Ölüm Darbesi", b.Ad);
         var s = Karar.BeceriSatiri(b, "1");
         Assert.True(s.Aktif);
-        Assert.Equal(2, s.Bekleme);
+        Assert.Equal(6, s.Bekleme);
+        Assert.Equal(2, s.Tekrar);
     }
 
     [Fact]
@@ -42,11 +43,39 @@ public class KararTestleri
         var d = p.ToDictionary(x => x.kart, x => x.tus);
         Assert.Equal("1", d[1]);
         Assert.Equal("2", d[3]);
-        Assert.Equal("4", d[0]);
-        Assert.Equal("F3", d[2]);
+        Assert.Equal("F1", d[0]);
+        Assert.Equal("F2", d[2]);
     }
 
-    /// <summary>Eski botun kuralı (OYUN_BILGISI ninja, 18 Ara): hedefli 1-4, alan 4-5-F1-F2, pasif F3→F2→F1. "Hepsi pasif" dizilimi çıkmamalı.</summary>
+    /// <summary>Bölge dolunca taşma: 4. hedefli F3'e, 4. alan da kalan boş yuvaya gider; F4/F5 asla kullanılmaz.</summary>
+    [Fact]
+    public void YuvaTasmasi()
+    {
+        var d = Karar.YuvaPlani(new[] { B("hedefli"), B("hedefli"), B("hedefli"), B("hedefli"), B("alan"), B("alan"), B("alan"), B("alan") }).ToDictionary(x => x.kart, x => x.tus);
+        Assert.Equal(new[] { "1", "2", "3", "F3" }, new[] { d[0], d[1], d[2], d[3] });
+        Assert.Equal(new[] { "F1", "5", "4", "F2" }, new[] { d[4], d[5], d[6], d[7] });
+        Assert.DoesNotContain("F4", d.Values); Assert.DoesNotContain("F5", d.Values);
+    }
+
+    /// <summary>Erdem'in 18 Ara ekranındaki bozuk okumalar bilinen adlara düzelir, türü de gelir. Bilinmeyen ad olduğu gibi kalır.</summary>
+    [Fact]
+    public void BozukAdlarDuzelir()
+    {
+        foreach (var (o, d, t) in new[] { ("Colgedekaybol", "Gölgede Kaybol", "kapali"), ("Hancer Gırdabı", "Hançer Girdabı", "alan"), ("Olumsarmalı", "Ölüm Sarmalı", "alan"),
+                                           ("Colgeyukselısı", "Gölge Yükselişi", "hedefli"), ("Gerl Adım", "Geri Adım", "hedefli"), ("Colge Akını", "Gölge Akını", "hedefli"), ("Hayaletdarbe", "Hayalet Darbe", "alan") })
+        {
+            var b = Karar.BeceriAyristir(new (string, string)[0], o, "", "");
+            Assert.Equal((d, t), (b.Ad, b.Tur));
+        }
+        Assert.Null(Karar.Bilinen("Ateş Topu"));
+        Assert.Equal("Ateş Topu", Karar.BeceriAyristir(new[] { ("Hedef", "Gerekli"), ("Hasar", "%50") }, "ATEŞ TOPU", "", "").Ad);
+    }
+
+    /// <summary>Tablo (rotasyon) sırası yuvaya göre: 1, 2, 3, F1, 5, 4, F2.</summary>
+    [Fact]
+    public void TabloSirasi() => Assert.Equal(new[] { "1", "2", "3", "F1", "5", "4", "F2", "F3" }, Karar.TABLO_SIRA);
+
+    /// <summary>Erdem 18 Ara: hedefli (hedef gerekli / tek hedef) 1-2-3, alan F1-5-4, pasif F2. "Hepsi pasif" dizilimi çıkmamalı.</summary>
     [Fact]
     public void NinjaBecerileriDogruYuvalara()
     {
@@ -64,9 +93,10 @@ public class KararTestleri
         Assert.Equal(new[] { "alan", "alan", "hedefli", "kapali", "hedefli", "alan", "hedefli" }, kartlar.Select(k => k.Tur));
         var d = Karar.YuvaPlani(kartlar).ToDictionary(x => x.kart, x => x.tus);
         Assert.Equal(("1", "2", "3"), (d[2], d[4], d[6]));
-        Assert.Equal(("4", "5", "F1"), (d[0], d[1], d[5]));
-        Assert.Equal("F3", d[3]);
-        Assert.False(Karar.BeceriSatiri(kartlar[3], "F3").Aktif);
+        Assert.Equal(("F1", "5", "4"), (d[0], d[1], d[5]));
+        Assert.Equal("F2", d[3]);
+        Assert.False(Karar.BeceriSatiri(kartlar[3], "F2").Aktif);
+        Assert.Equal(12, Karar.BeceriSatiri(kartlar[0], "F1").Bekleme);
         Assert.True(Karar.BeceriSatiri(kartlar[0], "4").Dovus);
         Assert.False(Karar.BeceriSatiri(kartlar[2], "1").Dovus);
     }

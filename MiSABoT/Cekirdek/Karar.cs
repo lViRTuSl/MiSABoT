@@ -129,8 +129,9 @@ public static class Karar
 
     // ---- Beceri öğrenme (V sayfası) ----
     public record BeceriBilgi(string Ad, double? Bekleme, double Hazirlik, bool? Hedef, bool? Alan, bool Hasar, bool Yakin, double? Menzil, bool Gorunmez, bool Uzak, string Tur);
-    public static BeceriBilgi BeceriAyristir(IEnumerable<(string et, string de)> hucreler, string ad, string etiket, string aciklama)
+    public static BeceriBilgi BeceriAyristir(IEnumerable<(string et, string de)> hucreler0, string ad, string etiket, string aciklama)
     {
+        var hucreler = hucreler0.ToList();
         double? bek = null, menzil = null; double haz = 0; bool? hedef = null, alan = null; bool hasar = false, yakin = Metin.TrSade(etiket ?? "").Contains("YAKIN");
         foreach (var (et, de) in hucreler)
         {
@@ -146,7 +147,12 @@ public static class Karar
         bool gor = new[] { "GORUNMEZ", "KAYBOL", "GIZLEN", "SAKLAN" }.Any(metin.Contains);
         var es = Metin.TrSade(etiket ?? "");
         bool uzak = !yakin && ((menzil ?? 0) > 3 || new[] { "UZAK", "BUYU", "MENZIL", "OK " }.Any(es.Contains));
-        string tur = !hasar || (gor && hedef != true) ? "kapali" : hedef == true || (hedef == null && alan == false) ? "hedefli" : "alan";
+        // Erdem 18 Ara: hedef gerektiren ya da tek hedefli → hedefli (1-2-3); alan etkili → alan (F1-5-4); hasarsız/görünmezlik → pasif (F2).
+        int okunan = hucreler.Count(h => new[] { "BEKLEME", "HAZIR", "HEDEF", "ALAN", "HASAR", "MENZIL" }.Any(Metin.TrSade(h.et ?? "").StartsWith));
+        bool pasif = (gor && hedef != true) || (!hasar && okunan >= 3);
+        string tur = pasif ? "kapali" : hedef == true || alan == false ? "hedefli" : alan == true || hedef == false ? "alan" : hasar ? "alan" : "kapali";
+        var bil = Bilinen(Metin.AdDuzelt(ad));
+        if (bil is { } bb) return new BeceriBilgi(bb.ad, bek, haz, hedef, alan, hasar, yakin, menzil, gor, uzak, bb.tur);
         return new BeceriBilgi(Metin.AdDuzelt(ad), bek, haz, hedef, alan, hasar, yakin, menzil, gor, uzak, tur);
     }
     /// <summary>Bilgi kutusundan en az bir bilinen etiket (Bekleme/Hazırlık/Hedef/Alan/Hasar/Menzil) okundu mu? Okunmadıysa beceri "pasif" sayılmaz, "bilinmiyor" olur.</summary>
@@ -158,7 +164,7 @@ public static class Karar
         return new Beceri
         {
             Aktif = !kapali, Ad = string.IsNullOrEmpty(b.Ad) ? "Beceri" : b.Ad, Tus = tus ?? "",
-            Bekleme = b.Bekleme is double cd && cd > 0 ? Math.Round(Math.Max(1.0, cd / 3), 1) : 3.0,
+            Bekleme = b.Bekleme is double cd && cd > 0 ? Math.Round(cd, 1) : 0, Tekrar = b.Bekleme is double cd2 && cd2 > 0 ? Math.Round(Math.Max(1.0, cd2 / 3), 1) : 3.0,
             Cast = Math.Round(Math.Min(3.0, b.Hazirlik + 0.3), 1), Hedef = "hepsi",
             Mesafe = b.Uzak ? (b.Menzil ?? 0) : b.Tur == "alan" ? 3 : 0, Dovus = b.Tur == "alan" && !b.Uzak
         };
@@ -171,21 +177,41 @@ public static class Karar
     };
     public const double YUVA_Y = .916, YUVA_BOY = .0105;
     public static readonly string[] BECERI_YUVALAR = { "1", "2", "3", "4", "5", "F1", "F2", "F3" };
-    static readonly string[] HEDEFLI_SIRA = { "1", "2", "3", "4", "5", "F1", "F2" }, ALAN_SIRA = { "4", "5", "F1", "F2", "3", "2", "1" }, KAPALI_SIRA = { "F3", "F2", "F1", "5", "4", "3", "2", "1" };
-    static readonly Dictionary<string, string[]> IZINLI = new() { ["hedefli"] = new[] { "1", "2", "3", "4" }, ["alan"] = new[] { "4", "5", "F1", "F2" } };
-    /// <summary>[(kart_no, tuş)]: hedefliler 1-4, alan 4-5-F1-F2, kapalılar sondan.</summary>
+    /// <summary>Yuva bölgeleri (Erdem 18 Ara): hedefli 1-2-3, alan F1-5-4, pasif F2. Bölge dolarsa F3, sonra öteki bölgelerin boş yuvaları. F4-F5 iksir.</summary>
+    public static readonly Dictionary<string, string[]> BOLGE = new() { ["hedefli"] = new[] { "1", "2", "3" }, ["alan"] = new[] { "F1", "5", "4" }, ["kapali"] = new[] { "F2" } };
+    static readonly Dictionary<string, string[]> TASMA = new()
+    {
+        ["hedefli"] = new[] { "F3", "4", "5", "F1", "F2" }, ["alan"] = new[] { "F3", "3", "2", "1", "F2" }, ["kapali"] = new[] { "F3", "F1", "5", "4", "3", "2", "1" }
+    };
+    /// <summary>Rotasyon (tablo) sırası: 1, 2, 3, F1, 5, 4, F2, F3.</summary>
+    public static readonly string[] TABLO_SIRA = { "1", "2", "3", "F1", "5", "4", "F2", "F3" };
+    /// <summary>[(kart_no, tuş)]. Bar yok sayılır, düzen her öğrenmede baştan kurulur; beceriler kart sırasıyla bölgelerine dizilir. "bilinmiyor" bara konmaz.</summary>
     public static List<(int kart, string tus)> YuvaPlani(IList<BeceriBilgi> bl)
     {
-        var serbest = BECERI_YUVALAR.ToList(); var plan = new List<(int, string)>();
-        foreach (var (tur, sira) in new[] { ("hedefli", HEDEFLI_SIRA), ("alan", ALAN_SIRA), ("kapali", KAPALI_SIRA) })
+        var serbest = BECERI_YUVALAR.ToList(); var plan = new List<(int, string)>(); var kalan = new List<int>();
+        foreach (var tur in new[] { "hedefli", "alan", "kapali" })
             for (int i = 0; i < bl.Count; i++)
             {
                 if (bl[i].Tur != tur) continue;
-                var aday = sira.Where(serbest.Contains).ToList(); if (aday.Count == 0) continue;
-                var iz = IZINLI.GetValueOrDefault(tur) ?? Array.Empty<string>();
-                var k = aday.FirstOrDefault(iz.Contains) ?? aday[0]; plan.Add((i, k)); serbest.Remove(k);
+                var k = BOLGE[tur].FirstOrDefault(serbest.Contains); if (k == null) { kalan.Add(i); continue; }
+                plan.Add((i, k)); serbest.Remove(k);
             }
+        foreach (var i in kalan) { var k = TASMA[bl[i].Tur].FirstOrDefault(serbest.Contains); if (k != null) { plan.Add((i, k)); serbest.Remove(k); } }
         return plan;
+    }
+    /// <summary>Bilinen beceriler (oyun bilgisi, misarehber 14 Ara): okunan ad bunlardan birine çok benziyorsa doğru yazımı ve türü kullanılır.
+    /// Ekranda okunan bekleme/hazırlık değişmez. Bilinmeyen (başka sınıf) beceriler yalnız ekrandan okunur.</summary>
+    public static readonly (string ad, string tur)[] BILINEN =
+    {
+        ("Ölüm Sarmalı", "alan"), ("Hayalet Darbe", "alan"), ("Gölge Akını", "hedefli"), ("Gölgede Kaybol", "kapali"),
+        ("Gölge Yükselişi", "hedefli"), ("Hançer Girdabı", "alan"), ("Geri Adım", "hedefli")
+    };
+    public static (string ad, string tur)? Bilinen(string okunan)
+    {
+        var k = Metin.Katla(Metin.TrSade(okunan ?? "")); if (k.Length < 4) return null;
+        (string, string)? en = null; double eb = 0, ik = 0;
+        foreach (var b in BILINEN) { var r = Metin.Benzerlik(k, Metin.Katla(Metin.TrSade(b.ad))); if (r > eb) { ik = eb; eb = r; en = b; } else if (r > ik) ik = r; }
+        return eb >= 0.75 && eb - ik >= 0.08 ? en : null;
     }
 }
 

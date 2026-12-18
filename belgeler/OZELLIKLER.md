@@ -33,25 +33,28 @@ Eski bot (lViRTuSl/MisaYardimci, Python) ve Android uygulamasındaki her özelli
 
 Ağ trafiği (Iris) okuma bu sürümde yok; sonraki aşama.
 
-## Eski botun kuralları (misa_yardimci.py + DEVIR_NOTU, 17–18 Ara; MiSABoT'ta aynen)
+## Eski botun kuralları (misa_yardimci.py + DEVIR_NOTU, 17–18 Ara) ve Erdem'in 18 Ara düzeltmeleri
 
 ### Beceri öğrenme (V sayfası)
-- Her şey V sayfasından okunur; ad/sınıf listesi yok (yeni beceriler ve diğer sınıflar aynı kuralla). AKTİF sekmesi, en çok 7 kart (x = 370 + 121,5·i, y = 826; 1920×1080'e göre, pencereye oranlanır). Simge doygunluğu < 40 = kart yok.
+- Her şey V sayfasından okunur (yeni beceriler ve diğer sınıflar aynı kuralla). **Yeni (2.3.0):** okunan ad bilinen 7 Ninja becerisinden birine ≥ %75 benziyorsa (Katla+TrSade, ikinciden en az 8 puan önde) doğru yazımı ve türü kullanılır (ör. "Colgedekaybol" → Gölgede Kaybol, pasif). Bekleme/hazırlık yine ekrandan. AKTİF sekmesi, en çok 7 kart (x = 370 + 121,5·i, y = 826; 1920×1080'e göre, pencereye oranlanır). Simge doygunluğu < 40 = kart yok.
 - Bilgi kutusundaki 8 hücre ETİKETE göre okunur (sıra beceriye göre değişir; ör. Hançer Girdabı'nda Hedef satırı yok): Bekleme, Hazırlık, Hedef, Alan, Hasar, Menzil.
 - Tür:
-  - **hedefli**: "Hasar" var ve Hedef "Gerekli" (ya da Hedef yok, Alan "Tek hedef").
-  - **alan**: "Hasar" var, Hedef "Gerektirmez" ya da Alan "Alan hasarı".
-  - **pasif (kapalı)**: "Hasar" yok, ya da ad/etiket/açıklamada görünmez·kaybol·gizlen·saklan geçiyor ve hedef gerektirmiyor. Hedefli + hasarlı ışınlanma (Geri Adım: "gözden kaybol, arkasında belir, sapla") hedefli sayılır.
+  - **hedefli** (Erdem 18 Ara: hedef gerektiren ya da tek hedefli): Hedef "Gerekli" ya da Alan "Tek hedef".
+  - **alan**: Alan "Alan hasarı" ya da Hedef "Gerektirmez".
+  - **pasif (kapalı)**: en az 3 etiket okunduğu halde "Hasar" yok (okunamayan hücre yüzünden pasif sayılmaz), ya da ad/etiket/açıklamada görünmez·kaybol·gizlen·saklan geçiyor ve hedef gerektirmiyor. Hedefli + hasarlı ışınlanma (Geri Adım: "gözden kaybol, arkasında belir, sapla") hedefli sayılır.
   - **bilinmiyor** (MiSABoT ek güvenliği): bilgi kutusundan hiçbir etiket okunamadıysa pasif SAYILMAZ; bara konmaz, uyarı verilir. Kartların yarısı ya da fazlası okunamazsa tablo ve bar hiç değişmez.
 - Yuvalar (bar her öğrenmede baştan kurulur, dolu olsa da):
-  - hedefliler kart sırasıyla **1-2-3-4** (taşarsa 5, F1, F2),
-  - alanlar kalanlardan **4-5-F1-F2** (taşarsa 3, 2, 1),
-  - pasifler **F3 → F2 → F1** (sonra 5…1); hedefli/alan F3'e konmaz.
+  - **Erdem 18 Ara (eski 1-4 / 4-5-F1-F2 / F3 kuralının yerine):** hedefliler kart sırasıyla **1 → 2 → 3**, alanlar **F1 → 5 → 4**, pasif **F2**.
+  - Bölge dolarsa önce F3, sonra öteki bölgelerin boş yuvaları (hedefli: 4, 5, F1, F2; alan: 3, 2, 1, F2; pasif: F1, 5, 4…).
+  - Tablo (rotasyon) sırası yuvaya göre: 1, 2, 3, F1, 5, 4, F2, F3.
   - **F4 = MP iksiri, F5 = HP iksiri**, beceri konmaz.
 - Sürükleme kartın V sayfasındaki gerçek sırasından tutar (okunamayan kart atlanınca kayma olmaz); bırakınca simge eşleşmesi ≥ 0,72 ile doğrulanır, tutmazsa bir kez yavaş sürüklenir, yine tutmazsa tuş yazılmaz + uyarı.
-- Tabloya: basma aralığı = bekleme / 3 (en az 1 sn, okunamazsa 3 sn), hazırlama = hazırlık + 0,3 (en çok 3). Pasifler tuşuyla ama kapalı (⛔) girer, kullanıcı açabilir.
+- Tabloya: **Bekleme sn = oyundaki bekleme süresi** (okunamazsa 0 + uyarı), **Tekrar sn** = bekleme / 3 (en az 1, okunamazsa 3; bot o beceriye en erken bu kadar sonra yeniden basar, eski botun basma aralığı), Cast = hazırlık + 0,3 (en çok 3). Eski ayarlarda Tekrar boşsa Bekleme kullanılır. Pasifler tuşuyla ama kapalı (⛔) girer, kullanıcı açabilir.
 - Hedefli: mesafe 0, "yalnız dövüşte" işaretsiz (Z/R zaten hedefe yürür). Yakın alan: yalnız dövüşte. Uzak (menzil > 3 m ya da etikette uzak/büyü/menzil/ok): mesafe = menzil, dövüş şartı yok.
 - Öğrenme sırasında bot durur, F9 durdurur; sonuç "Otomatik" profiline yazılır, eski liste "Kendi ayarım"da saklanır.
+- Teşhis: her öğrenmede V sayfası, her kartın bilgi kutusu/adı ve okunanlar `ornekler/beceri_<zaman>/` altına yazılır (son 5 tutulur, rapor paketine girer).
+- Arayüz (2.3.0): sonuç ve uyarılar pencereyi kilitleyen mesaj kutusuyla değil, sayfadaki durum satırı + alt bilgi şeridiyle (pencere arkadaysa tepsi balonu) gösterilir. Eskiden oyun öndeyken açılan kutu pencerenin arkasında kalıp tüm düğmeleri kilitliyordu.
+- Derleme sunucusu her sürümde arayüz otomasyon testi çalıştırır (`--arayuz-testi`): her sayfadaki her düğme/kutu/tablo fareyle ulaşılabilir ve etkin mi; Beceriler'de Aktif/Yalnız dövüşte kutuları, Yukarı/Aşağı, HP durdur, Profil, Becerileri öğren ve Simge öğret gerçek tıklamayla denenir. Hata varsa sürüm yayınlanmaz.
 
 ### Rotasyon
 - Sıradaki beceriden başlanır (1,2,3,4,5,F1,F2,1,…); kapalı, tuşu geçersiz ya da hedef türü uymayan atlanır.

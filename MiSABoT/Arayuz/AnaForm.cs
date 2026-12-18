@@ -12,6 +12,16 @@ public sealed partial class AnaForm : Form
     readonly NotifyIcon tepsi = new() { Text = "MiSABoT" };
     readonly Dictionary<string, Icon> simgeler = new(); string tepsiDurum;
     OyunPaneli panel; bool gizliBasla, kapaniyor;
+    Label lBilgi; readonly System.Windows.Forms.Timer bilgiZ = new() { Interval = 15000 };
+    /// <summary>Bilgi iletisi: pencereyi kilitleyen mesaj kutusu yerine alt şeritte gösterilir (tıklayınca kapanır).
+    /// Pencere gizli ya da arkadaysa tepsi balonu da çıkar. Oyun öndeyken açılan kalıcı kutu pencereyi kilitliyordu.</summary>
+    public void Bilgi(string s)
+    {
+        if (InvokeRequired) { try { BeginInvoke(() => Bilgi(s)); } catch { } return; }
+        lBilgi.Text = s.Replace("\n", "  ·  ").Replace("\r", ""); lBilgi.Visible = true; bilgiZ.Stop(); bilgiZ.Start(); SonBilgi = s;
+        if (!Onizlemede && (!Visible || !ContainsFocus)) try { tepsi.ShowBalloonTip(6000, "MiSABoT", s.Length > 250 ? s[..250] : s, ToolTipIcon.Info); } catch { }
+    }
+    public string SonBilgi = "";
 
     public AnaForm(Motor m, Program.DevamBilgi devam)
     {
@@ -19,7 +29,9 @@ public sealed partial class AnaForm : Form
         BackColor = Tema.Bg; ForeColor = Tema.Yazi; Font = Tema.F; KeyPreview = true; Tema.KoyuBaslik(this);
         try { Icon = Icon.ExtractAssociatedIcon(Guncelleme.Exe); } catch { }
         lTeshis = new Label { Dock = DockStyle.Bottom, Height = 26, Font = Tema.FKucuk, ForeColor = Tema.Soluk, BackColor = Tema.Kenar, Padding = new Padding(16, 0, 16, 0), TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = true };
-        Controls.Add(tabs); Controls.Add(lTeshis);
+        lBilgi = new Label { Dock = DockStyle.Bottom, AutoSize = false, Height = 34, Font = Tema.F, ForeColor = Tema.Yazi, BackColor = Color.FromArgb(40, 56, 96), Padding = new Padding(16, 0, 16, 0), TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = true, Visible = false, Cursor = Cursors.Hand };
+        lBilgi.Click += (_, _) => lBilgi.Visible = false; bilgiZ.Tick += (_, _) => { bilgiZ.Stop(); lBilgi.Visible = false; };
+        Controls.Add(tabs); Controls.Add(lTeshis); Controls.Add(lBilgi); Controls.SetChildIndex(lBilgi, 1);
         lSurum = new Label { Dock = DockStyle.Top, Height = 40, Font = Tema.FKucuk, ForeColor = Tema.Soluk, BackColor = Tema.Kenar, AutoEllipsis = true };
         tabs.MenuAlt.Controls.Add(lSurum);
         AnaSayfa(); BecerilerSayfa(); YaratiklarSayfa(); VerimlilikSayfa(); SozlukSayfa(); OgrenilenSayfa(); TelefonSayfa(); AyarlarSayfa(); KilavuzSayfa();
@@ -27,7 +39,7 @@ public sealed partial class AnaForm : Form
         if (!Onizlemede) { var e = Screen.FromPoint(Cursor.Position).WorkingArea; MinimumSize = new Size(Math.Min(MinimumSize.Width, e.Width), Math.Min(MinimumSize.Height, e.Height)); Size = new Size(Math.Min(Width, e.Width), Math.Min(Height, e.Height)); }
         TepsiKur(); PanelDegis();
         m.Degisti += () => { try { BeginInvoke(AnahtarlariYenile); } catch { } };
-        m.BeceriBitti += s => { try { BeginInvoke(() => { IzgaralariBagla(); MessageBox.Show(this, s, "Beceri öğrenme"); }); } catch { } };
+        m.BeceriBitti += s => { try { BeginInvoke(() => { IzgaralariBagla(); Bilgi(s); BeceriDurum(s); }); } catch { } };
         m.IstatResim = () => { try { return (byte[])Invoke(() => IstatPng()); } catch { return null; } };
         zaman.Tick += (_, _) => Guncelle(); zaman.Start();
         gizliBasla = devam?.Gizli ?? a.Arayuz.GizliBasla;
@@ -129,7 +141,7 @@ public sealed partial class AnaForm : Form
                                          ("baglan", "Kopunca yeniden bağlan"), ("olunce_durdur", "Ölünce durdur"), ("gozlem_modu", "Gözlem: yalnız izle"), ("oyun_yard", "Oyunun yardımcısını kullan") })
         {
             var ch = new Anahtar { Text = ad, Checked = m.AnahtarOku(k), BackColor = Tema.Kart }; anahtar[k] = ch;
-            ch.Click += (_, _) => { var s = m.AnahtarYaz(k, ch.Checked); if (ch.Checked != m.AnahtarOku(k)) { ch.Checked = m.AnahtarOku(k); MessageBox.Show(this, s, "MiSABoT"); } if (k == "gozlem_modu") D.Gozlem = a.GozlemModu; };
+            ch.Click += (_, _) => { var s = m.AnahtarYaz(k, ch.Checked); if (ch.Checked != m.AnahtarOku(k)) { ch.Checked = m.AnahtarOku(k); Bilgi(s); } if (k == "gozlem_modu") D.Gozlem = a.GozlemModu; };
             oz.Add(ch);
         }
         var kOz = Tema.Kartla("Özellikler", Kutu(oz.ToArray()));
@@ -164,17 +176,17 @@ public sealed partial class AnaForm : Form
         sol.Resize += (_, _) => { lUyari.MaximumSize = new Size(Math.Max(100, sol.Width - Tema.S(40)), 0); lMesaj.MaximumSize = new Size(Math.Max(100, sol.Width - Tema.S(40)), 0); };
     }
 
-    void ArsivAc() { try { Directory.CreateDirectory(Arsiv.Kok); System.Diagnostics.Process.Start("explorer.exe", "\"" + Arsiv.Kok + "\""); } catch (Exception e) { MessageBox.Show(this, e.Message, "Arşiv"); } }
+    void ArsivAc() { try { Directory.CreateDirectory(Arsiv.Kok); System.Diagnostics.Process.Start("explorer.exe", "\"" + Arsiv.Kok + "\""); } catch (Exception e) { Bilgi("Arşiv: " + e.Message); } }
 
     void Arka(Func<string> is_)
     {
         Cursor = Cursors.WaitCursor;
-        Task.Run(() => { string s; try { s = is_(); } catch (Exception e) { s = "Hata: " + e.Message; } try { BeginInvoke(() => { Cursor = Cursors.Default; MessageBox.Show(this, s, "MiSABoT"); }); } catch { } });
+        Task.Run(() => { string s; try { s = is_(); } catch (Exception e) { s = "Hata: " + e.Message; } try { BeginInvoke(() => { Cursor = Cursors.Default; Bilgi(s); }); } catch { } });
     }
 
     void GeminiSor()
     {
-        if (!Gemini.Hazir) { MessageBox.Show(this, "Önce Telefon sekmesinde Gemini anahtarını girip açın.", "Gemini"); tabs.SelectedIndex = 6; return; }
+        if (!Gemini.Hazir) { Bilgi("Önce Telefon sekmesinde Gemini anahtarını girip açın."); tabs.SelectedIndex = 6; return; }
         var s = Tema.Sor(this, "Gemini'ye sor", "Soru (boş: ekranda ne oluyor, neden takıldı):"); if (s == null) return;
         Arka(() => m.Komut("sor " + s, false));
     }

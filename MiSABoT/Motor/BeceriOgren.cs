@@ -79,6 +79,9 @@ public partial class Motor
             if (!Acik()) return (null, "Beceri sayfası açılamadı (V). Sayfa açık kaldıysa kapatın, sonra tekrar deneyin.");
         }
         var (sx, sy) = Pk(575, 195); P.Tikla(sx, sy); Zaman.Uyu(0.5);
+        var ornek = Path.Combine(Ayarlar.Klasor, "ornekler", "beceri_" + DateTime.Now.ToString("yyyyMMdd_HHmmss")); var kayit = new List<object>();
+        try { foreach (var d in new DirectoryInfo(Path.Combine(Ayarlar.Klasor, "ornekler")).GetDirectories("beceri_*").OrderByDescending(d => d.Name).Skip(4)) d.Delete(true); } catch { }
+        void Sakla(string ad, Goruntu g) { try { if (g != null) { Directory.CreateDirectory(ornek); File.WriteAllBytes(Path.Combine(ornek, ad + ".png"), Png.Kodla(g)); } } catch { } }
         var kartlar = new List<Karar.BeceriBilgi>(); var kartNo = new List<int>(); var simge = new List<Goruntu>(); var uyari = new List<string>(); string onceki = null;
         for (int i = 0; i < KART_N; i++)
         {
@@ -97,12 +100,17 @@ public partial class Motor
             onceki = ad;
             var hucre = new List<(string, string)>();
             foreach (var h in BS_HUCRE) { var c = HucreOku(Kirp(h[0], h[1], h[0] + 180, h[1] + 40)); if (c != null) hucre.Add(c.Value); }
-            var kad = Ocr.Metin(Kirp(x - 60, 853, x + 60, 872), 2);
-            var b = Karar.BeceriAyristir(hucre, Metin.AdBirlestir(ad, kad), Ocr.Metin(Kirp(305, 586, 1170, 605), 2), Ocr.Metin(Kirp(305, 660, 1170, 682), 2));
-            if (!Karar.BilgiOkundu(hucre)) { b = b with { Tur = "bilinmiyor" }; uyari.Add($"{b.Ad}: bilgi kutusu okunamadı (bara konmadı)"); }
-            if (b.Bekleme == null && b.Tur != "kapali") uyari.Add($"{b.Ad}: bekleme süresi okunamadı (3 sn yazıldı)");
+            var kad = Ocr.Metin(Kirp(x - 60, 853, x + 60, 872), 2); var et = Ocr.Metin(Kirp(305, 586, 1170, 605), 2); var ac = Ocr.Metin(Kirp(305, 660, 1170, 682), 2);
+            var b = Karar.BeceriAyristir(hucre, Metin.AdBirlestir(ad, kad), et, ac);
+            // Teşhis: V sayfası ve okunanlar ornekler/beceri_*/ altına (rapor paketine girer; okuma bozuksa düzeltmek için)
+            if (i == 0) Sakla("v_sayfasi", D.Rect is { } rr ? Yakala(rr) : null);
+            Sakla($"kart{i + 1}_bilgi", Kirp(1190, 240, 1610, 480)); Sakla($"kart{i + 1}_ad", Kirp(305, 586, 1170, 682));
+            kayit.Add(new { kart = i + 1, baslik = ad, kartAdi = kad, etiket = et, aciklama = ac, hucre = hucre.Select(h => new[] { h.Item1, h.Item2 }), sonuc = b });
+            if (!Karar.BilgiOkundu(hucre) && Karar.Bilinen(b.Ad) == null) { b = b with { Tur = "bilinmiyor" }; uyari.Add($"{b.Ad}: bilgi kutusu okunamadı (bara konmadı)"); }
+            if (b.Bekleme == null && b.Tur != "kapali") uyari.Add($"{b.Ad}: bekleme süresi okunamadı (tekrar 3 sn yazıldı)");
             kartlar.Add(b); kartNo.Add(i); simge.Add(ikon);
         }
+        try { Directory.CreateDirectory(ornek); File.WriteAllText(Path.Combine(ornek, "okunan.json"), System.Text.Json.JsonSerializer.Serialize(kayit, Ayarlar.J)); } catch { }
         if (kartlar.Count == 0) { P.TusBir("v"); return (null, "Hiç beceri okunamadı. " + string.Join("; ", uyari)); }
         if (kartlar.Count(b => b.Tur == "bilinmiyor") * 2 >= kartlar.Count)
         { P.TusBir("v"); return (null, "Beceri bilgi kutusu okunamadı (bekleme, hedef, hasar). Tablo ve bar değişmedi. Oyunu 1920×1080 ya da pencerede net yazıyla deneyin."); }
@@ -128,14 +136,14 @@ public partial class Motor
         P.TusBir("v"); Zaman.Uyu(0.8); if (Acik()) P.TusBir("ESC");
         for (int i = 0; i < kartlar.Count; i++)
         {
-            if (kartlar[i].Tur == "hedefli" && tusOf.TryGetValue(i, out var t) && !"1234".Contains(t)) uyari.Add($"{kartlar[i].Ad} hedefli ama {t} yuvasında (1-4 dolu)");
+            if (Karar.BOLGE.TryGetValue(kartlar[i].Tur, out var bo) && tusOf.TryGetValue(i, out var t) && !bo.Contains(t)) uyari.Add($"{kartlar[i].Ad} {(kartlar[i].Tur == "kapali" ? "pasif" : kartlar[i].Tur)} ama {t} yuvasında (bölgesi dolu)");
             if (!tusOf.ContainsKey(i)) uyari.Add($"{kartlar[i].Ad} barda yok ve boş yuva bulunamadı (tuşsuz)");
         }
         int TurS(string t) => t == "hedefli" ? 0 : t == "alan" ? 1 : t == "kapali" ? 2 : 3;
-        var sira = Enumerable.Range(0, kartlar.Count).OrderBy(i => TurS(kartlar[i].Tur)).ThenBy(i => tusOf.TryGetValue(i, out var k) ? Array.IndexOf(Karar.BECERI_YUVALAR, k) : 99).ThenBy(i => i);
+        var sira = Enumerable.Range(0, kartlar.Count).OrderBy(i => tusOf.TryGetValue(i, out var k) ? Array.IndexOf(Karar.TABLO_SIRA, k) : 99).ThenBy(i => TurS(kartlar[i].Tur)).ThenBy(i => i);
         var satir = sira.Select(i => Karar.BeceriSatiri(kartlar[i], tusOf.GetValueOrDefault(i))).ToList();
         int hd = kartlar.Count(b => b.Tur == "hedefli"), al = kartlar.Count(b => b.Tur == "alan"), kp = kartlar.Count(b => b.Tur == "kapali");
-        var mesaj = $"{kartlar.Count} beceri öğrenildi: {hd} hedefli, {al} alan" + (kp > 0 ? $", {kp} pasif (görünmezlik/hasarsız, tabloda kapalı)" : "")
+        var mesaj = $"{kartlar.Count} beceri öğrenildi: {hd} hedefli, {al} alan" + (kp > 0 ? $", {kp} pasif (tabloda kapalı)" : "")
             + (surukle.Count > 0 ? ". Bara konan: " + string.Join(", ", surukle) : "") + (uyari.Count > 0 ? ". Uyarı: " + string.Join("; ", uyari) : "") + ". Profil: Otomatik.";
         return (satir, mesaj);
     }

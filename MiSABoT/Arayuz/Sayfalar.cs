@@ -8,10 +8,28 @@ public sealed partial class AnaForm
 {
     // ---------------- Beceriler ----------------
     readonly DataGridView gRot = new() { Dock = DockStyle.Fill }, gBuff = new() { Dock = DockStyle.Fill }, gSur = new() { Dock = DockStyle.Fill };
-    object bagliBeceri; ComboBox cbProfil; NumericUpDown nMinHp;
+    object bagliBeceri; ComboBox cbProfil; NumericUpDown nMinHp; Label lBeceriDurum;
+    void BeceriDurum(string t) { if (lBeceriDurum == null) return; lBeceriDurum.Text = t; lBeceriDurum.Visible = t.Length > 0; }
+    void ProfilGoster() { if (cbProfil == null) return; var i = cbProfil.Items.IndexOf(a.Profil ?? ""); cbProfil.SelectedIndex = i >= 0 ? i : 0; }
+    /// <summary>Evet/hayır hücreleri: koyu temada belirgin anahtar kutusu (işaretliyse dolu, ✓), tek tıkla değişir ve hemen kaydedilir.</summary>
+    static void OnayHucreleri(DataGridView g)
+    {
+        g.CurrentCellDirtyStateChanged += (_, _) => { if (g.IsCurrentCellDirty && g.CurrentCell is DataGridViewCheckBoxCell) g.CommitEdit(DataGridViewDataErrorContexts.Commit); };
+        g.CellValueChanged += (_, e) => { if (e.RowIndex >= 0 && g.Columns[e.ColumnIndex] is DataGridViewCheckBoxColumn) Ayarlar.Kaydet(); };
+        g.CellPainting += (_, e) =>
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0 || g.Columns[e.ColumnIndex] is not DataGridViewCheckBoxColumn) return;
+            e.PaintBackground(e.ClipBounds, (e.State & DataGridViewElementStates.Selected) != 0);
+            bool ac = e.Value is true; int b = Tema.S(18); var r = new Rectangle(e.CellBounds.X + (e.CellBounds.Width - b) / 2, e.CellBounds.Y + (e.CellBounds.Height - b) / 2, b, b);
+            var gr = e.Graphics; gr.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            if (ac) Tema.Doldur(gr, Tema.Vurgu, r, Tema.S(4f)); else { using var yol = Tema.Yuvarlak(r, Tema.S(4f)); using var k = new Pen(Tema.Soluk, 1.5f); gr.DrawPath(k, yol); }
+            if (ac) { using var k = new Pen(Color.White, Tema.S(2f)); gr.DrawLines(k, new[] { new PointF(r.X + b * 0.25f, r.Y + b * 0.52f), new PointF(r.X + b * 0.43f, r.Y + b * 0.7f), new PointF(r.X + b * 0.76f, r.Y + b * 0.32f) }); }
+            e.Handled = true;
+        };
+    }
     static readonly Dictionary<string, string> BASLIK = new()
     {
-        ["Aktif"] = "Aktif", ["Ad"] = "Ad", ["Tus"] = "Tuş", ["Bekleme"] = "Bekleme sn", ["Cast"] = "Cast sn", ["Hedef"] = "Hedef türü", ["Mesafe"] = "En fazla m", ["Dovus"] = "Yalnız dövüşte",
+        ["Aktif"] = "Aktif", ["Ad"] = "Ad", ["Tus"] = "Tuş", ["Bekleme"] = "Bekleme sn", ["Tekrar"] = "Tekrar sn", ["Cast"] = "Cast sn", ["Hedef"] = "Hedef türü", ["Mesafe"] = "En fazla m", ["Dovus"] = "Yalnız dövüşte",
         ["Sure"] = "Süre sn", ["Erken"] = "Erken sn", ["Mod"] = "Mod", ["Aralik"] = "Her kaç sn", ["Kosul"] = "Ne zaman", ["Parilti"] = "Parlıyorsa basma"
     };
 
@@ -24,28 +42,30 @@ public sealed partial class AnaForm
     void IzgaralariBagla()
     {
         bagliBeceri = a.Rotasyon.Beceriler; Bagla(gRot, a.Rotasyon.Beceriler); Bagla(gBuff, a.Buffler); Bagla(gSur, a.Surekli);
-        if (cbProfil != null) { cbProfil.Text = a.Profil; nMinHp.Value = (decimal)Uyum.Clamp(a.Rotasyon.MinHp, 0, 100); }
+        if (cbProfil != null) { ProfilGoster(); nMinHp.Value = (decimal)Uyum.Clamp(a.Rotasyon.MinHp, 0, 100); }
     }
 
     void BecerilerSayfa()
     {
         var s = new Sayfa("Beceriler"); tabs.TabPages.Add(s);
-        foreach (var g in new[] { gRot, gBuff, gSur }) { g.AllowUserToAddRows = true; g.DataError += (_, e) => e.ThrowException = false; g.CellEndEdit += (_, _) => Ayarlar.Kaydet(); g.UserDeletedRow += (_, _) => Ayarlar.Kaydet(); }
+        foreach (var g in new[] { gRot, gBuff, gSur }) { g.AllowUserToAddRows = true; g.DataError += (_, e) => e.ThrowException = false; g.CellEndEdit += (_, _) => Ayarlar.Kaydet(); g.UserDeletedRow += (_, _) => Ayarlar.Kaydet(); OnayHucreleri(g); }
         Tema.Uzat(gRot, 420); Tema.Uzat(gBuff, 300); Tema.Uzat(gSur, 300);
         FlowLayoutPanel Arac(params Control[] c) { var f = new FlowLayoutPanel { AutoSize = true, WrapContents = true, BackColor = Tema.Kart, Padding = new Padding(0, 0, 0, 8) }; foreach (var x in c) { x.Margin = new Padding(0, 2, 8, 2); f.Controls.Add(x); } return f; }
         Label Not(string t) => new Label { AutoSize = true, Font = Tema.FKucuk, ForeColor = Tema.Soluk, BackColor = Tema.Kart, Padding = new Padding(0, 2, 0, 8) , Text = t };
         Label Orta(string t) { var l = Tema.Etiket(t); l.Padding = new Padding(0, 6, 0, 0); return l; }
-        cbProfil = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 140, FlatStyle = FlatStyle.Flat }; cbProfil.Items.AddRange(new object[] { "Kendi ayarım", "Otomatik" }); cbProfil.Text = a.Profil;
-        cbProfil.SelectionChangeCommitted += (_, _) => { m.ProfilSec(cbProfil.Text); IzgaralariBagla(); };
+        cbProfil = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 140, FlatStyle = FlatStyle.Flat }; cbProfil.Items.AddRange(new object[] { "Kendi ayarım", "Otomatik" }); ProfilGoster();
+        cbProfil.SelectionChangeCommitted += (_, _) => { var t = $"{cbProfil.SelectedItem}"; if (t == (a.Profil ?? "")) return; var r = m.ProfilSec(t); IzgaralariBagla(); BeceriDurum(r); };
         nMinHp = new NumericUpDown { Width = 64, Maximum = 100, Value = (decimal)Uyum.Clamp(a.Rotasyon.MinHp, 0, 100) }; Koyu(nMinHp); nMinHp.ValueChanged += (_, _) => { a.Rotasyon.MinHp = (double)nMinHp.Value; Ayarlar.Kaydet(); };
-        var bOgren = Tema.Dugme("Becerileri oyundan öğren", () => { if (!m.BeceriOgren()) MessageBox.Show(this, "Başka bir öğrenme ya da kalibrasyon sürüyor.", "MiSABoT"); else MessageBox.Show(this, "Oyuna geçin; V sayfası açılıp beceriler okunacak. F9 ile iptal.", "Beceri öğren"); }, 0, DugmeTur.Birincil);
+        var bOgren = Tema.Dugme("Becerileri oyundan öğren", () => BeceriDurum(m.BeceriOgren() ? "Beceriler öğreniliyor: oyun öne alınıp V sayfası okunacak. Bu sırada fareye dokunmayın; F9 durdurur." : "Başka bir öğrenme ya da kalibrasyon sürüyor."), 0, DugmeTur.Birincil);
         var kRot = Tema.Kartla("Rotasyon  ·  hedef varken üstten alta", Kutu(
             Arac(Orta("Profil"), cbProfil, bOgren, Tema.Dugme("Yukarı", () => Tasi(-1), 80, DugmeTur.Hayalet), Tema.Dugme("Aşağı", () => Tasi(1), 80, DugmeTur.Hayalet), Orta("HP % altındaysa durdur"), nMinHp),
-            gRot, Not("Tuş: 1-9, 0, F1-F12, q, e, r, z, TAB, SPACE, ALT+1 gibi. Değişiklikler hemen kaydedilir.")));
+            lBeceriDurum = new Label { AutoSize = true, ForeColor = Tema.Yazi, BackColor = Tema.Kart, Padding = new Padding(0, 0, 0, 8), Visible = false }, gRot,
+            Not("Bekleme: oyundaki bekleme süresi. Tekrar: bot o beceriye en erken kaç sn sonra yeniden basar (boşsa bekleme kadar).\nHedefli beceriler 1-2-3, alan becerileri F1-5-4, pasif beceri F2 yuvasına konur; F4-F5 HP/MP iksiri."),
+            Not("Tuş: 1-9, 0, F1-F12, q, e, r, z, TAB, SPACE, ALT+1 gibi. Değişiklikler hemen kaydedilir.")));
         var kBuff = Tema.Kartla("Bufflar", Kutu(Not("Mod: her_zaman · hedef_varken · uyari"), gBuff));
         var kSur = Tema.Kartla("Sürekli tuşlar", Kutu(
-            Arac(Tema.Dugme("Seçili tuşun simgesini öğret", () => { if (gSur.CurrentRow?.DataBoundItem is SurekliTus x) { m.SlotOgret(x.Tus); MessageBox.Show(this, "Bot durmuşken fareyi alttaki simgenin ortasına götürün, F9'a basın.", "Simge öğret"); } }),
-                 Tema.Dugme("Burası köy (öğret)", () => { m.KoyOgret(); MessageBox.Show(this, "Köyün mini haritası kaydedildi. Köyün 2-3 farklı yerinde tekrarlayın.", "Köy"); }),
+            Arac(Tema.Dugme("Seçili tuşun simgesini öğret", () => { if (gSur.CurrentRow?.DataBoundItem is SurekliTus x) { m.SlotOgret(x.Tus); Bilgi("Bot durmuşken fareyi alttaki simgenin ortasına götürün, F9'a basın."); } else Bilgi("Önce Sürekli tuşlar tablosundan bir satır seçin."); }),
+                 Tema.Dugme("Burası köy (öğret)", () => { m.KoyOgret(); Bilgi("Köyün mini haritası kaydedildi. Köyün 2-3 farklı yerinde tekrarlayın."); }),
                  Tema.Dugme("Alan merkezini öğret (F12)", m.AlanOgretBaslat)),
             Not("Ne zaman: her_zaman · hedef_varken · hedef_yokken"), gSur));
         Yigin(s, kRot, kBuff, kSur);
@@ -96,7 +116,7 @@ public sealed partial class AnaForm
         sb.AppendLine(string.Join(";", cols.Select(c => c.HeaderText)));
         foreach (DataGridViewRow r in g.Rows) sb.AppendLine(string.Join(";", cols.Select(c => $"{r.Cells[c.Index].Value}".Replace(';', ','))));
         var f = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), $"misabot_{ad}_{DateTime.Now:yyyyMMdd_HHmm}.csv");
-        File.WriteAllText(f, sb.ToString(), new UTF8Encoding(true)); MessageBox.Show(this, "Masaüstüne kaydedildi: " + Path.GetFileName(f), "CSV");
+        File.WriteAllText(f, sb.ToString(), new UTF8Encoding(true)); Bilgi("Masaüstüne kaydedildi: " + Path.GetFileName(f));
     }
 
     // ---------------- Verimlilik ----------------
@@ -144,7 +164,7 @@ public sealed partial class AnaForm
     }
     void SozDuzelt()
     {
-        if (gSoz.CurrentRow?.Cells[0].Value is not string ad) { MessageBox.Show(this, "Önce tablodan bir satır seçin.", "Ad düzelt"); return; }
+        if (gSoz.CurrentRow?.Cells[0].Value is not string ad) { Bilgi("Önce tablodan bir satır seçin."); return; }
         var d = Tema.Sor(this, "Ad düzelt", $"'{ad}' için doğru yazım (Türkçe harflerle):", ad); if (string.IsNullOrWhiteSpace(d)) return;
         Karar.DuzeltEkle(ad, d); SozYenile();
     }

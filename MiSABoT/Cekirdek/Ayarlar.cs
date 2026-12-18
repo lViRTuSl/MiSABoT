@@ -8,7 +8,7 @@ public class Buff { public bool Aktif { get; set; } = true; public string Ad { g
 public class Beceri
 {
     public bool Aktif { get; set; } = true; public string Ad { get; set; } = ""; public string Tus { get; set; } = "";
-    public double Bekleme { get; set; } public double Cast { get; set; } public string Hedef { get; set; } = "hepsi"; public double Mesafe { get; set; } = 5; public bool Dovus { get; set; }
+    public double Bekleme { get; set; } public double Tekrar { get; set; } public double Cast { get; set; } public string Hedef { get; set; } = "hepsi"; public double Mesafe { get; set; } = 5; public bool Dovus { get; set; }
     [JsonIgnore] public double Son;
 }
 public class SurekliTus { public bool Aktif { get; set; } = true; public string Ad { get; set; } = ""; public string Tus { get; set; } = ""; public double Aralik { get; set; } = 1.0; public string Kosul { get; set; } = "her_zaman"; public bool Parilti { get; set; } [JsonIgnore] public double Son; }
