@@ -22,9 +22,17 @@ Sonraki Claude oturumu için. Başka bir oturum da bu depoya yazabilir: yazmadan
 - Yapı: `Cekirdek/` (ayar, OCR, okuma, karar, veritabanı, güncelleme, ntfy, Gemini), `Motor/` (partial `Motor`: av, beceri, dönüş, oyun yardımcısı, alan, rapor, komut), `Windows/` (P/Invoke, klavye kancası), `Arayuz/` (WinForms).
 - İşletim sistemine her temas `IPlatform` (`P.I`) üzerinden; testler sahte platformla çalışabilir.
 - Linux'ta derlenir (WindowsDesktop ref paketi HintPath), çalıştırma yalnız Windows. Testler: `dotnet test testler/MiSABoT.Testler`.
-- `.github/workflows/bot.yml`: test → OCR modelini indirip göm → tek exe → csproj `<Version>` için `vX` release yoksa açar (MiSABoT.exe + .sha256). Yeni sürüm için Version'u artır.
+- `.github/workflows/bot.yml`: test → net48 tek exe → önizleme → csproj `<Version>` için `vX` release yoksa açar (MiSABoT.exe + .sha256). Yeni sürüm için Version'u artır.
 - Güncelleme yalnız `^v\d+\.\d+\.\d+$` etiketlerine bakar (kayit-v* karışmaz).
 - Gerçek oyunda henüz denenmedi; ilk geri bildirimle şablon/oran ayarı gerekebilir.
+
+## v2.1 yapısı (18 Ara 2026)
+- Hedef `net48;net8.0-windows`; yayın net48 (Windows 10/11'de hazır .NET 4.8). Costura yönetilen DLL'leri gömer, onnxruntime.dll gzip gömülü (açılıp LoadLibrary), OCR modeli ilk açılışta iner, sesler ADPCM, SQLite = winsqlite3. Exe ~7 MB (eski bot 115 MB). net48 eksikleri `Cekirdek/Uyum.cs` + Polyfill.
+- Arka plan: oyun önde değilken `PrintWindow(PW_RENDERFULLCONTENT)` ile pencereden okur (boş/donmuş kare denetimi), tuşları `PostMessage WM_KEYDOWN/UP` ile pencereye yollar; tıklama gerekirse oyunu kısa süre öne alıp geri bırakır. `D.Onde`, `D.ArkaOkuma`, `D.Oyunda`. Ayar: `ArkaPlan`. Gerçek oyunda PostMessage'ın tutup tutmadığı Erdem'in denemesiyle doğrulanacak.
+- Ağ destek (`Ag/AgDestek.cs`): Npcap varsa UDP 10803'ü yalnız dinler (gönderme/değiştirme yok, Npcap otomatik kurulmaz). UE başlığından gecikme/kayıp, kaydırılmış `PL_*`/`Msg_*` adlarından harita ve sunucu mesajı; 5 sn trafik yoksa kopuk uyarısı. İsteğe bağlı `kayitlar/ag/*.pcap` (200 MB tavan).
+- Arayüz: `Arayuz/Tema.cs` (kart, anahtar, seçici, yan menü `Gezgin`). Ekran ölçeği: `Tema.Olcek` (açılışta DPI/96), `Tema.Olcekle(form)` sabit ölçüleri büyütür, çizimler `Tema.S()`; yazıları Windows büyütür.
+- Önizleme: `MiSABoT.exe --onizleme <klasör> [ölçek]` her sayfayı 1240x840 ve 1000x680'de çizer, `rapor.txt`'ye KESİK/KISA/TAŞMA/ÇAKIŞMA yazar. CI 1/1.25/1.5 ölçekte çalıştırıp `onizleme` dalına koyar (artifact indirme vekil sunucuda engelli; dal git API ile okunur).
+- Testler: birim + `SahteEkranTesti` (sahte 1280x720 ekran, gerçek motor döngüleri: bar bulma, HP potu önde/arka planda, arka plan kapalıyken tuş yok, sürekli tuş aralığı). `Motor.Baslat(sec)` döngü seçer.
 
 ## Sıradaki
 - Erdem'in ilk deneme geri bildirimi; sonra Iris çözücüsü ve arka planda toplanan kayıtlar.
