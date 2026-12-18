@@ -26,3 +26,10 @@ Sonraki Claude oturumu için. Başka bir oturum da bu depoya yazabilir: yazmadan
 - Aynı sunucuya TCP 7199 TLS (şifreli, `17` başlıklı) + Cloudflare 443 HTTPS bağlantıları da var; bunlar okunmaz.
 - Giden 13 baytlık paketler ≈ onay/ping (saniyede ~18). Etiket başına örnek az, boyut imzası çıkmadı.
 - Sonraki iş önerisi: UE paket + bunch başlığı çözücüsü (kanal açma/kapama = aktör doğdu/yok oldu → yaratık sayımı/ölümü, harita adı, Msg_* sunucu mesajları, bağlantı sağlığı seq/ack'ten). Özellik (HP vb.) çözmek için NetGUID/sınıf eşlemesi gerekir, sonraki aşama.
+
+## 10 dakikalık kayıt sonucu (18 Ara 2026, 601 sn, oyun + ekran kareleri; ham veri depoda yok)
+- UE paket katmanı tamamen çözüldü: `arac/analiz/ue_paket.py` (paketlerin %99,96'sı hatasız). Yapı dosyanın başında.
+- Oyun verisinin tamamı tek kanalda (kanal 2) güvenilmez bunch olarak akıyor: Unreal **Iris** replikasyonu. Klasik aktör kanalı açma/kapama yok; yaratık doğma/ölme ancak Iris çözülünce okunur.
+- Bağlantı sağlığı okunabiliyor: gecikme ortanca ~111 ms (p90 137), kayıp %0. Kasaba/menü anında trafik ~3 kat düşüyor.
+- İstemcinin gönderdiği arayüz adları (W_Inventory, IA_UI_ToggleMap, PL_* …) 5 dakikada bir toplu gidiyor (01:55, 06:55): canlı olay değil, kullanım raporu.
+- Sıradaki iş: Iris DataStream çözücüsü (nesne oluşturma/yok etme, can, konum). Ağır iş; Erdem'in onayına bağlı.
