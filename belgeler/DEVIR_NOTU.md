@@ -32,4 +32,4 @@ Sonraki Claude oturumu için. Başka bir oturum da bu depoya yazabilir: yazmadan
 - Oyun verisinin tamamı tek kanalda (kanal 2) güvenilmez bunch olarak akıyor: Unreal **Iris** replikasyonu. Klasik aktör kanalı açma/kapama yok; yaratık doğma/ölme ancak Iris çözülünce okunur.
 - Bağlantı sağlığı okunabiliyor: gecikme ortanca ~111 ms (p90 137), kayıp %0. Kasaba/menü anında trafik ~3 kat düşüyor.
 - İstemcinin gönderdiği arayüz adları (W_Inventory, IA_UI_ToggleMap, PL_* …) 5 dakikada bir toplu gidiyor (01:55, 06:55): canlı olay değil, kullanım raporu.
-- Sıradaki iş: Iris DataStream çözücüsü (nesne oluşturma/yok etme, can, konum). Ağır iş; Erdem'in onayına bağlı.
+- Erdem kararı (18 Ara): önce ekran okuyan bot yapılacak. Iris çözücüsü sonra, arka planda toplanan kayıtlar ve günlük kota ile ele alınacak.
