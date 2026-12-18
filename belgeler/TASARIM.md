@@ -12,7 +12,7 @@ Kullanıcı hiç müdahale etmeden saatlerce doğru çalışan, hafif, tek parç
 ## Mimari
 - **Dil:** C# .NET 8, tek exe (self-contained, single-file). Hızlı açılır; arka plandaki pencereden görüntü (Windows Graphics Capture); tuşlar oyunun tanıdığı yolla (SendInput / tarama kodu).
 - **Okuma:** Genel OCR yok. Oyunun yazı tipinden öğrenilmiş rakam/harf kalıpları (şablon eşleme); can/mana/bar doluluğu piksel renginden. Yalnız V sayfası gibi nadir ekranlarda küçük ONNX modeli (~10 MB).
-- **Ağdan okuma (pasif):** Kayıt aracının sonucuna göre. Şifresizse olaylar (öldürme, düşen eşya, hasar, bağlantı) paketten okunur. Şifreliyse paket zamanı/boyutu/sıklığından bağlantı kopması, gecikme, sunucu donması ve imzası çıkan olaylar; gerisi ekrandan.
+- **Ağdan okuma (pasif):** İlk kayıt: oyun UDP trafiği ŞİFRESİZ Unreal Engine bit akışı (bkz. DEVIR_NOTU). Önce paket/bunch başlıkları çözülür (aktör doğdu/yok oldu, harita, sunucu mesajları, bağlantı sağlığı); HP vb. özellikler sonraki aşama. Ekran okuma yalnız ağdan gelmeyen bilgiler için.
 - **Durum makinesi:** Bot her an tek bir durumdadır (giriş ekranı, yükleniyor, avda, hedef arıyor, takıldı, öldü, çanta dolu, bağlantı koptu, panel açık…). Her durumun algılanması ve çözüm adımları ayrı; bilinmeyen durumda güvenli bekleme + ekran görüntüsüyle bildirim.
 - **Bekçi süreç:** Ayrı küçük süreç; bot ya da oyun donarsa/kapanırsa yeniden açar, tek kopya kuralını uygular.
 - **Kalibrasyon:** Sabit koordinat yok. Açılışta ekrandaki işaretler (bar çerçeveleri, simgeler) bulunur; çözünürlük/ölçek değişince yeniden. Seviye atlayınca ya da yeni beceri gelince V sayfası yeniden öğrenilir.

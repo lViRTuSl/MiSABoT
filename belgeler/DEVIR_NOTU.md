@@ -19,3 +19,10 @@ Sonraki Claude oturumu için. Başka bir oturum da bu depoya yazabilir: yazmadan
 
 ## Sıradaki
 - Kullanıcının zip'i gelince `oyun.pcap` + `etiketler.csv` incelenip TASARIM'daki "Ağdan okuma" kesinleşecek.
+
+## İlk kayıt sonucu (2026-12-18, 194 sn, 7 etiket; ham kayıt depoya KONMADI)
+- Ana oyun bağlantısı **UDP** (sunucu portu 10803), **şifresiz**: sohbete yazılan `misatest` giden pakette byte hizalı, uzunluk önekli (`08 6d69...`) açıkça göründü.
+- Akış **Unreal Engine** bit paketli replikasyon: her paket `0c` ile başlar, ardından bit düzeyinde sıra/onay alanları (bayt1 +4, bayt3 +1 artıyor), sonra `ffffff` geçmiş bitleri. Metinler 1–7 bit kaymalı: `PL_Empire_1_3` (harita), `Msg_NoTarget` (sunucu mesajı), `IA_Combat_TargetNearestEnemy` (girdi eylemi), `W_Invento…`, `MisaCharacterPanel`; istemci donanım bilgisini de yolluyor.
+- Aynı sunucuya TCP 7199 TLS (şifreli, `17` başlıklı) + Cloudflare 443 HTTPS bağlantıları da var; bunlar okunmaz.
+- Giden 13 baytlık paketler ≈ onay/ping (saniyede ~18). Etiket başına örnek az, boyut imzası çıkmadı.
+- Sonraki iş önerisi: UE paket + bunch başlığı çözücüsü (kanal açma/kapama = aktör doğdu/yok oldu → yaratık sayımı/ölümü, harita adı, Msg_* sunucu mesajları, bağlantı sağlığı seq/ack'ten). Özellik (HP vb.) çözmek için NetGUID/sınıf eşlemesi gerekir, sonraki aşama.
