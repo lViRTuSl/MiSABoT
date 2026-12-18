@@ -144,6 +144,13 @@ public static class Karar
             Mesafe = b.Uzak ? (b.Menzil ?? 0) : b.Tur == "alan" ? 3 : 0, Dovus = b.Tur == "alan" && !b.Uzak
         };
     }
+    /// <summary>Beceri çubuğu yuva merkezleri (pencere genişliğine oran), y oranı ve yarıçap oranı.</summary>
+    public static readonly Dictionary<string, double> YUVA = new()
+    {
+        ["r"] = .3038, ["q"] = .3273, ["e"] = .3507, ["1"] = .3830, ["2"] = .4059, ["3"] = .4294, ["4"] = .4523, ["5"] = .4752,
+        ["F1"] = .5472, ["F2"] = .5706, ["F3"] = .5941, ["F4"] = .6175, ["F5"] = .6410
+    };
+    public const double YUVA_Y = .916, YUVA_BOY = .0105;
     public static readonly string[] BECERI_YUVALAR = { "1", "2", "3", "4", "5", "F1", "F2", "F3" };
     static readonly string[] HEDEFLI_SIRA = { "1", "2", "3", "4", "5", "F1", "F2" }, ALAN_SIRA = { "4", "5", "F1", "F2", "3", "2", "1" }, KAPALI_SIRA = { "F3", "F2", "F1", "5", "4", "3", "2", "1" };
     static readonly Dictionary<string, string[]> IZINLI = new() { ["hedefli"] = new[] { "1", "2", "3", "4" }, ["alan"] = new[] { "4", "5", "F1", "F2" } };
