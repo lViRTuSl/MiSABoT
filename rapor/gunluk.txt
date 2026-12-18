@@ -1,13 +1,3 @@
-2026-12-18 19:53:36 Bar genişliği sayılarla doğrulandı
-2026-12-18 19:54:02 Bar genişliği sayılarla doğrulandı
-2026-12-18 19:54:19 Bar genişliği sayılarla doğrulandı
-2026-12-18 19:55:15 Bar genişliği sayılarla doğrulandı
-2026-12-18 19:55:19 Bar genişliği sayılarla doğrulandı
-2026-12-18 19:57:15 Bar genişliği sayılarla doğrulandı
-2026-12-18 19:57:20 Bar genişliği sayılarla doğrulandı
-2026-12-18 19:57:25 Bar genişliği sayılarla doğrulandı
-2026-12-18 19:57:28 Bar genişliği sayılarla doğrulandı
-2026-12-18 19:57:40 🔊 Oyun yardımcısının süresi bitti. Devralıyorum.
 2026-12-18 19:57:43 Bar genişliği sayılarla doğrulandı
 2026-12-18 19:57:44 Alana dönüyorum (devral)
 2026-12-18 19:57:47 Bar genişliği sayılarla doğrulandı
@@ -297,4 +287,14 @@
 2026-12-18 22:10:26 Bar genişliği sayılarla doğrulandı
 2026-12-18 22:11:16 Bar genişliği sayılarla doğrulandı
 2026-12-18 22:11:37 Bar genişliği sayılarla doğrulandı
+2026-12-18 22:12:47 Bar genişliği sayılarla doğrulandı
+2026-12-18 22:13:06 Bar genişliği sayılarla doğrulandı
+2026-12-18 22:14:05 Bar genişliği sayılarla doğrulandı
+2026-12-18 22:14:09 Bar genişliği sayılarla doğrulandı
+2026-12-18 22:14:12 Bar genişliği sayılarla doğrulandı
+2026-12-18 22:14:13 Bar genişliği sayılarla doğrulandı
+2026-12-18 22:14:43 Bar genişliği sayılarla doğrulandı
+2026-12-18 22:15:38 Bar genişliği sayılarla doğrulandı
+2026-12-18 22:17:07 Bar genişliği sayılarla doğrulandı
+2026-12-18 22:17:17 Bar genişliği sayılarla doğrulandı
 
