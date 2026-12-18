@@ -212,28 +212,6 @@
     "Saydamlik": 0.80000000000000004
   },
   "Kalibrasyon": {
-    "Hp": {
-      "Sol": 113,
-      "Sag": 294,
-      "Y": 60,
-      "Renk": [
-        36,
-        23,
-        118
-      ],
-      "Dogrulandi": true
-    },
-    "Mp": {
-      "Sol": 112,
-      "Sag": 296,
-      "Y": 80,
-      "Renk": [
-        111,
-        65,
-        41
-      ],
-      "Dogrulandi": true
-    },
     "Alanlar": {},
     "Slot": {},
     "PencereBoyut": [
@@ -250,7 +228,13 @@
   "Gemini": {
     "Aktif": true,
     "Anahtar": "",
-    "Model": "gemini-4-hydrogen"
+    "Model": "gemini-4-hydrogen",
+    "Modeller": [],
+    "ModelT": 0,
+    "Kullanilan": "",
+    "AnalizDk": 60,
+    "OtoUygula": false,
+    "SonAnaliz": 0
   },
   "Teshis": {
     "Aktif": true,

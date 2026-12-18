@@ -274,4 +274,11 @@ File name: 'System.Text.Encoding.CodePages, Version=8.0.0.0, Culture=neutral, Pu
    konum: MiSABoT.Motor.RaporDongu()
    konum: MiSABoT.Motor.<>c__DisplayClass79_1.<Baslat>b__2()
 
+2026-12-18 22:33:32 [oto_kalib] System.NullReferenceException: Nesne başvurusu bir nesnenin örneğine ayarlanmadı.
+   konum: MiSABoT.Motor.OtoDogrula()
+   konum: MiSABoT.Motor.OtoKalibDongu()
+
+2026-12-18 22:34:00 [oto_kalib] System.NullReferenceException: Nesne başvurusu bir nesnenin örneğine ayarlanmadı.
+   konum: MiSABoT.Motor.OtoKalibDongu()
+
 
