@@ -8,6 +8,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+env:
+  NUGET_PACKAGES: ${{ github.workspace }}/.nuget
 jobs:
   derle:
     runs-on: windows-latest
@@ -18,16 +20,14 @@ jobs:
           dotnet-version: '8.0.x'
       - name: Test
         run: dotnet test testler/MiSABoT.Testler -c Release
-      - name: OCR modeli
+      - name: Derle
         shell: bash
         run: |
-          mkdir -p MiSABoT/Kaynaklar/ocr
-          U=https://huggingface.co/monkt/paddleocr-onnx/resolve/main/languages/latin
-          curl -fsSL --retry 3 -o MiSABoT/Kaynaklar/ocr/rec.onnx "$U/rec.onnx"
-          curl -fsSL --retry 3 -o MiSABoT/Kaynaklar/ocr/dict.txt "$U/dict.txt"
-          ls -l MiSABoT/Kaynaklar/ocr
-      - name: Derle
-        run: dotnet publish MiSABoT/MiSABoT.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o out
+          dotnet restore MiSABoT/MiSABoT.csproj
+          mkdir -p MiSABoT/Kaynaklar/natif
+          gzip -9 -c "$(cygpath -u "$NUGET_PACKAGES")/microsoft.ml.onnxruntime/1.20.1/runtimes/win-x64/native/onnxruntime.dll" > MiSABoT/Kaynaklar/natif/onnxruntime.dll.gz
+          dotnet build MiSABoT/MiSABoT.csproj -c Release -f net48 --no-restore
+          mkdir -p out && cp MiSABoT/bin/Release/net48/MiSABoT.exe out/
       - name: Ozet
         shell: bash
         run: |

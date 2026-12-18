@@ -4,7 +4,7 @@ namespace MiSABoT;
 
 /// <summary>Yazı okuma: PaddleOCR (PP-OCR Latin, Türkçe harfli) tanıma modeli ONNX Runtime ile.
 /// Algılama modeli yok: bot okuyacağı yeri zaten bildiği için kırpıntı satırlara (yatay izdüşüm) bölünür, her satır tanınır.
-/// Model exe'ye gömülüdür; yoksa modeller/ klasöründen, o da yoksa bir kez indirilir.</summary>
+/// Model gömülü değilse modeller/ klasöründen, o da yoksa ilk açılışta bir kez indirilir (~8 MB).</summary>
 public static class Ocr
 {
     public const string URL = "https://huggingface.co/monkt/paddleocr-onnx/resolve/main/languages/latin/";
@@ -43,14 +43,32 @@ public static class Ocr
             foreach (var f in new[] { "dict.txt", "rec.onnx" })
             {
                 var b = h.GetByteArrayAsync(URL + f).GetAwaiter().GetResult();
-                File.WriteAllBytes(Path.Combine(klasor, f + ".tmp"), b); File.Move(Path.Combine(klasor, f + ".tmp"), Path.Combine(klasor, f), true);
+                File.WriteAllBytes(Path.Combine(klasor, f + ".tmp"), b); Uyum.Tasi(Path.Combine(klasor, f + ".tmp"), Path.Combine(klasor, f), true);
             }
             return Yukle(klasor);
         }
         catch (Exception e) { Durum = "indirilemedi: " + e.Message; return false; }
     }
+    [System.Runtime.InteropServices.DllImport("kernel32", CharSet = System.Runtime.InteropServices.CharSet.Unicode, SetLastError = true)] static extern IntPtr LoadLibraryW(string yol);
+    static bool natif;
+    /// <summary>onnxruntime.dll exe içinde sıkıştırılmış durur (exe küçük kalsın); ilk kullanımda modeller/ altına açılıp yüklenir.</summary>
+    static void NatifHazirla()
+    {
+        if (natif) return; natif = true;
+        using var s = typeof(Ocr).Assembly.GetManifestResourceStream("natif.onnxruntime.dll.gz"); if (s == null) return;
+        var d = Path.Combine(Ayarlar.Klasor, "modeller", "ort-" + typeof(InferenceSession).Assembly.GetName().Version); Directory.CreateDirectory(d);
+        var f = Path.Combine(d, "onnxruntime.dll");
+        if (!File.Exists(f))
+        {
+            using (var z = new System.IO.Compression.GZipStream(s, System.IO.Compression.CompressionMode.Decompress))
+            using (var o = File.Create(f + ".tmp")) z.CopyTo(o);
+            Uyum.Tasi(f + ".tmp", f, true);
+        }
+        if (LoadLibraryW(f) == IntPtr.Zero) throw new Exception("onnxruntime yüklenemedi: " + System.Runtime.InteropServices.Marshal.GetLastWin32Error());
+    }
     public static void Kur(byte[] model, string[] dict)
     {
+        NatifHazirla();
         var o = new SessionOptions { InterOpNumThreads = 1, IntraOpNumThreads = 2, GraphOptimizationLevel = GraphOptimizationLevel.ORT_ENABLE_ALL };
         oturum = new InferenceSession(model, o); inputAd = oturum.InputMetadata.Keys.First();
         if (dict == null || dict.Length < 10)
@@ -63,7 +81,7 @@ public static class Ocr
     public static (string metin, double guven) SatirOku(Goruntu g)
     {
         if (oturum == null || g == null || g.G < 4 || g.Y < 4) return ("", 0);
-        const int H = 48; int w = Math.Clamp((int)Math.Ceiling(H * (double)g.G / g.Y), 16, 1600);
+        const int H = 48; int w = Uyum.Clamp((int)Math.Ceiling(H * (double)g.G / g.Y), 16, 1600);
         var r = g.Boyutla(w, H); var t = new DenseTensor<float>(new[] { 1, 3, H, w });
         for (int y = 0; y < H; y++) for (int x = 0; x < w; x++)
             {

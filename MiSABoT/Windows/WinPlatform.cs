@@ -50,10 +50,10 @@ public sealed class WinPlatform : IPlatform
     [DllImport("kernel32.dll")] static extern bool Beep(int hz, int ms);
     [DllImport("user32.dll")] static extern bool SetProcessDpiAwarenessContext(IntPtr v);
 
-    public const IntPtr ISARET = 0x4D495341; // "MISA": kendi gönderdiğimiz girdiler (kanca bunları kullanıcı tuşu saymaz)
+    public static readonly IntPtr ISARET = (IntPtr)0x4D495341; // "MISA": kendi gönderdiğimiz girdiler (kanca bunları kullanıcı tuşu saymaz)
     readonly Dictionary<uint, string> adlar = new(); IntPtr sonH; double sonAra;
 
-    public WinPlatform() { try { SetProcessDpiAwarenessContext(-4); } catch { } }
+    public WinPlatform() { try { SetProcessDpiAwarenessContext((IntPtr)(-4)); } catch { } }
 
     string SurecAdi(uint pid)
     {
@@ -75,7 +75,7 @@ public sealed class WinPlatform : IPlatform
             sb.Clear(); GetWindowText(h, sb, 512); var t = sb.ToString();
             if (!t.Contains(baslik, StringComparison.OrdinalIgnoreCase)) return true;
             GetWindowThreadProcessId(h, out var pid); var ad = SurecAdi(pid);
-            if (HARIC.Contains(ad) || pid == Environment.ProcessId) return true;
+            if (HARIC.Contains(ad) || pid == Uyum.Pid) return true;
             if (!IsIconic(h) && GetClientRect(h, out var r) && (r.R < 200 || r.B < 150)) return true;
             int p = (ad.StartsWith("misa") ? 10 : 0) + (IsIconic(h) ? 0 : 5);
             if (p > puan) { puan = p; en = h; }
@@ -164,5 +164,5 @@ public sealed class WinPlatform : IPlatform
     }
 
     public void SesCal(byte[] wav) { try { PlaySound(wav, IntPtr.Zero, 0x0004 | 0x0002); } catch { } }
-    public void Bip(int hz, int ms) { try { Beep(Math.Clamp(hz, 37, 32767), ms); } catch { } }
+    public void Bip(int hz, int ms) { try { Beep(Uyum.Clamp(hz, 37, 32767), ms); } catch { } }
 }

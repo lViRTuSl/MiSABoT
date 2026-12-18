@@ -25,13 +25,17 @@ public static class Program
         {
             MessageBox.Show("MiSABoT zaten çalışıyor (saat yanındaki simgeye bakın).", "MiSABoT", MessageBoxButtons.OK, MessageBoxIcon.Information); return;
         }
-        Application.SetHighDpiMode(HighDpiMode.PerMonitorV2); Application.EnableVisualStyles(); Application.SetCompatibleTextRenderingDefault(false);
+        
+#if !NETFRAMEWORK
+        Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
+#endif
+        Application.EnableVisualStyles(); Application.SetCompatibleTextRenderingDefault(false);
         Application.ThreadException += (_, e) => Motor.Hata("arayuz", e.Exception);
         AppDomain.CurrentDomain.UnhandledException += (_, e) => { if (e.ExceptionObject is Exception x) Motor.Hata("cokme", x); };
 
         P.I = new WinPlatform(); Ayarlar.Yukle(); Vt.Hazirla();
         var devam = devamli ? DevamOku() : null;
-        Gunluk.Yaz($"MiSABoT v{Guncelleme.Surum} açıldı" + (args.Length > 0 ? " " + string.Join(' ', args) : ""));
+        Gunluk.Yaz($"MiSABoT v{Guncelleme.Surum} açıldı" + (args.Length > 0 ? " " + string.Join(" ", args) : ""));
         if (args.Contains("--guncellendi")) { Vt.Olay("guncelleme", "yuklendi " + Guncelleme.Surum); P.I.Bip(1000, 120); P.I.Bip(1300, 120); Uzak.Bildir($"MiSABoT v{Guncelleme.Surum} yüklendi.", "arrow_up"); }
         if (args.Contains("--geri")) Uzak.Bildir("Yeni sürüm açılamadı, önceki sürüme döndüm.", "warning");
         try { if (File.Exists(Guncelleme.EskiExe) && !args.Contains("--guncellendi")) File.Delete(Guncelleme.EskiExe); } catch { }

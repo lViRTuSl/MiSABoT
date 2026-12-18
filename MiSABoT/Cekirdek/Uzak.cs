@@ -34,7 +34,7 @@ public static class Uzak
         if (!Ayarlar.A.Uzak.Aktif || !Ayarlar.A.Uzak.Bildirim || string.IsNullOrEmpty(Konu)) return;
         ThreadPool.QueueUserWorkItem(_ =>
         {
-            try { using var r = Istek(HttpMethod.Post, Konu, new StringContent(metin, System.Text.Encoding.UTF8), baslik, etiket, dugme); h.Send(r).Dispose(); SonHata = null; }
+            try { using var r = Istek(HttpMethod.Post, Konu, new StringContent(metin, System.Text.Encoding.UTF8), baslik, etiket, dugme); h.Gonder(r).Dispose(); SonHata = null; }
             catch (Exception e) { SonHata = e.Message; }
         });
     }
@@ -47,13 +47,13 @@ public static class Uzak
             var c = new ByteArrayContent(png); c.Headers.ContentType = new MediaTypeHeaderValue("image/png");
             using var r = Istek(HttpMethod.Put, Konu, c, "MiSABoT", "camera", true);
             r.Headers.Add("Filename", ad); r.Headers.Add("Message", Utf(mesaj));
-            using var o = h.Send(r); SonHata = o.IsSuccessStatusCode ? null : o.StatusCode.ToString(); return o.IsSuccessStatusCode;
+            using var o = h.Gonder(r); SonHata = o.IsSuccessStatusCode ? null : o.StatusCode.ToString(); return o.IsSuccessStatusCode;
         }
         catch (Exception e) { SonHata = e.Message; return false; }
     }
     public static bool Test()
     {
-        try { using var r = Istek(HttpMethod.Post, Konu, new StringContent("Bağlantı denemesi: çalışıyor ✓", System.Text.Encoding.UTF8), "MiSABoT", "white_check_mark", true); using var o = h.Send(r); return o.IsSuccessStatusCode; }
+        try { using var r = Istek(HttpMethod.Post, Konu, new StringContent("Bağlantı denemesi: çalışıyor ✓", System.Text.Encoding.UTF8), "MiSABoT", "white_check_mark", true); using var o = h.Gonder(r); return o.IsSuccessStatusCode; }
         catch (Exception e) { SonHata = e.Message; return false; }
     }
     /// <summary>Komut konusundaki yeni mesajları okur.</summary>

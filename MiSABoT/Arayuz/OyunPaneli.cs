@@ -19,7 +19,7 @@ sealed class OyunPaneli : Form
     public OyunPaneli(Motor m)
     {
         this.m = m; FormBorderStyle = FormBorderStyle.None; ShowInTaskbar = false; TopMost = true; BackColor = Tema.Bg; AutoSize = true; AutoSizeMode = AutoSizeMode.GrowAndShrink;
-        StartPosition = FormStartPosition.Manual; Location = new Point(a.Panel.X, a.Panel.Y); Opacity = Math.Clamp(a.Panel.Saydamlik, 0.3, 1);
+        StartPosition = FormStartPosition.Manual; Location = new Point(a.Panel.X, a.Panel.Y); Opacity = Uyum.Clamp(a.Panel.Saydamlik, 0.3, 1);
         var k = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, AutoSize = true, WrapContents = false, BackColor = Tema.Bg };
         var ust = new FlowLayoutPanel { AutoSize = true, WrapContents = false, BackColor = Tema.Bg, Margin = new Padding(6, 5, 6, 0) };
         Dugme(ust, "⌂ Ana ekran", () => m.Istek.Enqueue("goster"), Tema.Vurgu);

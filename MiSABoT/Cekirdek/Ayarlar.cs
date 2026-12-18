@@ -118,7 +118,7 @@ public static class Ayarlar
     }
     static void KonuHazirla()
     {
-        if (string.IsNullOrEmpty(A.Uzak.Konu)) A.Uzak.Konu = "misabot-" + Convert.ToHexString(System.Security.Cryptography.RandomNumberGenerator.GetBytes(8)).ToLowerInvariant();
+        if (string.IsNullOrEmpty(A.Uzak.Konu)) A.Uzak.Konu = "misabot-" + Uyum.RastHex(8);
     }
     /// <summary>Atomik yazım: .tmp → yerine koy, eskisi .yedek.</summary>
     public static void Kaydet()
@@ -128,7 +128,7 @@ public static class Ayarlar
             try
             {
                 var tmp = Dosya + ".tmp"; File.WriteAllText(tmp, JsonSerializer.Serialize(A, J));
-                if (File.Exists(Dosya)) File.Replace(tmp, Dosya, Dosya + ".yedek", true); else File.Move(tmp, Dosya);
+                if (File.Exists(Dosya)) File.Replace(tmp, Dosya, Dosya + ".yedek", true); else Uyum.Tasi(tmp, Dosya);
             }
             catch (Exception e) { Gunluk.Yaz("Ayar kaydedilemedi: " + e.Message); }
         }
@@ -149,7 +149,7 @@ public static class Gunluk
             lock (k)
             {
                 var f = Path.Combine(Ayarlar.Klasor, "gunluk.txt");
-                if (File.Exists(f) && new FileInfo(f).Length > 1_000_000) File.Move(f, f + ".1", true);
+                if (File.Exists(f) && new FileInfo(f).Length > 1_000_000) Uyum.Tasi(f, f + ".1", true);
                 File.AppendAllText(f, $"{DateTime.Now:yyyy-MM-dd} {l}\n");
             }
         }

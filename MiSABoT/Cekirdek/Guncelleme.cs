@@ -9,7 +9,7 @@ public static class Guncelleme
 {
     public const string DEPO = "lViRTuSl/MiSABoT";
     public static string Surum => typeof(Guncelleme).Assembly.GetName().Version is { } v ? $"{v.Major}.{v.Minor}.{v.Build}" : "2.0.0";
-    public static string Exe => Environment.ProcessPath ?? Path.Combine(AppContext.BaseDirectory, "MiSABoT.exe");
+    public static string Exe => Uyum.ExeYolu ?? Path.Combine(AppContext.BaseDirectory, "MiSABoT.exe");
     public static string YeniExe => Path.Combine(Path.GetDirectoryName(Exe)!, "MiSABoT.yeni.exe");
     public static string EskiExe => Path.Combine(Path.GetDirectoryName(Exe)!, "MiSABoT.eski.exe");
     public static string Hazir, Bulunan, Durum = "";
@@ -49,8 +49,8 @@ public static class Guncelleme
             var beklenen = h.GetStringAsync(s.ShaUrl).GetAwaiter().GetResult().Trim().Split(' ', '\t')[0].ToLowerInvariant();
             Indir(s.ExeUrl, YeniExe + ".part", s.Boyut);
             using (var f = File.OpenRead(YeniExe + ".part"))
-                if (Convert.ToHexString(SHA256.HashData(f)).ToLowerInvariant() != beklenen) { File.Delete(YeniExe + ".part"); Durum = "İndirilen dosya doğrulanamadı"; return false; }
-            File.Move(YeniExe + ".part", YeniExe, true); Hazir = s.Etiket; Durum = $"{s.Etiket} hazır, dövüş bitince yüklenecek";
+                if (Uyum.Sha256Hex(f) != beklenen) { File.Delete(YeniExe + ".part"); Durum = "İndirilen dosya doğrulanamadı"; return false; }
+            Uyum.Tasi(YeniExe + ".part", YeniExe, true); Hazir = s.Etiket; Durum = $"{s.Etiket} hazır, dövüş bitince yüklenecek";
             Vt.Olay("guncelleme", "indirildi " + s.Etiket); Ses.Soyle("Güncelleme indirildi. Dövüş bitince yüklenecek.");
             return true;
         }
@@ -66,9 +66,9 @@ public static class Guncelleme
             try
             {
                 var r = new HttpRequestMessage(HttpMethod.Get, url); if (var_ > 0) r.Headers.Range = new System.Net.Http.Headers.RangeHeaderValue(var_, null);
-                using var o = h.Send(r, HttpCompletionOption.ResponseHeadersRead); o.EnsureSuccessStatusCode();
+                using var o = h.Gonder(r, HttpCompletionOption.ResponseHeadersRead); o.EnsureSuccessStatusCode();
                 bool devam = o.StatusCode == System.Net.HttpStatusCode.PartialContent;
-                using var f = new FileStream(hedef, devam ? FileMode.Append : FileMode.Create); o.Content.ReadAsStream().CopyTo(f); return;
+                using var f = new FileStream(hedef, devam ? FileMode.Append : FileMode.Create); o.Content.ReadAsStreamAsync().GetAwaiter().GetResult().CopyTo(f); return;
             }
             catch { Zaman.Uyu(5 * (deneme + 1)); }
         }
@@ -81,7 +81,7 @@ public static class Guncelleme
         try
         {
             Ses.Soyle("Güncelleme yükleniyor. Birkaç saniye içinde geri döneceğim.");
-            File.Move(Exe, EskiExe, true); File.Move(YeniExe, Exe, true);
+            Uyum.Tasi(Exe, EskiExe, true); Uyum.Tasi(YeniExe, Exe, true);
             Bekci.Kalp(cikis: "guncelleme");
             var p = Process.Start(new ProcessStartInfo(Exe, $"--guncellendi {Surum}") { UseShellExecute = true, WorkingDirectory = Path.GetDirectoryName(Exe) });
             Bekci.Kalp(cikis: "guncelleme", yeniPid: p?.Id ?? 0);
@@ -90,7 +90,7 @@ public static class Guncelleme
         catch (Exception e)
         {
             Durum = "Güncelleme uygulanamadı: " + e.Message;
-            try { if (!File.Exists(Exe) && File.Exists(EskiExe)) File.Move(EskiExe, Exe); } catch { }
+            try { if (!File.Exists(Exe) && File.Exists(EskiExe)) Uyum.Tasi(EskiExe, Exe); } catch { }
             return false;
         }
     }
@@ -109,8 +109,8 @@ public static class Bekci
         try
         {
             if (sag != null) saglikli = sag.Value; Directory.CreateDirectory(Klasor);
-            var k = new KalpBilgi(Environment.ProcessId, Zaman.Unix, saglikli, cikis, yeniPid, Guncelleme.Surum);
-            File.WriteAllText(KalpDosya + ".tmp", JsonSerializer.Serialize(k)); File.Move(KalpDosya + ".tmp", KalpDosya, true);
+            var k = new KalpBilgi(Uyum.Pid, Zaman.Unix, saglikli, cikis, yeniPid, Guncelleme.Surum);
+            File.WriteAllText(KalpDosya + ".tmp", JsonSerializer.Serialize(k)); Uyum.Tasi(KalpDosya + ".tmp", KalpDosya, true);
         }
         catch { }
     }
@@ -126,13 +126,13 @@ public static class Bekci
             bool calisiyor = !m.WaitOne(0); if (!calisiyor) m.ReleaseMutex();
             if (calisiyor) return;
             if (!File.Exists(kopya) || new FileInfo(kopya).Length != new FileInfo(Guncelleme.Exe).Length) File.Copy(Guncelleme.Exe, kopya, true);
-            Process.Start(new ProcessStartInfo(kopya, $"--bekci {Environment.ProcessId} \"{Guncelleme.Exe}\"") { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = Klasor });
+            Process.Start(new ProcessStartInfo(kopya, $"--bekci {Uyum.Pid} \"{Guncelleme.Exe}\"") { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = Klasor });
         }
         catch (Exception e) { Gunluk.Yaz("Bekçi başlatılamadı: " + e.Message); }
     }
 
     static bool Yasiyor(int pid) { try { return !Process.GetProcessById(pid).HasExited; } catch { return false; } }
-    static void Oldur(int pid) { try { Process.GetProcessById(pid).Kill(true); } catch { } }
+    static void Oldur(int pid) { try { Process.GetProcessById(pid).Kill(); } catch { } }
     static int Calistir(string exe, string arg) { try { return Process.Start(new ProcessStartInfo(exe, arg) { UseShellExecute = true, WorkingDirectory = Path.GetDirectoryName(exe) })?.Id ?? 0; } catch { return 0; } }
 
     /// <summary>Bekçi süreci döngüsü.</summary>
@@ -174,7 +174,7 @@ public static class Bekci
     {
         if (pid > 0) Oldur(pid); Thread.Sleep(1500);
         var eski = Path.Combine(Path.GetDirectoryName(exe)!, "MiSABoT.eski.exe");
-        try { if (File.Exists(eski)) { File.Move(exe, exe + ".bozuk", true); File.Move(eski, exe, true); } } catch { }
+        try { if (File.Exists(eski)) { Uyum.Tasi(exe, exe + ".bozuk", true); Uyum.Tasi(eski, exe, true); } } catch { }
         Calistir(exe, "--geri");
         Bildir("Yeni sürüm açılamadı. Eski sürüme döndüm.");
     }

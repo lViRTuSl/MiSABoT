@@ -24,7 +24,7 @@ public static class Gemini
             var r = new HttpRequestMessage(HttpMethod.Post, $"https://generativelanguage.googleapis.com/v1beta/models/{Ayarlar.A.Gemini.Model}:generateContent")
             { Content = new StringContent(govde, Encoding.UTF8, "application/json") };
             r.Headers.Add("x-goog-api-key", Ayarlar.A.Gemini.Anahtar.Trim());
-            using var o = h.Send(r); var s = o.Content.ReadAsStringAsync().GetAwaiter().GetResult();
+            using var o = h.Gonder(r); var s = o.Content.ReadAsStringAsync().GetAwaiter().GetResult();
             if (!o.IsSuccessStatusCode) return $"Gemini hata {(int)o.StatusCode}";
             using var j = JsonDocument.Parse(s);
             return string.Concat(j.RootElement.GetProperty("candidates")[0].GetProperty("content").GetProperty("parts").EnumerateArray()

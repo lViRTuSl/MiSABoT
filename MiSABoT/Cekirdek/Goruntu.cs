@@ -13,8 +13,8 @@ public sealed class Goruntu
 
     public Goruntu Kirp(int x, int y, int w, int h)
     {
-        x = Math.Clamp(x, 0, G - 1); y = Math.Clamp(y, 0, Y - 1);
-        w = Math.Clamp(w, 1, G - x); h = Math.Clamp(h, 1, Y - y);
+        x = Uyum.Clamp(x, 0, G - 1); y = Uyum.Clamp(y, 0, Y - 1);
+        w = Uyum.Clamp(w, 1, G - x); h = Uyum.Clamp(h, 1, Y - y);
         var o = new Goruntu(w, h);
         for (int j = 0; j < h; j++) Buffer.BlockCopy(P, Ix(x, y + j), o.P, j * w * 4, w * 4);
         return o;
@@ -66,8 +66,8 @@ public sealed class Goruntu
                 else
                 {
                     double fx = (x + 0.5) * sx - 0.5, fy = (y + 0.5) * sy - 0.5;
-                    int ax = Math.Clamp((int)Math.Floor(fx), 0, G - 1), ay = Math.Clamp((int)Math.Floor(fy), 0, Y - 1);
-                    int bx = Math.Min(ax + 1, G - 1), by = Math.Min(ay + 1, Y - 1); double tx = Math.Clamp(fx - ax, 0, 1), ty = Math.Clamp(fy - ay, 0, 1);
+                    int ax = Uyum.Clamp((int)Math.Floor(fx), 0, G - 1), ay = Uyum.Clamp((int)Math.Floor(fy), 0, Y - 1);
+                    int bx = Math.Min(ax + 1, G - 1), by = Math.Min(ay + 1, Y - 1); double tx = Uyum.Clamp(fx - ax, 0, 1), ty = Uyum.Clamp(fy - ay, 0, 1);
                     int o0 = o.Ix(x, y);
                     for (int c = 0; c < 3; c++)
                     {
@@ -97,7 +97,7 @@ public sealed class Gri
     public byte this[int x, int y] { get => P[y * G + x]; set => P[y * G + x] = value; }
     public Gri Kirp(int x, int y, int w, int h)
     {
-        x = Math.Clamp(x, 0, G - 1); y = Math.Clamp(y, 0, Y - 1); w = Math.Clamp(w, 1, G - x); h = Math.Clamp(h, 1, Y - y);
+        x = Uyum.Clamp(x, 0, G - 1); y = Uyum.Clamp(y, 0, Y - 1); w = Uyum.Clamp(w, 1, G - x); h = Uyum.Clamp(h, 1, Y - y);
         var o = new Gri(w, h);
         for (int j = 0; j < h; j++) Buffer.BlockCopy(P, (y + j) * G + x, o.P, j * w, w);
         return o;
@@ -118,8 +118,8 @@ public sealed class Gri
                 else
                 {
                     double fx = (x + 0.5) * sx - 0.5, fy = (y + 0.5) * sy - 0.5;
-                    int ax = Math.Clamp((int)Math.Floor(fx), 0, G - 1), ay = Math.Clamp((int)Math.Floor(fy), 0, Y - 1);
-                    int bx = Math.Min(ax + 1, G - 1), by = Math.Min(ay + 1, Y - 1); double tx = Math.Clamp(fx - ax, 0, 1), ty = Math.Clamp(fy - ay, 0, 1);
+                    int ax = Uyum.Clamp((int)Math.Floor(fx), 0, G - 1), ay = Uyum.Clamp((int)Math.Floor(fy), 0, Y - 1);
+                    int bx = Math.Min(ax + 1, G - 1), by = Math.Min(ay + 1, Y - 1); double tx = Uyum.Clamp(fx - ax, 0, 1), ty = Uyum.Clamp(fy - ay, 0, 1);
                     o.P[y * ng + x] = (byte)Math.Round(this[ax, ay] * (1 - tx) * (1 - ty) + this[bx, ay] * tx * (1 - ty) + this[ax, by] * (1 - tx) * ty + this[bx, by] * tx * ty);
                 }
             }

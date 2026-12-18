@@ -24,7 +24,7 @@ public sealed partial class AnaForm
     void IzgaralariBagla()
     {
         bagliBeceri = a.Rotasyon.Beceriler; Bagla(gRot, a.Rotasyon.Beceriler); Bagla(gBuff, a.Buffler); Bagla(gSur, a.Surekli);
-        if (cbProfil != null) { cbProfil.Text = a.Profil; nMinHp.Value = (decimal)Math.Clamp(a.Rotasyon.MinHp, 0, 100); }
+        if (cbProfil != null) { cbProfil.Text = a.Profil; nMinHp.Value = (decimal)Uyum.Clamp(a.Rotasyon.MinHp, 0, 100); }
     }
 
     void BecerilerSayfa()
@@ -36,7 +36,7 @@ public sealed partial class AnaForm
         var ust = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true };
         cbProfil = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 130 }; cbProfil.Items.AddRange(new object[] { "Kendi ayarım", "Otomatik" }); cbProfil.Text = a.Profil;
         cbProfil.SelectionChangeCommitted += (_, _) => { m.ProfilSec(cbProfil.Text); IzgaralariBagla(); };
-        nMinHp = new NumericUpDown { Width = 60, Maximum = 100, Value = (decimal)Math.Clamp(a.Rotasyon.MinHp, 0, 100) }; nMinHp.ValueChanged += (_, _) => { a.Rotasyon.MinHp = (double)nMinHp.Value; Ayarlar.Kaydet(); };
+        nMinHp = new NumericUpDown { Width = 60, Maximum = 100, Value = (decimal)Uyum.Clamp(a.Rotasyon.MinHp, 0, 100) }; nMinHp.ValueChanged += (_, _) => { a.Rotasyon.MinHp = (double)nMinHp.Value; Ayarlar.Kaydet(); };
         ust.Controls.AddRange(new Control[] { Tema.Etiket("ROTASYON (hedef varken üstten alta)", Tema.FBaslik, Tema.Soluk), Tema.Etiket("  Profil:"), cbProfil,
             Tema.Dugme("Beceri öğren (V sayfası)", () => { if (!m.BeceriOgren()) MessageBox.Show(this, "Başka bir öğrenme ya da kalibrasyon sürüyor.", "MiSABoT"); else MessageBox.Show(this, "Oyuna geçin; V sayfası açılıp beceriler okunacak. F9 ile iptal.", "Beceri öğren"); }),
             Tema.Dugme("▲", () => Tasi(-1), 34), Tema.Dugme("▼", () => Tasi(1), 34), Tema.Etiket("HP % altındaysa durdur:"), nMinHp });
@@ -192,7 +192,7 @@ public sealed partial class AnaForm
             Tema.Dugme("Yeni konu", () =>
             {
                 if (MessageBox.Show(this, "Yeni rastgele konu oluşturulsun mu? Telefonda yeniden abone olmanız gerekir.", "Yeni konu", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
-                u.Konu = "misabot-" + Convert.ToHexString(System.Security.Cryptography.RandomNumberGenerator.GetBytes(8)).ToLowerInvariant(); Ayarlar.Kaydet(); tKonu.Text = u.Konu; tKomut.Text = Uzak.KomutKonu;
+                u.Konu = "misabot-" + Uyum.RastHex(8); Ayarlar.Kaydet(); tKonu.Text = u.Konu; tKomut.Text = Uzak.KomutKonu;
             })));
         f.Controls.Add(Tema.Etiket("Konu adını bilen herkes bildirimleri görebilir ve komut gönderebilir: kimseyle paylaşmayın.", Tema.FKucuk, Tema.Sari));
         f.Controls.Add(Tema.Etiket(Motor.YARDIM, Tema.FKucuk, Tema.Soluk)); f.Controls[^1].MaximumSize = new Size(900, 0);

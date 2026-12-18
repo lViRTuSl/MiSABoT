@@ -228,7 +228,7 @@ public partial class Motor
             ["oturumlar"] = otr, ["yaratiklar"] = yar, ["istatistik_24s"] = Istatistik(), ["mod_karsilastirma"] = ModKarsilastir(), ["istat"] = IstatOzet()
         };
         var j = JsonSerializer.Serialize(r, new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
-        File.WriteAllText(RaporJson + ".tmp", j); File.Move(RaporJson + ".tmp", RaporJson, true);
+        File.WriteAllText(RaporJson + ".tmp", j); Uyum.Tasi(RaporJson + ".tmp", RaporJson, true);
         try { OzetYaz(r, yar); } catch (Exception e) { Hata("ozet_md", e); }
         return r;
     }
@@ -251,7 +251,7 @@ public partial class Motor
         foreach (var x in og["pot"]) sb.AppendLine($"- pot {x["tus"]}: {x["tip"]} eşik %{x["esik_oneri"]}");
         foreach (var x in og["buff"]) sb.AppendLine($"- buff {x["tus"]}: ~{x["sure_oneri"]} sn");
         sb.AppendLine().AppendLine("Dosyalar: misabot_rapor.json, misabot.db (olay, anlik, karsilasma, yaratik, oturum, saatlik, gunluk), ornekler/, hatalar.txt");
-        File.WriteAllText(OzetMd + ".tmp", sb.ToString()); File.Move(OzetMd + ".tmp", OzetMd, true);
+        File.WriteAllText(OzetMd + ".tmp", sb.ToString()); Uyum.Tasi(OzetMd + ".tmp", OzetMd, true);
     }
 
     /// <summary>Rapor, özet, ayar (anahtarsız), günlük ve hataları masaüstüne zip olarak koyar.</summary>

@@ -126,7 +126,7 @@ public partial class Motor
                 bool th = t - D.SayiZaman["hp"] < 1.5 && D.HpOcr != null, tm = t - D.SayiZaman["mp"] < 1.5 && D.MpOcr != null;
                 D.Hp = th ? D.HpOcr.Value : D.HpRenk; D.Mp = tm ? D.MpOcr.Value : D.MpRenk; D.HpKaynak = th ? "sayı" : "renk";
             }
-            if (D.Acik && D.Oyunda) D.AracSn += Math.Clamp(t - sonT, 0, 1);
+            if (D.Acik && D.Oyunda) D.AracSn += Uyum.Clamp(t - sonT, 0, 1);
             sonT = t;
             if (D.SeviyeArtti) { a.SeviyeElle = D.SeviyeElle; D.SeviyeArtti = false; Ayarlar.Kaydet(); }
             else if (a.SeviyeElle != D.SeviyeElle) D.SeviyeElle = a.SeviyeElle;

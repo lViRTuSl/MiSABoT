@@ -169,7 +169,7 @@ public static class Metin
     }
     public static int SurumSayi(string s)
     {
-        var p = Regex.Matches(s ?? "", @"\d+").Select(m => int.Parse(m.Value)).ToList(); while (p.Count < 3) p.Add(0);
+        var p = Regex.Matches(s ?? "", @"\d+").Cast<Match>().Select(m => int.Parse(m.Value)).ToList(); while (p.Count < 3) p.Add(0);
         return p[0] * 1_000_000 + p[1] * 1000 + p[2];
     }
     public static string SayiTr(double v, int d = 0) => v.ToString("N" + d, TR);

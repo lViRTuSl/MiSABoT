@@ -37,7 +37,7 @@ public static class P
                 I.FareMutlak(px + (x - px) * f + Zaman.Rast(-1.5, 1.5), py + (y - py) * f + Zaman.Rast(-1.5, 1.5)); Zaman.Uyu(Zaman.Rast(0.012, 0.028));
             }
             I.FareMutlak(x, y); Zaman.Uyu(Zaman.Rast(0.07, 0.14));
-            I.FareDugme(sag, false); Zaman.Uyu(Math.Clamp(Zaman.Gauss(0.08, 0.015), 0.05, 0.13)); I.FareDugme(sag, true);
+            I.FareDugme(sag, false); Zaman.Uyu(Uyum.Clamp(Zaman.Gauss(0.08, 0.015), 0.05, 0.13)); I.FareDugme(sag, true);
         }
     }
     public static void Surukle(double x1, double y1, double x2, double y2, bool yavas = false)
@@ -105,7 +105,7 @@ public static class Klavye
     {
         if (sc.Count == 1) P.I.TusGonder(sc, false);
         else foreach (var x in sc) { P.I.TusGonder(new[] { x }, false); Zaman.Uyu(Zaman.Rast(0.02, 0.05)); }
-        Zaman.Uyu(Math.Clamp(Zaman.Gauss(0.07, 0.015), 0.045, 0.13));
+        Zaman.Uyu(Uyum.Clamp(Zaman.Gauss(0.07, 0.015), 0.045, 0.13));
         if (sc.Count == 1) P.I.TusGonder(sc, true);
         else for (int i = sc.Count - 1; i >= 0; i--) { P.I.TusGonder(new[] { sc[i] }, true); Zaman.Uyu(Zaman.Rast(0.01, 0.03)); }
         sonBirakma = Zaman.Simdi;

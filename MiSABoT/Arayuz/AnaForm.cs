@@ -108,7 +108,7 @@ public sealed partial class AnaForm : Form
         cbPortal = Secim(PORTAL, a.Otohedef.PortalMod, v => m.Komut("portal " + v, false), "Portal");
         cbKoy = Secim(KOY, a.KoyMod, v => m.Komut("koymod " + v, false), "Köyde");
         cbOy = Secim(OYY, a.OyunYard ? a.OyunYardMod : "kapali", v => m.Komut("oyuny " + v, false), "Oyun yard.");
-        nUzak = new NumericUpDown { Width = 70, Maximum = 200, DecimalPlaces = 0, Value = (decimal)Math.Clamp(a.Otohedef.MaxMesafe, 0, 200) };
+        nUzak = new NumericUpDown { Width = 70, Maximum = 200, DecimalPlaces = 0, Value = (decimal)Uyum.Clamp(a.Otohedef.MaxMesafe, 0, 200) };
         nUzak.ValueChanged += (_, _) => { a.Otohedef.MaxMesafe = (double)nUzak.Value; Ayarlar.Kaydet(); };
         oz.Controls.Add(Satir(Tema.Etiket("En uzak hedef m (0=sınırsız)"), nUzak));
         chPanel = new CheckBox { Text = "Oyun üstü panel", AutoSize = true, BackColor = Tema.Kart, Checked = a.Panel.Aktif }; chPanel.Click += (_, _) => { a.Panel.Aktif = chPanel.Checked; Ayarlar.Kaydet(); PanelDegis(); };

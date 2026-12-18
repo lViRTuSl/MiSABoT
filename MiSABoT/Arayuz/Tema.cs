@@ -53,7 +53,7 @@ static class Tema
 sealed class Cubuk : Control
 {
     double deger; public Color Renk = Tema.Vurgu;
-    public double Deger { get => deger; set { var v = Math.Clamp(value, 0, 100); if (Math.Abs(v - deger) > 0.05) { deger = v; Invalidate(); } } }
+    public double Deger { get => deger; set { var v = Uyum.Clamp(value, 0, 100); if (Math.Abs(v - deger) > 0.05) { deger = v; Invalidate(); } } }
     public Cubuk() { SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint, true); Height = 14; }
     protected override void OnPaint(PaintEventArgs e)
     {
