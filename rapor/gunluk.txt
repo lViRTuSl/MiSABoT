@@ -1,16 +1,3 @@
-2026-12-18 18:27:08 Bar genişliği sayılarla doğrulandı
-2026-12-18 18:27:18 🔊 Yeni sürüm bulundu. İndiriliyor.
-2026-12-18 18:27:30 🔊 Güncelleme indirildi. Dövüş bitince yüklenecek.
-2026-12-18 18:27:31 🔊 Güncelleme yükleniyor. Birkaç saniye içinde geri döneceğim.
-2026-12-18 18:27:31 MiSABoT kapandı (guncelleme)
-2026-12-18 18:27:34 MiSABoT v2.2.0 açıldı --guncellendi 2.0.0
-2026-12-18 18:27:34 Hata (rapor): Value must be set.
-2026-12-18 18:27:34 Yazı okuma modeli yok, indiriliyor...
-2026-12-18 18:27:35 🔊 MiSABoT hazır.
-2026-12-18 18:27:36 Hata (rapor): Value must be set.
-2026-12-18 18:27:38 Hata (rapor): Value must be set.
-2026-12-18 18:27:40 Hata (rapor): Value must be set.
-2026-12-18 18:27:53 Bar genişliği sayılarla doğrulandı
 2026-12-18 18:28:06 Bar genişliği sayılarla doğrulandı
 2026-12-18 18:28:15 Bar genişliği sayılarla doğrulandı
 2026-12-18 18:28:19 Bar genişliği sayılarla doğrulandı
@@ -297,4 +284,17 @@
 2026-12-18 19:04:21 Bar genişliği sayılarla doğrulandı
 2026-12-18 19:04:30 Bar genişliği sayılarla doğrulandı
 2026-12-18 19:04:34 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:04:41 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:04:45 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:04:49 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:04:59 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:05:02 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:05:12 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:06:03 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:07:44 AKTİF
+2026-12-18 19:07:44 🔊 MiSABoT başlatıldı.
+2026-12-18 19:08:02 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:08:23 DURDU
+2026-12-18 19:08:23 🔊 MiSABoT durduruldu.
+2026-12-18 19:08:26 🔊 Alan öğreniyorum. Av alanının ortasında dur.
 

@@ -214,7 +214,7 @@
     },
     "Mp": {
       "Sol": 112,
-      "Sag": 285,
+      "Sag": 283,
       "Y": 80,
       "Renk": [
         111,
@@ -237,9 +237,9 @@
     "Bildirim": true
   },
   "Gemini": {
-    "Aktif": false,
+    "Aktif": true,
     "Anahtar": "",
-    "Model": "gemini-2.5-flash"
+    "Model": "gemini-4-hydrogen"
   },
   "Teshis": {
     "Aktif": true,
