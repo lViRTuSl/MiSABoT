@@ -223,7 +223,7 @@ public sealed partial class AnaForm
         var pg = new PropertyGrid { Dock = DockStyle.Fill, SelectedObject = Ayarlar.A, ToolbarVisible = false, HelpVisible = true, PropertySort = PropertySort.Categorized,
             ViewBackColor = Tema.Kart, ViewForeColor = Tema.Yazi, LineColor = Tema.Kart2, CategoryForeColor = Tema.Soluk, HelpBackColor = Tema.Kart, HelpForeColor = Tema.Yazi, CategorySplitterColor = Tema.Kart2 };
         pg.PropertyValueChanged += (_, _) => { Ayarlar.Kaydet(); D.Gozlem = a.GozlemModu; D.SeviyeElle = a.SeviyeElle; AnahtarlariYenile(); };
-        var alt = new FlowLayoutPanel { Dock = DockStyle.Bottom, AutoSize = true }; var lG = Tema.Etiket(Guncelleme.Durum == "" ? $"Kurulu sürüm v{Guncelleme.Surum}" : Guncelleme.Durum, null, Tema.Soluk);
+        var alt = new FlowLayoutPanel { Dock = DockStyle.Bottom, AutoSize = true }; var lG = Tema.Etiket(Guncelleme.Durum == "" ? $"Kurulu sürüm v{Guncelleme.Surum}" : Guncelleme.Durum, null, Tema.Soluk); lG.AutoSize = false; lG.TextAlign = ContentAlignment.MiddleLeft; lG.Width = 200; lG.Height = 40; lG.AutoEllipsis = true;
         alt.Controls.AddRange(new Control[] { Tema.Dugme("Güncellemeyi şimdi kontrol et", () => Task.Run(() => { Guncelleme.Kontrol(true); BeginInvoke(() => lG.Text = Guncelleme.Durum); })), lG,
             Tema.Dugme("Sesi dene", () => Ses.Soyle("Merhaba. Sesli bildirimler açık.", 900, 0)), Tema.Dugme("Ayar dosyasını aç", () => Process.Start(new ProcessStartInfo(Ayarlar.Klasor) { UseShellExecute = true })) });
         s.Controls.Add(pg); s.Controls.Add(alt);
