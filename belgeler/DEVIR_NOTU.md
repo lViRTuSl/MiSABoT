@@ -34,6 +34,14 @@ Sonraki Claude oturumu için. Başka bir oturum da bu depoya yazabilir: yazmadan
 - Önizleme: `MiSABoT.exe --onizleme <klasör> [ölçek]` her sayfayı 1240x840 ve 1000x680'de çizer, `rapor.txt`'ye KESİK/KISA/TAŞMA/ÇAKIŞMA yazar. CI 1/1.25/1.5 ölçekte çalıştırıp `onizleme` dalına koyar (artifact indirme vekil sunucuda engelli; dal git API ile okunur).
 - Testler: birim + `SahteEkranTesti` (sahte 1280x720 ekran, gerçek motor döngüleri: bar bulma, HP potu önde/arka planda, arka plan kapalıyken tuş yok, sürekli tuş aralığı). `Motor.Baslat(sec)` döngü seçer.
 
+## Veri arşivi (v2.2.0, 18 Ara 2026)
+- `Ag/Arsiv.cs`. Ayar `AgKayit` (Veri arşivi, varsayılan açık) + `ArsivMB` (2048). Açıkken `AgDestek` süzgeci `ip and (udp or tcp)`, snaplen 65535; her paket `Arsiv.Ekle`ye gider. Başka süreçlerin bilinen portları yakalamada kopyalanmadan elenir (`Baglantilar.Ele`).
+- Oyun bağlantıları PID'den (`D.Hwnd` + adı `misa*` süreçler) `GetExtendedTcp/UdpTable` ile saniyede bir; paketler 1,5 sn bekletilip eşlenir. Yazma ayrı düşük öncelikli iş parçacığında; kuyruk 100k'yı aşarsa düşer (`Arsiv.Dusen`).
+- Çıktı `kayitlar/arsiv/<oturum>/parca_NNNN.pcapng.gz` (LINKTYPE_RAW, epb_flags 1 gelen/2 giden, paket yorumu `durum sınıf ayrıntı`), `akislar.csv` (SNI dahil), `oturum.json`. Oturum: 5 dk sessizlikte biter; parça 5 dk ya da 64 MB. Sınır aşılınca en eski parçalar silinir.
+- Durumlar: cozuldu (ue-onay, tcp-kontrol, http), kismen (ue-ad: kaymalı PL_/Msg_/IA_/W_/BP_/Misa adları), bilinmeyen (ue-iris = çözülecek yük, udp, tcp, parca), sifreli (tls, tls-merhaba sni=, *-sifreli entropi>7.2).
+- Dışa aktarma: Araçlar → "Ağ arşivini aktar" (son 24 saat, Masaüstüne zip: trafik.pcap klasik + etiketler.csv + akislar.csv + ozet.txt; `arac/analiz/ue_paket.py trafik.pcap` doğrudan çalışır). Komut: `MiSABoT.exe --arsiv-ayikla <hedef> [saat|0] [durum,..|hepsi] [sınıf,..]`, ör. `--arsiv-ayikla C:\x 0 bilinmeyen ue-iris`.
+- Testler `ArsivTestleri` (sınıflandırma, yön, yaz/oku/ayıkla, oturum/parça bölme, boyut sınırı). pcapng scapy ile doğrulandı.
+
 ## Sıradaki
 - Erdem'in ilk deneme geri bildirimi; sonra Iris çözücüsü ve arka planda toplanan kayıtlar.
 

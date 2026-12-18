@@ -6,12 +6,12 @@ namespace MiSABoT;
 /// <summary>
 /// Paket okuyan destek sistemi (yalnız PASİF dinleme, Npcap ile). Paket göndermez/değiştirmez, oyun belleğine dokunmaz.
 /// Oyunun şifresiz UDP akışından (sunucu portu 10803) okur: bağlantı sağlığı (gecikme, kayıp, kopma), harita adı (PL_*),
-/// sunucu mesajları (Msg_*). İsteğe bağlı olarak Iris çözümü için trafiği yerel diske kaydeder (boyut sınırlı).
+/// sunucu mesajları (Msg_*). Veri arşivi açıksa oyunun tüm UDP/TCP trafiğini <see cref="Arsiv"/>e verir (yerel disk, boyut sınırlı).
 /// Npcap kurulu değilse kendini kapatır; bot ekrandan okumaya devam eder.
 /// </summary>
 public static class AgDestek
 {
-    const int SUNUCU_PORT = 10803;
+    public const int SUNUCU_PORT = 10803;
     [DllImport("kernel32", CharSet = CharSet.Unicode)] static extern bool SetDllDirectory(string p);
     [DllImport("wpcap", CharSet = CharSet.Ansi)] static extern int pcap_findalldevs(out IntPtr all, StringBuilder err);
     [DllImport("wpcap")] static extern void pcap_freealldevs(IntPtr all);
@@ -32,7 +32,6 @@ public static class AgDestek
     static readonly Dictionary<int, double> giden = new();   // seq → gönderim zamanı
     static readonly Kuyruk<double> rtt = new(64);
     static int sonAck = -1, sonGelenSeq = -1; static long gelenSay, kayipSay; static int gSay, cSay; static double hizT;
-    static PcapYaz kayit;
 
     public static void Baslat() => new Thread(Dongu) { IsBackground = true, Name = "ag", Priority = ThreadPriority.BelowNormal }.Start();
 
@@ -55,7 +54,6 @@ public static class AgDestek
             }
             catch (Exception e) { Durum = "hata: " + e.Message; Dinliyor = false; Gunluk.Yaz("Ağ destek: " + e.Message); Thread.Sleep(15000); }
         }
-        lock (kilit) { kayit?.Dispose(); kayit = null; }
     }
 
     static void Izle()
@@ -66,7 +64,6 @@ public static class AgDestek
         bool k = D.Hwnd != IntPtr.Zero && SonGelen > 0 && t - SonGelen > 5;
         if (k && !Kopuk) { Gunluk.Yaz("Ağ: sunucudan 5 sn veri yok"); Vt.Olay("ag", "kopuk"); }
         Kopuk = k;
-        if (Ayarlar.A.AgKayit) KayitDonder(); else lock (kilit) { kayit?.Dispose(); kayit = null; }
     }
 
     static List<string> Aygitlar()
@@ -84,20 +81,31 @@ public static class AgDestek
 
     static void Dinle(string ad)
     {
-        var err = new StringBuilder(512); IntPtr p = pcap_open_live(ad, 4096, 0, 100, err); if (p == IntPtr.Zero) return;
+        bool arsiv = Ayarlar.A.AgKayit;   // değişirse dinleme yeniden açılır (süzgeç değişir)
+        var err = new StringBuilder(512); IntPtr p = pcap_open_live(ad, arsiv ? 65535 : 4096, 0, 100, err); if (p == IntPtr.Zero) return;
         try
         {
             int dl = pcap_datalink(p); IntPtr fp = Marshal.AllocHGlobal(16);
-            if (pcap_compile(p, fp, $"udp port {SUNUCU_PORT}", 1, 0xffffffff) == 0) { pcap_setfilter(p, fp); pcap_freecode(fp); }
+            if (pcap_compile(p, fp, arsiv ? "ip and (udp or tcp)" : $"udp port {SUNUCU_PORT}", 1, 0xffffffff) == 0) { pcap_setfilter(p, fp); pcap_freecode(fp); }
             Marshal.FreeHGlobal(fp);
-            while (D.Calis && Ayarlar.A.AgDestek)
+            while (D.Calis && Ayarlar.A.AgDestek && Ayarlar.A.AgKayit == arsiv)
             {
                 int r = pcap_next_ex(p, out IntPtr h, out IntPtr data); if (r == 0) continue; if (r < 0) break;
                 int cap = Marshal.ReadInt32(h, 8), off;
                 if (dl == 1) { if (cap < 42) continue; int et = Marshal.ReadByte(data, 12) << 8 | Marshal.ReadByte(data, 13); off = 14; if (et == 0x8100) { et = Marshal.ReadByte(data, 16) << 8 | Marshal.ReadByte(data, 17); off = 18; } if (et != 0x0800) continue; }
                 else off = dl switch { 0 => 4, 12 or 101 or 228 => 0, 113 => 16, _ => -1 };
                 if (off < 0 || cap - off < 28) continue;
-                var b = new byte[cap - off]; Marshal.Copy(IntPtr.Add(data, off), b, 0, b.Length);
+                int n = cap - off;
+                if (arsiv)
+                {
+                    // Başka sürecin bilinen portuysa kopyalamadan at (tarayıcı/indirme trafiği arşive girmesin, yük olmasın).
+                    int ihl = (Marshal.ReadByte(data, off) & 15) * 4, sp = -1, dp = -1;
+                    if (n >= ihl + 4 && ((Marshal.ReadByte(data, off + 6) & 0x1F) | Marshal.ReadByte(data, off + 7)) == 0)
+                    { sp = Marshal.ReadByte(data, off + ihl) << 8 | Marshal.ReadByte(data, off + ihl + 1); dp = Marshal.ReadByte(data, off + ihl + 2) << 8 | Marshal.ReadByte(data, off + ihl + 3); }
+                    if (sp >= 0 && Arsiv.Baglantilar.Ele(sp, dp)) continue;
+                }
+                var b = new byte[n]; Marshal.Copy(IntPtr.Add(data, off), b, 0, n);
+                if (arsiv) Arsiv.Ekle((long)(uint)Marshal.ReadInt32(h) * 1_000_000 + (uint)Marshal.ReadInt32(h, 4), b);
                 Isle(b);
             }
         }
@@ -115,7 +123,6 @@ public static class AgDestek
         int yo = ihl + 8, yl = b.Length - yo; double t = Zaman.Simdi;
         lock (kilit)
         {
-            kayit?.Yaz(b);
             if (gelen) { SonGelen = t; gSay++; } else { SonGiden = t; cSay++; }
             if (UeBaslik(b, yo, yl, out int seq, out int ack))
             {
@@ -149,8 +156,10 @@ public static class AgDestek
     }
 
     /// <summary>0-7 bit kaymalı Unreal adlarını (PL_..., Msg_...) bulur.</summary>
-    public static HashSet<string> Adlar(byte[] b, int off, int len)
+    static readonly string[] ONEK = { "PL_", "Msg_" };
+    public static HashSet<string> Adlar(byte[] b, int off, int len, string[] onekler = null)
     {
+        onekler ??= ONEK;
         var tek = new HashSet<string>(); var s = new byte[len];
         static bool Harf(int c) => (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_';
         for (int k = 0; k < 8; k++)
@@ -163,45 +172,12 @@ public static class AgDestek
                 if (bas >= 0 && i - bas >= 6)
                 {
                     var t = Encoding.ASCII.GetString(s, bas, Math.Min(i - bas, 64));
-                    int j = t.IndexOf("PL_", StringComparison.Ordinal); if (j < 0) j = t.IndexOf("Msg_", StringComparison.Ordinal);
+                    int j = -1; foreach (var o in onekler) { j = t.IndexOf(o, StringComparison.Ordinal); if (j >= 0) break; }
                     if (j >= 0) { t = t.Substring(j); if (t.Length >= 6 && t.Count(char.IsLetter) >= 5) tek.Add(t); }
                 }
                 bas = -1;
             }
         }
         return tek;
-    }
-
-    // ---- Araştırma kaydı (Iris çözümü için): kayitlar/ag/<gün>.pcap, toplam 200 MB'ı geçince en eskiler silinir.
-    static string kayitGun;
-    static void KayitDonder()
-    {
-        var gun = DateTime.Now.ToString("yyyyMMdd");
-        lock (kilit)
-        {
-            if (kayit != null && kayitGun == gun) return;
-            kayit?.Dispose(); kayitGun = gun;
-            var k = Path.Combine(Ayarlar.Klasor, "kayitlar", "ag"); Directory.CreateDirectory(k);
-            var l = new DirectoryInfo(k).GetFiles("*.pcap").OrderBy(f => f.LastWriteTimeUtc).ToList(); long top = l.Sum(f => f.Length);
-            foreach (var f in l) { if (top < 200L << 20) break; top -= f.Length; try { f.Delete(); } catch { } }
-            kayit = new PcapYaz(Path.Combine(k, gun + ".pcap"));
-        }
-    }
-
-    sealed class PcapYaz : IDisposable
-    {
-        readonly FileStream f;
-        public PcapYaz(string yol)
-        {
-            bool yeni = !File.Exists(yol); f = new FileStream(yol, FileMode.Append, FileAccess.Write, FileShare.Read);
-            if (yeni) { var h = new byte[24]; BitConverter.GetBytes(0xa1b2c3d4).CopyTo(h, 0); BitConverter.GetBytes((ushort)2).CopyTo(h, 4); BitConverter.GetBytes((ushort)4).CopyTo(h, 6); BitConverter.GetBytes(65535).CopyTo(h, 16); BitConverter.GetBytes(101).CopyTo(h, 20); f.Write(h, 0, 24); }
-        }
-        public void Yaz(byte[] b)
-        {
-            var us = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() * 1000; var h = new byte[16];
-            BitConverter.GetBytes((uint)(us / 1_000_000)).CopyTo(h, 0); BitConverter.GetBytes((uint)(us % 1_000_000)).CopyTo(h, 4); BitConverter.GetBytes(b.Length).CopyTo(h, 8); BitConverter.GetBytes(b.Length).CopyTo(h, 12);
-            f.Write(h, 0, 16); f.Write(b, 0, b.Length);
-        }
-        public void Dispose() { try { f.Dispose(); } catch { } }
     }
 }

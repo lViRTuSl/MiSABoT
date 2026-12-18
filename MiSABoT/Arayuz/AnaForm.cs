@@ -148,10 +148,11 @@ public sealed partial class AnaForm : Form
         var kDav = Tema.Kartla("Davranış", Kutu(Alt("Portal"), cbPortal, Bosluk(10), Alt("Köye düşünce"), cbKoy, Bosluk(10), Alt("Oyunun yardımcısı"), cbOy, Bosluk(12), uz, Alt("0: sınırsız"), Bosluk(6), chPanel));
 
         // Araçlar: iki sütunlu düğmeler
-        var ar = new TableLayoutPanel { ColumnCount = 2, RowCount = 3, AutoSize = true, BackColor = Tema.Kart };
+        var ar = new TableLayoutPanel { ColumnCount = 2, RowCount = 4, AutoSize = true, BackColor = Tema.Kart };
         ar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50)); ar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
         foreach (var (t, f) in new (string, Action)[] { ("Barları bul", m.OtoSifirla), ("Elle kalibre (F9)", m.ElleKalibrasyonBaslat), ("Teşhis kaydet", () => D.Teshis = true),
-                                                         ("İstatistik", IstatGoster), ("Gemini'ye sor", GeminiSor), ("Rapor paketi", () => Arka(() => "Masaüstüne kondu: " + Path.GetFileName(m.RaporPaketi()))) })
+                                                         ("İstatistik", IstatGoster), ("Gemini'ye sor", GeminiSor), ("Rapor paketi", () => Arka(() => "Masaüstüne kondu: " + Path.GetFileName(m.RaporPaketi()))),
+                                                         ("Ağ arşivini aktar", () => Arka(() => Arsiv.MasaustuneAktar())), ("Arşiv klasörü", ArsivAc) })
         { var b = Tema.Dugme(t, f, 0); b.AutoSize = false; b.Dock = DockStyle.Fill; b.Margin = new Padding(0, 0, 6, 6); ar.Controls.Add(b); }
         var kAr = Tema.Kartla("Araçlar", ar);
         var kis = new Label { AutoSize = true, MaximumSize = new Size(2000, 0), Font = Tema.FKucuk, ForeColor = Tema.Soluk, BackColor = Tema.Bg, Padding = new Padding(4, 0, 4, 0),
@@ -162,6 +163,8 @@ public sealed partial class AnaForm : Form
         sag.Resize += (_, _) => { kis.MaximumSize = new Size(Math.Max(100, sag.Width - Tema.S(8)), 0); lAg.MaximumSize = new Size(Math.Max(100, sag.Width - Tema.S(40)), 0); };
         sol.Resize += (_, _) => { lUyari.MaximumSize = new Size(Math.Max(100, sol.Width - Tema.S(40)), 0); lMesaj.MaximumSize = new Size(Math.Max(100, sol.Width - Tema.S(40)), 0); };
     }
+
+    void ArsivAc() { try { Directory.CreateDirectory(Arsiv.Kok); System.Diagnostics.Process.Start("explorer.exe", "\"" + Arsiv.Kok + "\""); } catch (Exception e) { MessageBox.Show(this, e.Message, "Arşiv"); } }
 
     void Arka(Func<string> is_)
     {
@@ -259,7 +262,8 @@ public sealed partial class AnaForm : Form
             Is("hp", D.PotSay["hp"].ToString(), $"{D.PotSay["hp"] / sa:0} / saat"); Is("mp", D.PotSay["mp"].ToString(), $"{D.PotSay["mp"] / sa:0} / saat");
             Is("tp", $"%{D.TpKazanc:0.0}", $"%{D.TpKazanc / sa:0.0} / saat" + (hiz is double h2 && h2 > 0 && D.Tp is double t2 ? $" · seviyeye ~{(100 - t2) / h2:0} dk" : ""));
             var ag = !AgDestek.Dinliyor ? $"Durum: {AgDestek.Durum}" : $"Gecikme {(AgDestek.Gecikme >= 0 ? AgDestek.Gecikme.ToString("0") + " ms" : "-")}  ·  kayıp %{AgDestek.Kayip:0.0}  ·  {AgDestek.GelenHiz}/{AgDestek.GidenHiz} paket/sn"
-                + (AgDestek.Harita != "" ? $"\nHarita: {AgDestek.Harita}" : "") + (AgDestek.SonMesaj != "" ? $"\nSon sunucu mesajı: {AgDestek.SonMesaj} ({Zaman.Simdi - AgDestek.SonMesajT:0} sn önce)" : "") + (AgDestek.Kopuk ? "\nSunucudan veri gelmiyor" : "");
+                + (AgDestek.Harita != "" ? $"\nHarita: {AgDestek.Harita}" : "") + (AgDestek.SonMesaj != "" ? $"\nSon sunucu mesajı: {AgDestek.SonMesaj} ({Zaman.Simdi - AgDestek.SonMesajT:0} sn önce)" : "") + (AgDestek.Kopuk ? "\nSunucudan veri gelmiyor" : "")
+                + (Ayarlar.A.AgKayit ? $"\nArşiv: {Arsiv.Durum}" + (Arsiv.Dusen > 0 ? $" · düşen {Arsiv.Dusen}" : "") : "");
             if (lAg.Text != ag) lAg.Text = ag;
             var uy = Uyarilar(); var ut = string.Join("\n", uy.Select(x => "•  " + x.Replace("⚠  ", ""))); if (lUyari.Text != ut) lUyari.Text = ut; kUyari.Visible = uy.Count > 0;
             var yp = Siradaki(); kYap.Visible = yp != null; if (yp is { } y) { lYap.Text = y.metin; yapBolum = y.bolum; }

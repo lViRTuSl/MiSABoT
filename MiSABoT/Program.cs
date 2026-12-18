@@ -19,6 +19,7 @@ public static class Program
     static void Main(string[] args)
     {
         if (args.Length >= 3 && args[0] == "--bekci") { P.I = new WinPlatform(); Ayarlar.Klasor = Path.GetDirectoryName(args[2]) + Path.DirectorySeparatorChar; Ayarlar.Yukle(); Bekci.Calis(int.Parse(args[1]), args[2]); return; }
+        if (args.Length >= 2 && args[0] == "--arsiv-ayikla") { Arsiv.Komut(args); return; }
         if (args.Length >= 2 && args[0] == "--onizleme") { Arayuz.AnaForm.Onizle(args[1], args.Length > 2 ? float.Parse(args[2], System.Globalization.CultureInfo.InvariantCulture) : 1f); return; }
         bool devamli = args.Contains("--guncellendi") || args.Contains("--yeniden") || args.Contains("--geri");
         using var mx = new Mutex(true, "Global\\MiSABoT", out bool ilk);
@@ -46,7 +47,7 @@ public static class Program
         new Thread(() => GuncellemeDongu(motor)) { IsBackground = true, Name = "guncelleme" }.Start();
         var form = new Arayuz.AnaForm(motor, devam);
         Application.Run(form);
-        D.Calis = false; if (CikisSebebi != "guncelleme") Bekci.Kalp(cikis: CikisSebebi); Vt.Bosalt(); Gunluk.Yaz("MiSABoT kapandı (" + CikisSebebi + ")");
+        D.Calis = false; Arsiv.Kapat(); if (CikisSebebi != "guncelleme") Bekci.Kalp(cikis: CikisSebebi); Vt.Bosalt(); Gunluk.Yaz("MiSABoT kapandı (" + CikisSebebi + ")");
     }
 
     /// <summary>5 dk'da bir yeni sürüme bakar; indirilmişse dövüş/dönüş bitince kendini değiştirir.</summary>

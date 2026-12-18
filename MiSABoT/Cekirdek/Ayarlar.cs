@@ -69,7 +69,8 @@ public class Ayar
     [Category("Genel"), Description("0 ise seviye ekrandan okunur.")] [DisplayName("Seviye (elle)")] public int SeviyeElle { get; set; }
     [Category("Genel"), Description("Tuşa basmaz, yalnız izler ve öğrenir.")] [DisplayName("Gözlem modu")] public bool GozlemModu { get; set; }
     [Category("Ağ destek"), Description("Oyunun şifresiz UDP trafiğini yalnız dinler (Npcap gerekir): gecikme, kayıp, kopma, harita, sunucu mesajları. Paket göndermez.")] [DisplayName("Paket okuyan destek")] public bool AgDestek { get; set; } = true;
-    [Category("Ağ destek"), Description("Geliştirme için oyun trafiğini kayitlar/ag klasörüne yazar (en çok 200 MB, eskiler silinir). Bilgisayardan dışarı gönderilmez.")] [DisplayName("Trafiği kaydet (geliştirme)")] public bool AgKayit { get; set; } = true;
+    [Category("Ağ destek"), Description("Oyunun tüm ağ trafiğini (UDP + TCP) arka planda toplar; oturumlara bölüp sıkıştırarak ve her paketi etiketleyerek kayitlar/arsiv klasöründe biriktirir. Yalnız dinler, bilgisayardan dışarı gönderilmez.")] [DisplayName("Veri arşivi (geliştirme)")] public bool AgKayit { get; set; } = true;
+    [Category("Ağ destek"), Description("Arşivin toplam boyut sınırı (MB). Aşılınca en eski parçalar silinir.")] [DisplayName("Arşiv sınırı (MB)")] public int ArsivMB { get; set; } = 2048;
     [Category("Genel"), Description("Oyun arka plandayken (üstü başka pencereyle kapalıyken) de okur ve tuşları oyuna doğrudan iletir. Simge durumundaki oyun okunamaz.")] [DisplayName("Arka planda çalış")] public bool ArkaPlan { get; set; } = true;
     [Category("Arayüz")] [DisplayName("Arayüz")] public ArayuzAyar Arayuz { get; set; } = new();
     [Category("Güncelleme")] [DisplayName("Güncelleme")] public GuncellemeAyar Guncelleme { get; set; } = new();
