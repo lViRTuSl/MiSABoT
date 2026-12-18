@@ -1,11 +1,3 @@
-2026-12-18 19:00:00 Bar genişliği sayılarla doğrulandı
-2026-12-18 19:00:00 🔊 Şimdi otomatik koş düğmesine tıkla.
-2026-12-18 19:00:03 Alan öğrenildi; alan takibi açık
-2026-12-18 19:00:03 🔊 Alan öğrenildi.
-2026-12-18 19:00:09 AKTİF
-2026-12-18 19:00:09 🔊 MiSABoT başlatıldı.
-2026-12-18 19:00:40 Alana dönüyorum (disari)
-2026-12-18 19:00:47 Bar genişliği sayılarla doğrulandı
 2026-12-18 19:00:55 Bar genişliği sayılarla doğrulandı
 2026-12-18 19:01:32 Bar genişliği sayılarla doğrulandı
 2026-12-18 19:01:36 Bar genişliği sayılarla doğrulandı
@@ -297,4 +289,12 @@
 2026-12-18 20:24:36 Bar genişliği sayılarla doğrulandı
 2026-12-18 20:24:43 Bar genişliği sayılarla doğrulandı
 2026-12-18 20:28:06 Bar genişliği sayılarla doğrulandı
+2026-12-18 20:32:23 Bar genişliği sayılarla doğrulandı
+2026-12-18 20:32:47 Bar genişliği sayılarla doğrulandı
+2026-12-18 20:33:38 Bar genişliği sayılarla doğrulandı
+2026-12-18 20:33:42 Bar genişliği sayılarla doğrulandı
+2026-12-18 20:34:18 Alana dönüyorum (disari)
+2026-12-18 20:34:48 Bar genişliği sayılarla doğrulandı
+2026-12-18 20:35:15 Bar genişliği sayılarla doğrulandı
+2026-12-18 20:35:26 Bar genişliği sayılarla doğrulandı
 
