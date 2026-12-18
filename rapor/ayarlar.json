@@ -228,7 +228,7 @@
   "Gemini": {
     "Aktif": true,
     "Anahtar": "",
-    "Model": "gemini-flash-latest",
+    "Model": "gemini-flash-lite-latest",
     "Modeller": [
       "antigravity-preview-05-2026",
       "antigravity-preview-09-2026",
@@ -285,7 +285,7 @@
       "lyria-4",
       "nano-banana-pro-preview"
     ],
-    "ModelT": 1797622623.596,
+    "ModelT": 1797622780,
     "Kullanilan": "gemini-4-hydrogen",
     "AnalizDk": 60,
     "OtoUygula": false,

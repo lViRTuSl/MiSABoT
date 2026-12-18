@@ -1,6 +1,3 @@
-2026-12-18 20:33:42 Bar genişliği sayılarla doğrulandı
-2026-12-18 20:34:18 Alana dönüyorum (disari)
-2026-12-18 20:34:48 Bar genişliği sayılarla doğrulandı
 2026-12-18 20:35:15 Bar genişliği sayılarla doğrulandı
 2026-12-18 20:35:26 Bar genişliği sayılarla doğrulandı
 2026-12-18 20:35:41 Bar genişliği sayılarla doğrulandı
@@ -297,4 +294,7 @@
 2026-12-18 22:34:57 Pencere boyutu değişti → barlar yeniden aranıyor
 2026-12-18 22:37:46 Gemini modeli: gemini-4-hydrogen
 2026-12-18 22:38:25 Gemini analizi okunamadı
+2026-12-18 22:39:22 MiSABoT kapandı (normal)
+2026-12-18 22:39:25 MiSABoT v2.5.0 açıldı
+2026-12-18 22:39:25 🔊 MiSABoT hazır.
 
