@@ -152,7 +152,7 @@ public sealed partial class AnaForm : Form
         ar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50)); ar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
         foreach (var (t, f) in new (string, Action)[] { ("Barları bul", m.OtoSifirla), ("Elle kalibre (F9)", m.ElleKalibrasyonBaslat), ("Teşhis kaydet", () => D.Teshis = true),
                                                          ("İstatistik", IstatGoster), ("Gemini'ye sor", GeminiSor), ("Rapor paketi", () => Arka(() => "Masaüstüne kondu: " + Path.GetFileName(m.RaporPaketi()))),
-                                                         ("Ağ arşivini aktar", () => Arka(() => Arsiv.MasaustuneAktar())), ("Arşiv klasörü", ArsivAc) })
+                                                         ("Arşivi aktar", () => Arka(() => Arsiv.MasaustuneAktar())), ("Arşiv klasörü", ArsivAc) })
         { var b = Tema.Dugme(t, f, 0); b.AutoSize = false; b.Dock = DockStyle.Fill; b.Margin = new Padding(0, 0, 6, 6); ar.Controls.Add(b); }
         var kAr = Tema.Kartla("Araçlar", ar);
         var kis = new Label { AutoSize = true, MaximumSize = new Size(2000, 0), Font = Tema.FKucuk, ForeColor = Tema.Soluk, BackColor = Tema.Bg, Padding = new Padding(4, 0, 4, 0),
