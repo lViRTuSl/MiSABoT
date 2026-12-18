@@ -14,11 +14,13 @@ public partial class Motor
     public readonly List<Thread> Ipler = new();
     public readonly System.Collections.Concurrent.ConcurrentQueue<string> Istek = new();
 
-    public void Baslat()
+    /// <summary>Döngüleri başlatır. sec: yalnız seçilen döngüler (testler için; normalde hepsi).</summary>
+    public void Baslat(Func<string, bool> sec = null)
     {
         M = this; D.Calis = true; D.Gozlem = a.GozlemModu; D.SeviyeElle = a.SeviyeElle;
         void Ip(string ad, Action f)
         {
+            if (sec != null && !sec(ad)) return;
             var t = new Thread(() =>
             {
                 while (D.Calis)
