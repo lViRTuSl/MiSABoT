@@ -225,6 +225,19 @@ public sealed partial class AnaForm
         f.Controls.Add(chG); f.Controls.Add(Satir2("API anahtarı", tAn, Tema.Dugme("Göster", () => tAn.UseSystemPasswordChar = !tAn.UseSystemPasswordChar))); f.Controls.Add(Satir2("Model", tMo));
         f.Controls.Add(Satir2("", Tema.Dugme("Dene", () => { g.Anahtar = tAn.Text.Trim(); g.Model = tMo.Text.Trim(); Ayarlar.Kaydet(); Arka(() => Gemini.Sor("Tek kelimeyle cevap ver: merhaba") ?? "Cevap yok: anahtarı ve modeli kontrol edin."); })));
         f.Controls.Add(Tema.Etiket("Anahtar yalnız bu bilgisayardaki ayar dosyasında durur; raporlara ve rapor paketine yazılmaz. Anahtarı sohbete yazmayın.", Tema.FKucuk, Tema.Soluk));
+
+        f.Controls.Add(Tema.Etiket(" ")); f.Controls.Add(Tema.Etiket("TEŞHİS YÜKLEME (GITHUB)", Tema.FBaslik, Tema.Soluk));
+        var te = a.Teshis;
+        var chT = new Anahtar { Text = "Teşhis dosyalarını depoya yükle", Checked = te.Aktif, AutoSize = true }; chT.Click += (_, _) => { te.Aktif = chT.Checked; Ayarlar.Kaydet(); };
+        var tDe = new TextBox { Width = 200, Text = te.Depo }; tDe.Leave += (_, _) => { te.Depo = tDe.Text.Trim().Trim('/'); Ayarlar.Kaydet(); };
+        var tDa = new TextBox { Width = 90, Text = te.Dal }; tDa.Leave += (_, _) => { te.Dal = tDa.Text.Trim(); Ayarlar.Kaydet(); };
+        var tTo = new TextBox { Width = 330, UseSystemPasswordChar = true, Text = te.Anahtar }; tTo.Leave += (_, _) => { te.Anahtar = tTo.Text.Trim(); Ayarlar.Kaydet(); };
+        void TeAl() { te.Depo = tDe.Text.Trim().Trim('/'); te.Dal = tDa.Text.Trim(); te.Anahtar = tTo.Text.Trim(); Ayarlar.Kaydet(); }
+        f.Controls.Add(chT); f.Controls.Add(Satir2("Depo / dal", tDe, tDa));
+        f.Controls.Add(Satir2("Erişim anahtarı", tTo, Tema.Dugme("Göster", () => tTo.UseSystemPasswordChar = !tTo.UseSystemPasswordChar)));
+        f.Controls.Add(Satir2("", Tema.Dugme("Bağlantıyı dene", () => { TeAl(); Arka(Teshis.Dene); }), Tema.Dugme("Şimdi yükle", () => { TeAl(); Arka(Teshis.Yukle); })));
+        f.Controls.Add(Tema.Etiket("Beceri okumaları (ornekler/beceri_*), özet, hata ve günlük sonu, anahtarsız ayarlar depodaki ayrı \"teshis\" dalına yüklenir: öğrenme bitince ve 5 dakikada bir. " +
+            "Anahtar: GitHub > Settings > Developer settings > Fine-grained tokens > Generate; yalnız bu depo, Contents: Read and write. Anahtarı sohbete yazmayın.", Tema.FKucuk, Tema.Soluk));
         foreach (var x in f.Controls.OfType<Label>().ToList()) Tema.Sar(x, f); s.Controls.Add(f);
     }
     static FlowLayoutPanel Satir2(string ad, params Control[] c)

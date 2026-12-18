@@ -39,6 +39,7 @@ public sealed partial class AnaForm : Form
         if (!Onizlemede) { var e = Screen.FromPoint(Cursor.Position).WorkingArea; MinimumSize = new Size(Math.Min(MinimumSize.Width, e.Width), Math.Min(MinimumSize.Height, e.Height)); Size = new Size(Math.Min(Width, e.Width), Math.Min(Height, e.Height)); }
         TepsiKur(); PanelDegis();
         m.Degisti += () => { try { BeginInvoke(AnahtarlariYenile); } catch { } };
+        Teshis.Arkada(30);
         m.BeceriBitti += s => { try { BeginInvoke(() => { IzgaralariBagla(); Bilgi(s); BeceriDurum(s); }); } catch { } };
         m.IstatResim = () => { try { return (byte[])Invoke(() => IstatPng()); } catch { return null; } };
         zaman.Tick += (_, _) => Guncelle(); zaman.Start();

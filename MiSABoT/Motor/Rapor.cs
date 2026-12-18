@@ -19,7 +19,7 @@ public partial class Motor
         {
             Zaman.Uyu(1); double t = Zaman.Simdi;
             if (Zaman.Unix - sonTem >= 86400 && t - bas >= 600) { sonTem = Zaman.Unix; try { Vt.Temizle(); } catch (Exception e) { Hata("vt_temizle", e); } }
-            if (t - son >= 300) { son = t; try { Vt.OturumGuncelle(); RaporYaz(); } catch (Exception e) { Hata("rapor", e); } }
+            if (t - son >= 300) { son = t; try { Vt.OturumGuncelle(); RaporYaz(); } catch (Exception e) { Hata("rapor", e); } Teshis.Arkada(); }
         }
         try { Vt.OturumGuncelle(); RaporYaz(); } catch (Exception e) { Hata("rapor_son", e); }
     }
@@ -262,7 +262,10 @@ public partial class Motor
         using var z = ZipFile.Open(hedef, ZipArchiveMode.Create);
         foreach (var f in new[] { RaporJson, OzetMd, Path.Combine(Ayarlar.Klasor, "gunluk.txt"), Path.Combine(Ayarlar.Klasor, "hatalar.txt"), Path.Combine(Ayarlar.Klasor, "c_gecmis.json") })
             if (File.Exists(f)) z.CreateEntryFromFile(f, Path.GetFileName(f));
-        var ayar = JsonSerializer.Deserialize<Ayar>(JsonSerializer.Serialize(Ayarlar.A, Ayarlar.J), Ayarlar.J); ayar.Gemini.Anahtar = ""; ayar.Uzak.Konu = "";
+        var orn = Path.Combine(Ayarlar.Klasor, "ornekler");
+        if (Directory.Exists(orn)) foreach (var d in new DirectoryInfo(orn).GetDirectories("beceri_*")) foreach (var f in d.GetFiles().Where(f => !f.Name.StartsWith(".")))
+            z.CreateEntryFromFile(f.FullName, "ornekler/" + d.Name + "/" + f.Name);
+        var ayar = JsonSerializer.Deserialize<Ayar>(JsonSerializer.Serialize(Ayarlar.A, Ayarlar.J), Ayarlar.J); ayar.Gemini.Anahtar = ""; ayar.Uzak.Konu = ""; ayar.Teshis.Anahtar = "";
         using (var w = new StreamWriter(z.CreateEntry("ayarlar.json").Open())) w.Write(JsonSerializer.Serialize(ayar, Ayarlar.J));
         return hedef;
     }

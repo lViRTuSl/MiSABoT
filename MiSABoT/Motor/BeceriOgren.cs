@@ -25,7 +25,7 @@ public partial class Motor
                 a.Rotasyon.Beceriler = s.satir; a.Profil = "Otomatik"; Ayarlar.Kaydet();
             }
             Ses.Soyle(s.satir?.Count > 0 ? "Beceriler öğrenildi." : "Beceri öğrenme başarısız.", 900, 5);
-            Uzak.Bildir("🎓 " + s.mesaj, "mortar_board"); BeceriBitti?.Invoke(s.mesaj);
+            Uzak.Bildir("🎓 " + s.mesaj, "mortar_board"); BeceriBitti?.Invoke(s.mesaj); Teshis.Arkada();
         }) { IsBackground = true, Name = "beceri_ogren" }.Start();
         return true;
     }

@@ -78,3 +78,8 @@ Ağ trafiği (Iris) okuma bu sürümde yok; sonraki aşama.
 - Yeniden bağlandıktan sonra merkeze zorla dönülmez, doğrudan saldırılır.
 - Binekteyken beceriler pasifse H ile inilir; 2 basışta inilemezse 20 sn sonra yeniden. Oyunun yardımcısı çalışırken binek ve alan bizim işimiz değil.
 - Köye düşünce: kapalı / durdur / alana dön (kayıtlı merkeze koş).
+
+## Teşhis yükleme (2.4.0)
+- Erdem 18 Ara: "şimdilik mevcut depoya yükle. sonra depoyu dışarıya kapatırız." Bot, Telefon sekmesindeki "Teşhis yükleme" ayarıyla (depo, dal, ince ayarlı GitHub anahtarı: yalnız bu depo, Contents okuma-yazma) dosyaları `teshis` dalına tek commit'te yükler: açılıştan 30 sn sonra, beceri öğrenme bitince ve 5 dk'da bir.
+- Yüklenenler: `beceri/beceri_*/` (V sayfası jpg, kart kesitleri, okunan.json; her klasör bir kez), `rapor/OZET.md`, `rapor/hatalar.txt` ve `rapor/gunluk.txt` (son 300 satır), `rapor/ayarlar.json` (anahtarlar ve ntfy konusu silinmiş), `rapor/surum.txt`. Paket arşivi ve veritabanı yüklenmez. main/onizleme dalına yazmayı reddeder; dal derleme tetiklemez.
+- Okuma: `gh api "repos/lViRTuSl/MiSABoT/contents/rapor/OZET.md?ref=teshis" -H "Accept: application/vnd.github.raw"`.

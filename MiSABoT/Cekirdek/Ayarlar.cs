@@ -40,6 +40,7 @@ public class Kalibrasyon
     public int[] PencereBoyut { get; set; }
 }
 public class UzakAyar { public bool Aktif { get; set; } = true; public string Konu { get; set; } = ""; public string Sunucu { get; set; } = "https://ntfy.sh"; public bool Bildirim { get; set; } = true; }
+public class TeshisAyar { public bool Aktif { get; set; } = true; public string Depo { get; set; } = "lViRTuSl/MiSABoT"; public string Dal { get; set; } = "teshis"; public string Anahtar { get; set; } = ""; }
 public class GeminiAyar { public bool Aktif { get; set; } public string Anahtar { get; set; } = ""; public string Model { get; set; } = "gemini-2.5-flash"; }
 
 public class Ayar
@@ -79,6 +80,7 @@ public class Ayar
     [Browsable(false)] [DisplayName("Kalibrasyon")] public Kalibrasyon Kalibrasyon { get; set; } = new();
     [Browsable(false)] [DisplayName("Telefon (ntfy)")] public UzakAyar Uzak { get; set; } = new();
     [Browsable(false)] [DisplayName("Gemini")] public GeminiAyar Gemini { get; set; } = new();
+    [Browsable(false)] [DisplayName("Teşhis yükleme")] public TeshisAyar Teshis { get; set; } = new();
     [Browsable(false)] [DisplayName("Beceri profili")] public string Profil { get; set; } = "Kendi ayarım";
     [Browsable(false)] public Dictionary<string, Rotasyon> Profiller { get; set; } = new();
 
@@ -106,7 +108,7 @@ public static class Ayarlar
         var a = JsonSerializer.Deserialize<Ayar>(json, J) ?? Ayar.Varsayilan();
         a.Hp ??= new(); a.Mp ??= new() { Tus = "F4", Esik = 20 }; a.Buffler ??= new(); a.Rotasyon ??= new(); a.Rotasyon.Beceriler ??= new(); a.Surekli ??= new();
         a.Otohedef ??= new(); a.Ocr ??= new(); a.COkuma ??= new(); a.Arayuz ??= new(); a.Guncelleme ??= new(); a.Alan ??= new(); a.Panel ??= new();
-        a.Kalibrasyon ??= new(); a.Kalibrasyon.Alanlar ??= new(); a.Kalibrasyon.Slot ??= new(); a.Uzak ??= new(); a.Gemini ??= new(); a.Profiller ??= new();
+        a.Kalibrasyon ??= new(); a.Kalibrasyon.Alanlar ??= new(); a.Kalibrasyon.Slot ??= new(); a.Uzak ??= new(); a.Gemini ??= new(); a.Teshis ??= new(); a.Profiller ??= new();
         foreach (var x in new[] { a.KoyMod }) if (x is not ("kapali" or "durdur" or "don")) a.KoyMod = "kapali";
         if (a.OyunYardMod is not ("oto" or "acik")) a.OyunYardMod = "oto";
         if (a.Otohedef.PortalMod is not ("kapali" or "acik" or "oto")) a.Otohedef.PortalMod = "kapali";
