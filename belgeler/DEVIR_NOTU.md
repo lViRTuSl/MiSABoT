@@ -1,5 +1,7 @@
 # Devir notu (yeni MiSABoT)
 
+> Tam devir teslim: belgeler/DEVIR_TESLIM.md (önce onu okuyun).
+
 Sonraki Claude oturumu için. Başka bir oturum da bu depoya yazabilir: yazmadan önce `git pull`, küçük commit.
 
 ## Kurallar (Erdem)
