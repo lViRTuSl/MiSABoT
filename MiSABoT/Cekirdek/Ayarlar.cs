@@ -109,6 +109,8 @@ public static class Ayarlar
         a.Hp ??= new(); a.Mp ??= new() { Tus = "F4", Esik = 20 }; a.Buffler ??= new(); a.Rotasyon ??= new(); a.Rotasyon.Beceriler ??= new(); a.Surekli ??= new();
         a.Otohedef ??= new(); a.Ocr ??= new(); a.COkuma ??= new(); a.Arayuz ??= new(); a.Guncelleme ??= new(); a.Alan ??= new(); a.Panel ??= new();
         a.Kalibrasyon ??= new(); a.Kalibrasyon.Alanlar ??= new(); a.Kalibrasyon.Slot ??= new(); a.Uzak ??= new(); a.Gemini ??= new(); a.Teshis ??= new(); a.Profiller ??= new();
+        // eski sürümde yanlış okunmuş beceri adları bilinen listeyle düzeltilir (ör. "Colgedekaybol" → "Gölgede Kaybol")
+        foreach (var r in a.Profiller.Values.Prepend(a.Rotasyon)) foreach (var b in r?.Beceriler ?? new()) if (b?.Ad != null && Karar.Bilinen(b.Ad) is { } k && k.ad != b.Ad) b.Ad = k.ad;
         foreach (var x in new[] { a.KoyMod }) if (x is not ("kapali" or "durdur" or "don")) a.KoyMod = "kapali";
         if (a.OyunYardMod is not ("oto" or "acik")) a.OyunYardMod = "oto";
         if (a.Otohedef.PortalMod is not ("kapali" or "acik" or "oto")) a.Otohedef.PortalMod = "kapali";

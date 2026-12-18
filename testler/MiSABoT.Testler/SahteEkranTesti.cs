@@ -111,4 +111,54 @@ public class SahteEkranTesti
         }
         finally { Bitir(); }
     }
+
+    /// <summary>Alan uçtan uca: sahte mini harita, gerçek alan döngüsü. Merkezden %13 uzakta dönüş yok; %70'te (sınır %60) harita açılır.</summary>
+    [Fact]
+    public void AlanKucukYurumedeDonmezSinirdaDoner()
+    {
+        var (o, m) = Kur(true, true, "alan");
+        try
+        {
+            var a = Ayarlar.A; var dunya = MiSABoT.Testler.AlanTestleri.Dunya(); var kutu = new Dikdortgen(960, 40, 300, 230);
+            void Ciz(int dx, int dy, int tohum)
+            {
+                var g = MiSABoT.Testler.AlanTestleri.Gorunum(dunya, 700 + dx, 550 + dy, tohum: tohum);
+                lock (o.Ekran) for (int y = 0; y < g.Y; y++) for (int x = 0; x < g.G; x++) { byte v = g.P[y * g.G + x]; o.Ekran.Koy(kutu.X + x, kutu.Y + y, v, v, v); }
+                // köşe simgeleri (oyundaki gibi kutu kenarlarında): ayar sağ alt, boyut sol alt, M sağ üst
+                int sag = kutu.X + kutu.W - 1, alt = kutu.Y + kutu.H - 1;
+                foreach (var (ad, sx, sy) in new[] { ("mini_ayar", sag - 21, alt - 19), ("mini_boyut", kutu.X - 2, alt - 12), ("mini_m", sag - 18, kutu.Y) })
+                {
+                    var t = Sablon.Al(ad);
+                    lock (o.Ekran) for (int y = 0; y < t.Y; y++) for (int x = 0; x < t.G; x++) { byte v = t.P[y * t.G + x]; o.Ekran.Koy(sx + x, sy + y, v, v, v); }
+                }
+            }
+            // beceri yuvaları renkli (binek sanılmasın)
+            lock (o.Ekran) for (int y = (int)(Karar.YUVA_Y * SahteOyun.Y) - 20; y < (int)(Karar.YUVA_Y * SahteOyun.Y) + 20; y++) for (int x = 300; x < 1000; x++) o.Ekran.Koy(x, y, 40, 60, 210);
+            Ciz(0, 0, 1);
+            var refg = MiSABoT.Testler.AlanTestleri.Gorunum(dunya, 700, 550, tohum: 1); var rg = new Goruntu(refg.G, refg.Y);
+            for (int i = 0; i < refg.P.Length; i++) rg.Koy(i % refg.G, i / refg.G, refg.P[i], refg.P[i], refg.P[i]);
+            File.WriteAllBytes(Path.Combine(Ayarlar.Klasor, "alan_mini.png"), Png.Kodla(rg));
+            File.WriteAllBytes(Path.Combine(Ayarlar.Klasor, "alan_harita.png"), Png.Kodla(rg));
+            a.Alan.Aktif = true; a.Alan.Yaricap = 60; a.Alan.Dugme = new[] { 0.5, 0.5 }; a.Alan.MiniBoyut = new[] { 300, 230 };
+            typeof(Motor).GetField("mini", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.SetValue(m, (Dikdortgen?)kutu);
+            typeof(Motor).GetField("miniT", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.SetValue(m, Zaman.Simdi + 1e6);
+            Assert.True(Bekle(() => a.Kalibrasyon.Hp != null && D.Oyunda, 15), "Oyun algılanmadı");
+            // kutu simgelerden doğru bulunmalı (2.4.0'da merkez/sol üst karışıp ~10 px kayıyordu, boy 170/370 oynuyordu)
+            var bk = (Dikdortgen?)typeof(Motor).GetMethod("MiniKutuBul", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.Invoke(m, null);
+            Assert.True(bk != null, "Mini harita kutusu bulunamadı");
+            Assert.InRange(bk.Value.X, kutu.X - 3, kutu.X + 3); Assert.InRange(bk.Value.Y, kutu.Y - 3, kutu.Y + 3);
+            Assert.InRange(bk.Value.W, kutu.W - 4, kutu.W + 4); Assert.InRange(bk.Value.H, kutu.H - 4, kutu.H + 4);
+            var mVk = Tuslar.Vkler(a.Alan.HaritaTus).First();
+            Ciz(15, 3, 2);                                                   // ~10 m yürüdü
+            Assert.True(Bekle(() => D.AlanSapma is > 5 and < 20, 8), $"Kayma okunmadı: {D.AlanSapma}");
+            Thread.Sleep(4000);
+            Assert.DoesNotContain(mVk, o.Basilan);
+            Assert.False(D.Binek);
+            Ciz(80, 0, 3);                                                   // %70: sınırın dışında
+            Assert.True(Bekle(() => o.Basilan.Contains(mVk), 10), $"Sınır dışında harita açılmadı (sapma {D.AlanSapma})");
+            Assert.True(File.Exists(Path.Combine(Ayarlar.Klasor, "alan_olcum.txt")));
+            Assert.NotEmpty(Directory.GetDirectories(Path.Combine(Ayarlar.Klasor, "ornekler"), "alan_*"));
+        }
+        finally { Bitir(); }
+    }
 }

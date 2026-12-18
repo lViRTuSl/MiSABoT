@@ -61,12 +61,12 @@ public static class Teshis
         {
             var dosyalar = new Dictionary<string, byte[]>(); var bekleyen = new List<string>();
             if (Directory.Exists(Ornekler))
-                foreach (var d in new DirectoryInfo(Ornekler).GetDirectories("beceri_*").OrderBy(d => d.Name))
+                foreach (var d in new DirectoryInfo(Ornekler).GetDirectories().Where(d => d.Name.StartsWith("beceri_") || d.Name.StartsWith("alan_") || d.Name.StartsWith("mini_")).OrderBy(d => d.Name))
                 {
                     if (File.Exists(Path.Combine(d.FullName, ".yuklendi"))) continue;
                     foreach (var f in d.GetFiles().Where(f => !f.Name.StartsWith(".")))
-                        if (f.Name == "v_sayfasi.png") dosyalar[$"beceri/{d.Name}/v_sayfasi.jpg"] = Jpeg(f.FullName);
-                        else if (f.Length < 3_000_000) dosyalar[$"beceri/{d.Name}/{f.Name}"] = File.ReadAllBytes(f.FullName);
+                        if (f.Name == "v_sayfasi.png") dosyalar[$"{d.Name.Split('_')[0]}/{d.Name}/v_sayfasi.jpg"] = Jpeg(f.FullName);
+                        else if (f.Length < 3_000_000) dosyalar[$"{d.Name.Split('_')[0]}/{d.Name}/{f.Name}"] = File.ReadAllBytes(f.FullName);
                     bekleyen.Add(d.FullName);
                 }
             void Son(string ad, string hedef, int satir)
@@ -74,14 +74,14 @@ public static class Teshis
                 var p = Path.Combine(Ayarlar.Klasor, ad); if (!File.Exists(p)) return;
                 try { string[] l; using (var fs = new FileStream(p, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete)) using (var sr = new StreamReader(fs, Encoding.UTF8)) l = sr.ReadToEnd().Replace("\r", "").Split('\n'); dosyalar[hedef] = Encoding.UTF8.GetBytes(string.Join("\n", l.Skip(Math.Max(0, l.Length - satir))) + "\n"); } catch { }
             }
-            Son("misabot_ozet.md", "rapor/OZET.md", 400); Son("hatalar.txt", "rapor/hatalar.txt", 300); Son("gunluk.txt", "rapor/gunluk.txt", 300);
+            Son("misabot_ozet.md", "rapor/OZET.md", 400); Son("hatalar.txt", "rapor/hatalar.txt", 300); Son("gunluk.txt", "rapor/gunluk.txt", 300); Son("alan_olcum.txt", "rapor/alan_olcum.txt", 900);
             var ayar = JsonSerializer.Deserialize<Ayar>(JsonSerializer.Serialize(Ayarlar.A, Ayarlar.J), Ayarlar.J);
             ayar.Gemini.Anahtar = ""; ayar.Uzak.Konu = ""; ayar.Teshis.Anahtar = "";
             dosyalar["rapor/ayarlar.json"] = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(ayar, Ayarlar.J));
             dosyalar["rapor/surum.txt"] = Encoding.UTF8.GetBytes($"MiSABoT v{Guncelleme.Surum}\n{DateTime.Now:yyyy-MM-dd HH:mm:ss}\n");
-            int n = Gonder(dosyalar, $"Teşhis v{Guncelleme.Surum} {DateTime.Now:yyyy-MM-dd HH:mm}" + (bekleyen.Count > 0 ? $" (+{bekleyen.Count} beceri okuması)" : ""));
+            int n = Gonder(dosyalar, $"Teşhis v{Guncelleme.Surum} {DateTime.Now:yyyy-MM-dd HH:mm}" + (bekleyen.Count > 0 ? $" (+{bekleyen.Count} teşhis klasörü)" : ""));
             foreach (var b in bekleyen) try { File.WriteAllText(Path.Combine(b, ".yuklendi"), DateTime.Now.ToString("s")); } catch { }
-            return Durum = $"Teşhis yüklendi {DateTime.Now:HH:mm}" + (n == 0 ? " (değişiklik yok)" : bekleyen.Count > 0 ? $": {bekleyen.Count} beceri okuması" : "");
+            return Durum = $"Teşhis yüklendi {DateTime.Now:HH:mm}" + (n == 0 ? " (değişiklik yok)" : bekleyen.Count > 0 ? $": {bekleyen.Count} yeni teşhis klasörü" : "");
         }
         catch (Exception e) { return Durum = "Teşhis yüklenemedi: " + e.Message; }
         finally { Interlocked.Exchange(ref calisiyor, 0); }

@@ -193,6 +193,22 @@ public static class Eslestir
         return new Sonuc(en, ex, ey, 1);
     }
 
+    /// <summary>Tüm konumlarda puanlar, birbirinden uzak en iyi n tepeyi döndürür (kaba arama için).</summary>
+    public static List<Sonuc> Adaylar(Gri g, Gri t, byte[] maske, int n)
+    {
+        var l = new List<Sonuc>(); if (t.G > g.G || t.Y > g.Y) return l;
+        int w = g.G - t.G + 1, h = g.Y - t.Y + 1; var sk = new double[w * h];
+        for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) sk[y * w + x] = Bul(g, t, maske, x, y, x, y).Skor;
+        int r = Math.Max(2, Math.Min(t.G, t.Y) / 2);
+        for (int k = 0; k < n; k++)
+        {
+            int ei = -1; for (int i = 0; i < sk.Length; i++) if (ei < 0 || sk[i] > sk[ei]) ei = i;
+            if (ei < 0 || sk[ei] < -1) break; int ex = ei % w, ey = ei / w; l.Add(new Sonuc(sk[ei], ex, ey, 1));
+            for (int y = Math.Max(0, ey - r); y < Math.Min(h, ey + r + 1); y++) for (int x = Math.Max(0, ex - r); x < Math.Min(w, ex + r + 1); x++) sk[y * w + x] = -5;
+        }
+        return l;
+    }
+
     /// <summary>Kaba (yarım/çeyrek) aramadan sonra tam çözünürlükte çevresinde inceltir.</summary>
     public static Sonuc HizliBul(Gri g, Gri t, byte[] maske = null)
     {

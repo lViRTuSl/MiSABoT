@@ -79,6 +79,14 @@ Ağ trafiği (Iris) okuma bu sürümde yok; sonraki aşama.
 - Binekteyken beceriler pasifse H ile inilir; 2 basışta inilemezse 20 sn sonra yeniden. Oyunun yardımcısı çalışırken binek ve alan bizim işimiz değil.
 - Köye düşünce: kapalı / durdur / alana dön (kayıtlı merkeze koş).
 
+## Alan ve mini harita (2.4.1)
+- Mini harita kutusu eski botun yöntemiyle bulunur: ayar/boyut/M simgeleri birkaç ölçekte aday olarak aranır, geometrisi tutan üçlü seçilir. Yeni yer/boy ancak 10 sn sonra tekrar görülünce kabul edilir.
+- En büyüğe getirme eski bot gibi sol tıkla döngüyle yapılır (önce en küçük, sonra büyüt; başa dönerse bir öncekine).
+- Alan ölçümü 9 parçalı eşleştirmeyle (en az 2 parça uyuşmalı); sapma birimi mini harita yarı boyunun yüzdesi (eski botla aynı).
+- Dönüş kuralları eski botla aynı: dışarıda ≥2 sn ve dövüş yok; boşta süresi son öldürme/hasar/dönüşten sayılır; sıkışma yalnız hareketsizken.
+- Teşhise alan_olcum.txt, ornekler/alan_* (dönüş anı) ve ornekler/mini_* (tanıma bölgesi + simge adayları) eklenir.
+- Eski sürümde yanlış okunmuş beceri adları açılışta bilinen listeyle düzeltilir.
+
 ## Teşhis yükleme (2.4.0)
 - Erdem 18 Ara: "şimdilik mevcut depoya yükle. sonra depoyu dışarıya kapatırız." Bot, Telefon sekmesindeki "Teşhis yükleme" ayarıyla (depo, dal, ince ayarlı GitHub anahtarı: yalnız bu depo, Contents okuma-yazma) dosyaları `teshis` dalına tek commit'te yükler: açılıştan 30 sn sonra, beceri öğrenme bitince ve 5 dk'da bir.
 - Yüklenenler: `beceri/beceri_*/` (V sayfası jpg, kart kesitleri, okunan.json; her klasör bir kez), `rapor/OZET.md`, `rapor/hatalar.txt` ve `rapor/gunluk.txt` (son 300 satır), `rapor/ayarlar.json` (anahtarlar ve ntfy konusu silinmiş), `rapor/surum.txt`. Paket arşivi ve veritabanı yüklenmez. main/onizleme dalına yazmayı reddeder; dal derleme tetiklemez.
