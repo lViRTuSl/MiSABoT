@@ -16,6 +16,8 @@ public interface IPlatform
     /// <summary>Tuşları (sanal tuş kodu) tarama kodu olarak basar ya da bırakır.</summary>
     void TusGonder(IList<int> vk, bool yukari);
     bool EkranGorunur(IEnumerable<Dikdortgen> bolgeler);
+    /// <summary>Oyun penceresinin içeriği (üstü kapalıyken de) okunabiliyor mu.</summary>
+    bool PencereOkunur(IntPtr h);
     void SesCal(byte[] wav);
     void Bip(int hz, int ms);
 }
@@ -25,7 +27,16 @@ public static class P
     public static IPlatform I;
     /// <summary>İnsan gibi tıklama: imleç birkaç adımda yumuşakça gider, kısa durur, basar-bırakır.</summary>
     public static readonly object FareKilit = new();
-    public static void Tikla(double x, double y, bool sag = false)
+    /// <summary>Fare işi oyun öndeyken yapılabilir: oyun arka plandaysa kısa süre öne alınır, iş bitince önceki pencere ve imleç geri gelir.</summary>
+    static void Onde(Action is_)
+    {
+        var once = I.OndekiPencere(); bool al = D.Hwnd != IntPtr.Zero && once != D.Hwnd; var (ix, iy) = I.Fare();
+        if (al && !I.OnePlana(D.Hwnd)) return;
+        try { is_(); }
+        finally { if (al) { Zaman.Uyu(0.1); if (once != IntPtr.Zero) I.OnePlana(once); I.ImlecKoy(ix, iy); } }
+    }
+    public static void Tikla(double x, double y, bool sag = false) => Onde(() => TiklaOnde(x, y, sag));
+    static void TiklaOnde(double x, double y, bool sag)
     {
         D.SonAracFare = Zaman.Simdi;
         var (px, py) = I.Fare(); int n = Zaman.RastInt(7, 11); x += Zaman.Rast(-2, 2); y += Zaman.Rast(-2, 2);
@@ -40,7 +51,8 @@ public static class P
             I.FareDugme(sag, false); Zaman.Uyu(Uyum.Clamp(Zaman.Gauss(0.08, 0.015), 0.05, 0.13)); I.FareDugme(sag, true);
         }
     }
-    public static void Surukle(double x1, double y1, double x2, double y2, bool yavas = false)
+    public static void Surukle(double x1, double y1, double x2, double y2, bool yavas = false) => Onde(() => SurukleOnde(x1, y1, x2, y2, yavas));
+    static void SurukleOnde(double x1, double y1, double x2, double y2, bool yavas)
     {
         D.SonAracFare = Zaman.Simdi;
         lock (FareKilit)

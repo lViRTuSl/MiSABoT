@@ -49,7 +49,7 @@ public sealed partial class AnaForm : Form
     }
 
     // ---------------- Genel ----------------
-    Label lDurum, lMesaj, lYap, lAlan, lHedef, lHedef2, lUyari, lTeshis, lSurum, lHp, lMp, lTp, lHd; Kart kYap, kUyari; string yapBolum = "Başlarken";
+    Label lAg, lDurum, lMesaj, lYap, lAlan, lHedef, lHedef2, lUyari, lTeshis, lSurum, lHp, lMp, lTp, lHd; Kart kYap, kUyari; string yapBolum = "Başlarken";
     readonly Cubuk cHp = new() { Renk = Tema.Kirmizi }, cMp = new() { Renk = Tema.Mavi }, cTp = new() { Renk = Tema.Mor }, cHd = new() { Renk = Tema.Sari };
     readonly Dictionary<string, Label[]> ist = new(); YDugme bBas; readonly Dictionary<string, CheckBox> anahtar = new();
     Secici cbPortal, cbKoy, cbOy; NumericUpDown nUzak; Anahtar chPanel;
@@ -147,8 +147,10 @@ public sealed partial class AnaForm : Form
         var kAr = Tema.Kartla("Araçlar", ar);
         var kis = new Label { AutoSize = true, MaximumSize = new Size(2000, 0), Font = Tema.FKucuk, ForeColor = Tema.Soluk, BackColor = Tema.Bg, Padding = new Padding(4, 0, 4, 0),
             Text = "F8 başlat/durdur  ·  F7 rotasyon  ·  F9 kalibre  ·  F12 alan merkezi  ·  F10 kapat  ·  Ctrl+F10 yeniden başlat" };
-        Yigin(sag, kOz, kDav, kAr, kis);
-        sag.Resize += (_, _) => kis.MaximumSize = new Size(Math.Max(100, sag.Width - 8), 0);
+        lAg = new Label { AutoSize = true, MaximumSize = new Size(2000, 0), ForeColor = Tema.Yazi, BackColor = Tema.Kart };
+        var kAg = Tema.Kartla("Ağ destek  ·  paket okuma", lAg);
+        Yigin(sag, kOz, kDav, kAg, kAr, kis);
+        sag.Resize += (_, _) => { kis.MaximumSize = new Size(Math.Max(100, sag.Width - 8), 0); lAg.MaximumSize = new Size(Math.Max(100, sag.Width - 40), 0); };
         sol.Resize += (_, _) => lUyari.MaximumSize = new Size(Math.Max(100, sol.Width - 40), 0);
     }
 
@@ -190,8 +192,9 @@ public sealed partial class AnaForm : Form
     List<string> Uyarilar()
     {
         var u = new List<string>(); var k = a.Kalibrasyon;
-        if (D.Hwnd == IntPtr.Zero) u.Add("⚠  Oyun penceresi bulunamadı"); else if (!D.Oyunda) u.Add("Oyun önde değil, bot bekliyor");
+        if (D.Hwnd == IntPtr.Zero) u.Add("⚠  Oyun penceresi bulunamadı"); else if (!D.Oyunda) u.Add(a.ArkaPlan ? "Oyun arka planda okunamıyor (simge durumunda olabilir), bot bekliyor" : "Oyun önde değil, bot bekliyor");
         if (D.Sohbet) u.Add("Sohbet açık, bot bekliyor");
+        if (AgDestek.Kopuk) u.Add("Sunucudan 5 sn veri gelmiyor: bağlantı kopmuş olabilir");
         if (D.Koyde) u.Add($"Köydesiniz (benzerlik {D.KoyBenzerlik:0.00})");
         if (D.PortalKapaliT > 0) u.Add($"Oto portal kapalı, {Math.Max(0, 300 - (Zaman.Simdi - D.PortalKapaliT)) / 60:0.0} dk sonra açılır");
         if (D.GirisEkrani != null) u.Add("Giriş ekranı: " + D.GirisEkrani);
@@ -234,7 +237,7 @@ public sealed partial class AnaForm : Form
         try
         {
             var renk = D.Gozlem ? Tema.Sari : D.Donus ? Tema.Mavi : D.Acik ? Tema.Yesil : Tema.Soluk;
-            lDurum.Text = D.Gozlem ? "● Gözlemde" : D.Donus ? "● Merkeze dönüyor" : D.Acik ? "● Çalışıyor" : "● Durdu"; lDurum.ForeColor = renk;
+            lDurum.Text = D.Gozlem ? "● Gözlemde" : D.Donus ? "● Merkeze dönüyor" : D.Acik ? (D.Onde ? "● Çalışıyor" : "● Arka planda çalışıyor") : "● Durdu"; lDurum.ForeColor = renk;
             lMesaj.Text = D.Mesaj.Length > 100 ? D.Mesaj[..100] : D.Mesaj;
             cHp.Deger = D.Hp; cMp.Deger = D.Mp; cTp.Deger = D.Tp ?? 0;
             lHp.Text = $"{D.HpSayi}  ·  %{D.Hp:0}"; lMp.Text = $"{D.MpSayi}  ·  %{D.Mp:0}";
@@ -246,6 +249,9 @@ public sealed partial class AnaForm : Form
             Is("sure", $"{(int)(sure / 3600)}:{(int)(sure % 3600 / 60):00}", "saat:dk"); Is("oldurme", D.Oldurme.ToString(), $"{D.Oldurme / sa:0} / saat");
             Is("hp", D.PotSay["hp"].ToString(), $"{D.PotSay["hp"] / sa:0} / saat"); Is("mp", D.PotSay["mp"].ToString(), $"{D.PotSay["mp"] / sa:0} / saat");
             Is("tp", $"%{D.TpKazanc:0.0}", $"%{D.TpKazanc / sa:0.0} / saat" + (hiz is double h2 && h2 > 0 && D.Tp is double t2 ? $" · seviyeye ~{(100 - t2) / h2:0} dk" : ""));
+            var ag = !AgDestek.Dinliyor ? $"Durum: {AgDestek.Durum}" : $"Gecikme {(AgDestek.Gecikme >= 0 ? AgDestek.Gecikme.ToString("0") + " ms" : "-")}  ·  kayıp %{AgDestek.Kayip:0.0}  ·  {AgDestek.GelenHiz}/{AgDestek.GidenHiz} paket/sn"
+                + (AgDestek.Harita != "" ? $"\nHarita: {AgDestek.Harita}" : "") + (AgDestek.SonMesaj != "" ? $"\nSon sunucu mesajı: {AgDestek.SonMesaj} ({Zaman.Simdi - AgDestek.SonMesajT:0} sn önce)" : "") + (AgDestek.Kopuk ? "\nSunucudan veri gelmiyor" : "");
+            if (lAg.Text != ag) lAg.Text = ag;
             var uy = Uyarilar(); var ut = string.Join("\n", uy.Select(x => "•  " + x.Replace("⚠  ", ""))); if (lUyari.Text != ut) lUyari.Text = ut; kUyari.Visible = uy.Count > 0;
             var yp = Siradaki(); kYap.Visible = yp != null; if (yp is { } y) { lYap.Text = y.metin; yapBolum = y.bolum; }
             var oc = D.OcrSay; lSurum.Text = $"v{Guncelleme.Surum}\n{(Guncelleme.Hazir != null ? Guncelleme.Hazir + " hazır" : "güncel")}"; lTeshis.Text = $"OCR: {(Ocr.Hazir ? "hazır" : Ocr.Durum)} · hedef okuma {oc["hedef_ok"]}/{oc["hedef_ok"] + oc["hedef_yok"]} · {D.OcrMs:0} ms · HP kaynağı {D.HpKaynak} · reddedilen {D.RedSay} · son: {D.SonHedefMetin[..Math.Min(40, D.SonHedefMetin.Length)]} · {Guncelleme.Durum}";

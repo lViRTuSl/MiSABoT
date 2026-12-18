@@ -41,7 +41,7 @@ public static class Program
         if (args.Contains("--geri")) Uzak.Bildir("Yeni sürüm açılamadı, önceki sürüme döndüm.", "warning");
         try { if (File.Exists(Guncelleme.EskiExe) && !args.Contains("--guncellendi")) File.Delete(Guncelleme.EskiExe); } catch { }
 
-        var motor = new Motor(); motor.Baslat(); KlavyeKanca.Baslat(); Bekci.Baslat();
+        var motor = new Motor(); motor.Baslat(); KlavyeKanca.Baslat(); Bekci.Baslat(); AgDestek.Baslat();
         new Thread(() => GuncellemeDongu(motor)) { IsBackground = true, Name = "guncelleme" }.Start();
         var form = new Arayuz.AnaForm(motor, devam);
         Application.Run(form);

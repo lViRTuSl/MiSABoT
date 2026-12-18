@@ -53,7 +53,7 @@ sealed class OyunPaneli : Form
 
     public void Yenile(AnaForm f, List<string> uyari)
     {
-        bool goster = D.Oyunda;
+        bool goster = D.Onde;
         if (goster && !Visible) Show(); else if (!goster && Visible && istat == null) { Hide(); return; }
         if (!Visible) return;
         SetWindowPos(Handle, new IntPtr(-1), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010 | 0x0040);

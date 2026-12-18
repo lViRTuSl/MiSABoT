@@ -54,7 +54,7 @@ public static class KlavyeKanca
                 if (D.Sohbet && Zaman.Simdi - D.SohbetT > 30) D.Sohbet = false;
                 while (kuyruk.TryDequeue(out var x))
                 {
-                    if (!D.Oyunda) continue;
+                    if (!D.Onde) continue;
                     if (D.Sohbet) D.SohbetT = x.t;
                     if (x.vk == 0x0D) { D.Sohbet = !D.Sohbet; D.SohbetT = x.t; continue; }
                     if (x.vk == 0x1B) { D.Sohbet = false; continue; }

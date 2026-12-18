@@ -12,7 +12,7 @@ public record struct Dikdortgen(int X, int Y, int W, int H)
 /// <summary>Botun anlık durumu (tüm iş parçacıkları paylaşır). Eski botun D sınıfının karşılığı.</summary>
 public static class D
 {
-    public static volatile bool Calis = true, Acik, Oyunda, EkranAcik, Sohbet, Gozlem, Kalibrasyonda, Donus, Olu, Binek, Makro;
+    public static volatile bool Calis = true, Acik, Oyunda, Onde, ArkaOkuma, EkranAcik, Sohbet, Gozlem, Kalibrasyonda, Donus, Olu, Binek, Makro;
     public static volatile bool OyBekle, OyKontrol, GirisAday, BaglantiSonrasi, Koyde, KoyYenile, Portal, HedefArkada, KorAktif, Teshis;
     public static double SohbetT;
     public static IntPtr Hwnd; public static Dikdortgen? Rect;

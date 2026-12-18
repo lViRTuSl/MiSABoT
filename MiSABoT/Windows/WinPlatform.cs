@@ -49,6 +49,8 @@ public sealed class WinPlatform : IPlatform
     [DllImport("winmm.dll")] static extern bool PlaySound(byte[] s, IntPtr m, uint f);
     [DllImport("kernel32.dll")] static extern bool Beep(int hz, int ms);
     [DllImport("user32.dll")] static extern bool SetProcessDpiAwarenessContext(IntPtr v);
+    [DllImport("user32.dll")] static extern bool PrintWindow(IntPtr h, IntPtr dc, uint f);
+    [DllImport("user32.dll")] static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);
 
     public static readonly IntPtr ISARET = (IntPtr)0x4D495341; // "MISA": kendi gönderdiğimiz girdiler (kanca bunları kullanıcı tuşu saymaz)
     readonly Dictionary<uint, string> adlar = new(); IntPtr sonH; double sonAra;
@@ -106,7 +108,57 @@ public sealed class WinPlatform : IPlatform
         Thread.Sleep(150); return GetForegroundWindow() == h;
     }
 
+    // ---- Arka plan okuma: oyun penceresinin kendi içeriği (PrintWindow, tam içerik). Üstü kapalıyken de okunur; simge durumundayken okunamaz.
+    readonly object kareKilit = new(); Goruntu kare; IntPtr kareH; double kareT, degisT; long kareOz; bool pencereOk; double okT;
+
+    /// <summary>Pencere içeriği okunabiliyor mu: boş (siyah) değil ve donmuş değil.</summary>
+    public bool PencereOkunur(IntPtr h) { lock (kareKilit) { PencereKare(h); return pencereOk; } }
+
+    Goruntu PencereKare(IntPtr h)
+    {
+        double t = Zaman.Simdi;
+        if (h == kareH && kare != null && t - kareT < 0.06) return kare;
+        if (h == IntPtr.Zero || IsIconic(h) || !GetClientRect(h, out var r)) { kare = null; pencereOk = false; return null; }
+        int w = r.R - r.L, y = r.B - r.T; if (w < 200 || y < 150) { kare = null; pencereOk = false; return null; }
+        var ekran = GetDC(IntPtr.Zero); var dc = CreateCompatibleDC(ekran); var bmp = CreateCompatibleBitmap(ekran, w, y); var eski = SelectObject(dc, bmp);
+        try
+        {
+            if (!PrintWindow(h, dc, 1 | 2)) { kare = null; pencereOk = false; return null; }
+            var bi = new BITMAPINFOHEADER { size = 40, w = w, h = -y, planes = 1, bits = 32 }; var p = new byte[w * y * 4];
+            SelectObject(dc, eski); GetDIBits(dc, bmp, 0, (uint)y, p, ref bi, 0);
+            long oz = 17; int dolu = 0, n = 0;
+            for (int i = 0; i < p.Length; i += 4 * 997) { n++; oz = oz * 31 + p[i] + (p[i + 1] << 8) + (p[i + 2] << 16); if (p[i] + p[i + 1] + p[i + 2] > 24) dolu++; }
+            for (int i = 3; i < p.Length; i += 4) p[i] = 255;
+            if (h != kareH || oz != kareOz) degisT = t;
+            kare = new Goruntu(w, y, p); kareH = h; kareT = t; kareOz = oz;
+            // Boş kare ya da 4 sn hiç değişmeyen kare (eski görüntü) → okunamıyor say.
+            pencereOk = dolu > n / 20 && t - degisT < 4; okT = t;
+            return kare;
+        }
+        finally { DeleteObject(bmp); DeleteDC(dc); ReleaseDC(IntPtr.Zero, ekran); }
+    }
+
     public Goruntu Yakala(Dikdortgen r)
+    {
+        // Oyun öndeyse ekrandan (hızlı); arka plandaysa pencerenin kendi içeriğinden.
+        var h = D.Hwnd; var pr = D.Rect;
+        if (h != IntPtr.Zero && GetForegroundWindow() != h && pr is { } o && r.X >= o.X && r.Y >= o.Y && r.X + r.W <= o.X + o.W && r.Y + r.H <= o.Y + o.H)
+            lock (kareKilit)
+            {
+                var k = PencereKare(h);
+                if (k != null && pencereOk && k.G == o.W && k.Y == o.H) return Kes(k, r.X - o.X, r.Y - o.Y, Math.Max(1, r.W), Math.Max(1, r.H));
+            }
+        return EkranYakala(r);
+    }
+
+    static Goruntu Kes(Goruntu k, int x, int y, int w, int h)
+    {
+        var p = new byte[w * h * 4];
+        for (int j = 0; j < h; j++) Buffer.BlockCopy(k.P, ((y + j) * k.G + x) * 4, p, j * w * 4, w * 4);
+        return new Goruntu(w, h, p);
+    }
+
+    Goruntu EkranYakala(Dikdortgen r)
     {
         int w = Math.Max(1, r.W), y = Math.Max(1, r.H);
         var ekran = GetDC(IntPtr.Zero); var dc = CreateCompatibleDC(ekran); var bmp = CreateCompatibleBitmap(ekran, w, y); var eski = SelectObject(dc, bmp);
@@ -141,8 +193,23 @@ public sealed class WinPlatform : IPlatform
     }
 
     static readonly HashSet<int> GENIS = new() { 0x25, 0x26, 0x27, 0x28, 0x2D, 0x2E, 0x24, 0x23, 0x21, 0x22 };
+    bool altMesaj;
     public void TusGonder(IList<int> vk, bool yukari)
     {
+        var h = D.Hwnd;
+        if (h != IntPtr.Zero && GetForegroundWindow() != h)
+        {
+            // Arka plan: tuşu doğrudan oyun penceresine mesaj olarak ilet (odak çalınmaz). Alt tuşu sistem tuşu mesajıyla gider.
+            foreach (var k in vk)
+            {
+                uint sc = MapVirtualKey((uint)k, 0); bool alt = k == 0x12 || k == 0xA4 || k == 0xA5;
+                if (alt) altMesaj = !yukari;
+                bool sys = alt || altMesaj;
+                long lp = 1 | ((long)sc << 16) | (GENIS.Contains(k) ? 1L << 24 : 0) | (altMesaj || alt && !yukari ? 1L << 29 : 0) | (yukari ? (1L << 30) | (1L << 31) : 0);
+                PostMessage(h, sys ? (yukari ? 0x105u : 0x104u) : (yukari ? 0x101u : 0x100u), (IntPtr)k, (IntPtr)lp);
+            }
+            return;
+        }
         var l = new INPUT[vk.Count];
         for (int n = 0; n < vk.Count; n++)
         {

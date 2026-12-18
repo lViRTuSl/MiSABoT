@@ -109,14 +109,16 @@ public partial class Motor
                 }
             }
             else D.SifirT = 0;
-            D.Oyunda = D.Hwnd != IntPtr.Zero && P.I.OndekiPencere() == D.Hwnd;
+            D.Onde = D.Hwnd != IntPtr.Zero && P.I.OndekiPencere() == D.Hwnd;
             if (t - sonGor >= 0.25)
             {
                 sonGor = t;
+                try { D.ArkaOkuma = !D.Onde && D.Rect != null && P.I.PencereOkunur(D.Hwnd); } catch { D.ArkaOkuma = false; }
+                D.Oyunda = D.Onde || a.ArkaPlan && D.ArkaOkuma;
                 try { D.EkranAcik = D.Rect != null && (D.Oyunda || P.I.EkranGorunur(new[] { "hedef", "tp", "oyuncu" }.Select(Bolge).Where(x => x != null).Select(x => x.Value))); }
                 catch { D.EkranAcik = D.Oyunda; }
             }
-            if (!D.Kalibrasyonda && D.Oyunda) Kisayollar();
+            if (!D.Kalibrasyonda && D.Onde) Kisayollar();
             if (!D.Calis) break;
             var hb = Bolge("hedef");
             if (hb != null && !D.Kalibrasyonda && D.EkranAcik) HedefRenkOku(hb.Value, t);

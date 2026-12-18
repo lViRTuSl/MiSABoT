@@ -68,6 +68,9 @@ public class Ayar
     [Category("Okuma")] public COkuma COkuma { get; set; } = new();
     [Category("Genel"), Description("0 ise seviye ekrandan okunur.")] public int SeviyeElle { get; set; }
     [Category("Genel"), Description("Tuşa basmaz, yalnız izler ve öğrenir.")] public bool GozlemModu { get; set; }
+    [Category("Ağ destek"), Description("Oyunun şifresiz UDP trafiğini yalnız dinler (Npcap gerekir): gecikme, kayıp, kopma, harita, sunucu mesajları. Paket göndermez.")] public bool AgDestek { get; set; } = true;
+    [Category("Ağ destek"), Description("Geliştirme için oyun trafiğini kayitlar/ag klasörüne yazar (en çok 200 MB, eskiler silinir). Bilgisayardan dışarı gönderilmez.")] public bool AgKayit { get; set; } = true;
+    [Category("Genel"), Description("Oyun arka plandayken (üstü başka pencereyle kapalıyken) de okur ve tuşları oyuna doğrudan iletir. Simge durumundaki oyun okunamaz.")] public bool ArkaPlan { get; set; } = true;
     [Category("Arayüz")] public ArayuzAyar Arayuz { get; set; } = new();
     [Category("Güncelleme")] public GuncellemeAyar Guncelleme { get; set; } = new();
     [Category("Alan")] public AlanAyar Alan { get; set; } = new();
