@@ -67,7 +67,7 @@
       {
         "Aktif": true,
         "Ad": "Gölge Akını",
-        "Tus": "",
+        "Tus": "1",
         "Bekleme": 0,
         "Tekrar": 3,
         "Cast": 0.29999999999999999,
@@ -78,7 +78,7 @@
       {
         "Aktif": true,
         "Ad": "Gölge Yükselişi",
-        "Tus": "",
+        "Tus": "3",
         "Bekleme": 0,
         "Tekrar": 3,
         "Cast": 0.29999999999999999,
@@ -89,12 +89,23 @@
       {
         "Aktif": false,
         "Ad": "Gölgede Kaybol",
-        "Tus": "",
+        "Tus": "F2",
         "Bekleme": 0,
         "Tekrar": 3,
         "Cast": 0.29999999999999999,
         "Hedef": "hepsi",
         "Mesafe": 0,
+        "Dovus": false
+      },
+      {
+        "Aktif": false,
+        "Ad": "",
+        "Tus": "",
+        "Bekleme": 0,
+        "Tekrar": 0,
+        "Cast": 0,
+        "Hedef": "hepsi",
+        "Mesafe": 5,
         "Dovus": false
       }
     ]
@@ -203,7 +214,7 @@
   "Kalibrasyon": {
     "Hp": {
       "Sol": 113,
-      "Sag": 298,
+      "Sag": 295,
       "Y": 60,
       "Renk": [
         36,
@@ -214,7 +225,7 @@
     },
     "Mp": {
       "Sol": 112,
-      "Sag": 285,
+      "Sag": 292,
       "Y": 80,
       "Renk": [
         111,
@@ -383,7 +394,7 @@
         {
           "Aktif": true,
           "Ad": "Gölge Akını",
-          "Tus": "",
+          "Tus": "1",
           "Bekleme": 0,
           "Tekrar": 3,
           "Cast": 0.29999999999999999,
@@ -394,7 +405,7 @@
         {
           "Aktif": true,
           "Ad": "Gölge Yükselişi",
-          "Tus": "",
+          "Tus": "3",
           "Bekleme": 0,
           "Tekrar": 3,
           "Cast": 0.29999999999999999,
@@ -405,7 +416,7 @@
         {
           "Aktif": false,
           "Ad": "Gölgede Kaybol",
-          "Tus": "",
+          "Tus": "F2",
           "Bekleme": 0,
           "Tekrar": 3,
           "Cast": 0.29999999999999999,

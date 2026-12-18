@@ -80,4 +80,10 @@
 19:21:41 %35 (49,-5px) skor=0,86 uyan=7/7 son=%35 sinir=%70 disari=0 bos=23 takil=2 uzak=0 hareketsiz=0 acik=1
 19:21:42 %35 (49,-5px) skor=0,86 uyan=7/7 son=%35 sinir=%70 disari=0 bos=24 takil=2 uzak=0 hareketsiz=0 acik=1
 19:21:43 %35 (49,-5px) skor=0,85 uyan=7/7 son=%35 sinir=%70 disari=0 bos=25 takil=2 uzak=0 hareketsiz=0 acik=1
+19:21:44 %35 (49,-9px) skor=0,85 uyan=7/7 son=%35 sinir=%70 disari=0 bos=0 takil=2 uzak=0 hareketsiz=0 acik=1
+19:21:45 %28 (37,-14px) skor=0,90 uyan=9/9 son=%28 sinir=%70 disari=0 bos=1 takil=2 uzak=0 hareketsiz=0 acik=1
+19:21:46 %28 (37,-14px) skor=0,90 uyan=9/9 son=%28 sinir=%70 disari=0 bos=2 takil=2 uzak=0 hareketsiz=0 acik=1
+19:21:47 %28 (37,-14px) skor=0,89 uyan=9/9 son=%28 sinir=%70 disari=0 bos=3 takil=2 uzak=0 hareketsiz=0 acik=1
+19:21:48 %28 (37,-14px) skor=0,90 uyan=9/9 son=%28 sinir=%70 disari=0 bos=5 takil=2 uzak=0 hareketsiz=0 acik=1
+19:24:44 %5 (-2,-7px) skor=0,91 uyan=9/9 son=%5 sinir=%70 disari=0 bos=1 takil=0 uzak=0 hareketsiz=0 acik=1
 
