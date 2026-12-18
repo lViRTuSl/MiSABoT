@@ -1,0 +1,300 @@
+2026-12-18 18:27:08 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:27:18 🔊 Yeni sürüm bulundu. İndiriliyor.
+2026-12-18 18:27:30 🔊 Güncelleme indirildi. Dövüş bitince yüklenecek.
+2026-12-18 18:27:31 🔊 Güncelleme yükleniyor. Birkaç saniye içinde geri döneceğim.
+2026-12-18 18:27:31 MiSABoT kapandı (guncelleme)
+2026-12-18 18:27:34 MiSABoT v2.2.0 açıldı --guncellendi 2.0.0
+2026-12-18 18:27:34 Hata (rapor): Value must be set.
+2026-12-18 18:27:34 Yazı okuma modeli yok, indiriliyor...
+2026-12-18 18:27:35 🔊 MiSABoT hazır.
+2026-12-18 18:27:36 Hata (rapor): Value must be set.
+2026-12-18 18:27:38 Hata (rapor): Value must be set.
+2026-12-18 18:27:40 Hata (rapor): Value must be set.
+2026-12-18 18:27:53 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:28:06 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:28:15 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:28:19 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:28:23 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:28:27 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:28:31 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:28:38 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:28:38 🔊 Beceri öğrenme başladı.
+2026-12-18 18:28:43 🔊 Beceri öğrenme başarısız.
+2026-12-18 18:28:47 🔊 Alan öğreniyorum. Av alanının ortasında dur.
+2026-12-18 18:28:52 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:28:54 Mini harita 370→370 px
+2026-12-18 18:28:56 🔊 Haritayı aç ve kendi yerine sağ tıkla.
+2026-12-18 18:28:58 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:29:04 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:29:05 🔊 Şimdi otomatik koş düğmesine tıkla.
+2026-12-18 18:29:07 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:29:08 Alan öğrenildi; alan takibi açık
+2026-12-18 18:29:08 🔊 Alan öğrenildi.
+2026-12-18 18:29:14 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:29:17 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:29:21 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:29:22 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:29:24 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:29:28 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:29:34 🔊 Beceri öğrenme başladı.
+2026-12-18 18:30:06 🔊 Beceriler öğrenildi.
+2026-12-18 18:30:08 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:30:11 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:30:12 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:30:14 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:30:16 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:30:25 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:30:27 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:30:28 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:30:44 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:30:55 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:31:09 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:31:13 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:31:27 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:31:30 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:31:33 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:31:41 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:31:46 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:31:58 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:32:01 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:32:05 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:32:08 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:32:13 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:32:14 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:32:30 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:32:48 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:33:04 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:33:06 🔊 Yeni sürüm bulundu. İndiriliyor.
+2026-12-18 18:33:07 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:33:11 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:33:16 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:33:18 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:33:18 🔊 Güncelleme indirildi. Dövüş bitince yüklenecek.
+2026-12-18 18:33:19 🔊 Güncelleme yükleniyor. Birkaç saniye içinde geri döneceğim.
+2026-12-18 18:33:19 MiSABoT kapandı (guncelleme)
+2026-12-18 18:33:27 MiSABoT v2.2.1 açıldı --yeniden
+2026-12-18 18:33:27 Hata (rapor): Value must be set.
+2026-12-18 18:33:27 🔊 MiSABoT hazır.
+2026-12-18 18:33:40 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:33:43 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:33:47 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:33:53 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:33:56 🔊 Beceri öğrenme başladı.
+2026-12-18 18:34:29 🔊 Beceriler öğrenildi.
+2026-12-18 18:34:33 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:34:34 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:34:37 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:34:41 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:34:48 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:34:52 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:34:55 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:34:56 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:34:58 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:34:59 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:35:02 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:35:10 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:35:11 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:35:13 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:35:23 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:35:27 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:35:39 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:35:44 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:35:52 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:35:56 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:36:08 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:36:22 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:36:28 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:36:32 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:36:40 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:36:48 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:36:56 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:37:04 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:37:09 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:37:23 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:37:30 AKTİF
+2026-12-18 18:37:30 🔊 MiSABoT başlatıldı.
+2026-12-18 18:37:31 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:37:43 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:37:47 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:37:56 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:38:22 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:38:48 🔊 Oyun yardımcısının süresi bitti. Devralıyorum.
+2026-12-18 18:38:52 Alana dönüyorum (devral)
+2026-12-18 18:39:03 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:41:03 DURDU
+2026-12-18 18:41:03 🔊 MiSABoT durduruldu.
+2026-12-18 18:41:11 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:41:14 🔊 Alan öğreniyorum. Av alanının ortasında dur.
+2026-12-18 18:41:15 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:41:22 Mini harita 369→369 px
+2026-12-18 18:41:22 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:41:24 🔊 Haritayı aç ve kendi yerine sağ tıkla.
+2026-12-18 18:41:26 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:41:29 Alan öğretimi iptal
+2026-12-18 18:41:31 🔊 Alan öğreniyorum. Av alanının ortasında dur.
+2026-12-18 18:41:36 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:41:38 Mini harita 170→170 px
+2026-12-18 18:41:40 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:41:40 🔊 Haritayı aç ve kendi yerine sağ tıkla.
+2026-12-18 18:41:46 🔊 Şimdi otomatik koş düğmesine tıkla.
+2026-12-18 18:41:52 Alan öğrenildi; alan takibi açık
+2026-12-18 18:41:52 🔊 Alan öğrenildi.
+2026-12-18 18:42:09 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:42:15 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:42:18 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:42:46 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:43:07 AKTİF
+2026-12-18 18:43:07 🔊 MiSABoT başlatıldı.
+2026-12-18 18:43:37 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:44:00 🔊 Yeni sürüm bulundu. İndiriliyor.
+2026-12-18 18:44:06 🔊 Güncelleme indirildi. Dövüş bitince yüklenecek.
+2026-12-18 18:44:11 🔊 Güncelleme yükleniyor. Birkaç saniye içinde geri döneceğim.
+2026-12-18 18:44:11 MiSABoT kapandı (guncelleme)
+2026-12-18 18:44:11 MiSABoT v2.2.2 açıldı --guncellendi 2.2.1
+2026-12-18 18:44:12 Hata (rapor): Value must be set.
+2026-12-18 18:44:12 AKTİF
+2026-12-18 18:44:13 Mini harita boyutu değişmiş; alanı yeniden öğret ya da büyüt
+2026-12-18 18:44:19 🔊 Oyun yardımcısının süresi bitti. Devralıyorum.
+2026-12-18 18:44:25 🔊 Oyun yardımcısını kapatamadım.
+2026-12-18 18:44:32 🔊 Oyun yardımcısının süresi bitti. Devralıyorum.
+2026-12-18 18:44:36 Alana dönüyorum (devral)
+2026-12-18 18:44:39 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:44:42 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:44:43 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:44:54 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:44:57 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:45:08 Alana dönüyorum (disari)
+2026-12-18 18:45:08 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:45:19 Mini harita boyutu değişmiş; alanı yeniden öğret ya da büyüt
+2026-12-18 18:45:42 Binekten iniyorum.
+2026-12-18 18:46:06 Binekten inemedim.
+2026-12-18 18:46:06 Binekten iniyorum.
+2026-12-18 18:46:30 Binekten inemedim.
+2026-12-18 18:46:31 Binekten iniyorum.
+2026-12-18 18:46:32 Mini harita boyutu değişmiş; alanı yeniden öğret ya da büyüt
+2026-12-18 18:46:54 Alana dönüyorum (disari)
+2026-12-18 18:47:06 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:47:13 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:47:26 Alana dönüyorum (disari)
+2026-12-18 18:47:38 Mini harita boyutu değişmiş; alanı yeniden öğret ya da büyüt
+2026-12-18 18:47:58 Alana dönüyorum (disari)
+2026-12-18 18:48:08 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:48:30 Alana dönüyorum (disari)
+2026-12-18 18:48:37 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:48:41 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:48:42 Mini harita boyutu değişmiş; alanı yeniden öğret ya da büyüt
+2026-12-18 18:48:44 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:48:51 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:49:02 Alana dönüyorum (disari)
+2026-12-18 18:49:35 Alana dönüyorum (disari)
+2026-12-18 18:49:42 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:49:45 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:49:47 Mini harita boyutu değişmiş; alanı yeniden öğret ya da büyüt
+2026-12-18 18:50:09 Alana dönüyorum (disari)
+2026-12-18 18:50:41 Alana dönüyorum (disari)
+2026-12-18 18:50:47 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:50:52 Mini harita boyutu değişmiş; alanı yeniden öğret ya da büyüt
+2026-12-18 18:50:53 DURDU
+2026-12-18 18:50:53 🔊 MiSABoT durduruldu.
+2026-12-18 18:50:57 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:51:01 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:51:01 AKTİF
+2026-12-18 18:51:01 🔊 MiSABoT başlatıldı.
+2026-12-18 18:51:12 Alana dönüyorum (disari)
+2026-12-18 18:51:19 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:51:22 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:51:23 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:51:34 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:51:37 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:51:47 Alana dönüyorum (disari)
+2026-12-18 18:51:54 DURDU
+2026-12-18 18:51:54 🔊 MiSABoT durduruldu.
+2026-12-18 18:51:57 🔊 Alan öğreniyorum. Av alanının ortasında dur.
+2026-12-18 18:52:03 Mini harita 370→370 px
+2026-12-18 18:52:04 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:52:05 🔊 Haritayı aç ve kendi yerine sağ tıkla.
+2026-12-18 18:52:11 🔊 Şimdi otomatik koş düğmesine tıkla.
+2026-12-18 18:52:15 Alan öğrenildi; alan takibi açık
+2026-12-18 18:52:15 🔊 Alan öğrenildi.
+2026-12-18 18:52:28 AKTİF
+2026-12-18 18:52:28 🔊 MiSABoT başlatıldı.
+2026-12-18 18:52:28 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:53:31 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:53:58 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:54:07 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:54:45 🔊 Yeni sürüm bulundu. İndiriliyor.
+2026-12-18 18:54:55 🔊 Güncelleme indirildi. Dövüş bitince yüklenecek.
+2026-12-18 18:55:00 🔊 Güncelleme yükleniyor. Birkaç saniye içinde geri döneceğim.
+2026-12-18 18:55:00 MiSABoT kapandı (guncelleme)
+2026-12-18 18:55:00 MiSABoT v2.3.0 açıldı --guncellendi 2.2.2
+2026-12-18 18:55:01 Hata (rapor): Value must be set.
+2026-12-18 18:55:01 AKTİF
+2026-12-18 18:55:02 Mini harita boyutu değişmiş; alanı yeniden öğret ya da büyüt
+2026-12-18 18:56:03 Mini harita boyutu değişmiş; alanı yeniden öğret ya da büyüt
+2026-12-18 18:56:21 🔊 Oyun yardımcısının süresi bitti. Devralıyorum.
+2026-12-18 18:56:21 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:56:25 Alana dönüyorum (devral)
+2026-12-18 18:56:28 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:56:36 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:56:39 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:56:42 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:56:46 🔊 Sunucu bağlantısı koptu. Yeniden bağlanıyorum.
+2026-12-18 18:56:46 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:56:49 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:56:53 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:57:01 🔊 Yeniden bağlanıldı. Kaldığım yerden devam ediyorum.
+2026-12-18 18:57:04 Mini harita boyutu değişmiş; alanı yeniden öğret ya da büyüt
+2026-12-18 18:58:01 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:58:07 Mini harita yeri değişti
+2026-12-18 18:58:17 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:58:23 DURDU
+2026-12-18 18:58:23 🔊 MiSABoT durduruldu.
+2026-12-18 18:58:29 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:58:37 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:58:48 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:58:56 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:59:10 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:59:19 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:59:23 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:59:33 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:59:36 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:59:42 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:59:43 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:59:45 🔊 Alan öğreniyorum. Av alanının ortasında dur.
+2026-12-18 18:59:50 Bar genişliği sayılarla doğrulandı
+2026-12-18 18:59:53 Mini harita 170→170 px
+2026-12-18 18:59:55 🔊 Haritayı aç ve kendi yerine sağ tıkla.
+2026-12-18 19:00:00 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:00:00 🔊 Şimdi otomatik koş düğmesine tıkla.
+2026-12-18 19:00:03 Alan öğrenildi; alan takibi açık
+2026-12-18 19:00:03 🔊 Alan öğrenildi.
+2026-12-18 19:00:09 AKTİF
+2026-12-18 19:00:09 🔊 MiSABoT başlatıldı.
+2026-12-18 19:00:40 Alana dönüyorum (disari)
+2026-12-18 19:00:47 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:00:55 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:01:32 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:01:36 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:01:38 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:01:39 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:01:43 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:02:05 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:02:09 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:02:59 DURDU
+2026-12-18 19:02:59 🔊 MiSABoT durduruldu.
+2026-12-18 19:03:12 🔊 Yeni sürüm bulundu. İndiriliyor.
+2026-12-18 19:03:26 🔊 Güncelleme indirildi. Dövüş bitince yüklenecek.
+2026-12-18 19:03:28 🔊 Güncelleme yükleniyor. Birkaç saniye içinde geri döneceğim.
+2026-12-18 19:03:28 MiSABoT kapandı (guncelleme)
+2026-12-18 19:03:29 MiSABoT v2.4.0 açıldı --guncellendi 2.3.0
+2026-12-18 19:03:29 Hata (rapor): Value must be set.
+2026-12-18 19:03:45 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:03:49 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:04:01 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:04:05 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:04:08 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:04:18 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:04:21 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:04:30 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:04:34 Bar genişliği sayılarla doğrulandı
+

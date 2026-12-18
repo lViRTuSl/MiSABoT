@@ -1,0 +1,419 @@
+{
+  "PencereBasligi": "Misa Online",
+  "TusAraligi": 1,
+  "RenkToleransi": 45,
+  "Hp": {
+    "Tus": "F5",
+    "Esik": 60,
+    "Bekleme": 1,
+    "Aktif": false
+  },
+  "Mp": {
+    "Tus": "F4",
+    "Esik": 20,
+    "Bekleme": 1,
+    "Aktif": false
+  },
+  "PotBirlikte": true,
+  "Buffler": [],
+  "Rotasyon": {
+    "Aktif": true,
+    "MinHp": 0,
+    "Beceriler": [
+      {
+        "Aktif": true,
+        "Ad": "Hancer Gırdabı",
+        "Tus": "2",
+        "Bekleme": 3,
+        "Tekrar": 0,
+        "Cast": 0.29999999999999999,
+        "Hedef": "hepsi",
+        "Mesafe": 0,
+        "Dovus": true
+      },
+      {
+        "Aktif": false,
+        "Ad": "Colgedekaybol",
+        "Tus": "3",
+        "Bekleme": 3,
+        "Tekrar": 0,
+        "Cast": 0.29999999999999999,
+        "Hedef": "hepsi",
+        "Mesafe": 0,
+        "Dovus": false
+      },
+      {
+        "Aktif": true,
+        "Ad": "Colgeyukselısı",
+        "Tus": "4",
+        "Bekleme": 3,
+        "Tekrar": 0,
+        "Cast": 0.29999999999999999,
+        "Hedef": "hepsi",
+        "Mesafe": 0,
+        "Dovus": true
+      },
+      {
+        "Aktif": true,
+        "Ad": "Olumsarmalı",
+        "Tus": "5",
+        "Bekleme": 3,
+        "Tekrar": 0,
+        "Cast": 0.29999999999999999,
+        "Hedef": "hepsi",
+        "Mesafe": 0,
+        "Dovus": false
+      },
+      {
+        "Aktif": true,
+        "Ad": "Gerl Adım",
+        "Tus": "F1",
+        "Bekleme": 3,
+        "Tekrar": 0,
+        "Cast": 0.29999999999999999,
+        "Hedef": "hepsi",
+        "Mesafe": 0,
+        "Dovus": true
+      },
+      {
+        "Aktif": true,
+        "Ad": "Colge Akını",
+        "Tus": "F2",
+        "Bekleme": 3,
+        "Tekrar": 0,
+        "Cast": 0.29999999999999999,
+        "Hedef": "hepsi",
+        "Mesafe": 0,
+        "Dovus": false
+      },
+      {
+        "Aktif": true,
+        "Ad": "Hayaletdarbe",
+        "Tus": "F3",
+        "Bekleme": 3,
+        "Tekrar": 0,
+        "Cast": 0.29999999999999999,
+        "Hedef": "hepsi",
+        "Mesafe": 0,
+        "Dovus": false
+      }
+    ]
+  },
+  "Surekli": [
+    {
+      "Aktif": true,
+      "Ad": "Hedef seç (Z)",
+      "Tus": "z",
+      "Aralik": 1,
+      "Kosul": "her_zaman",
+      "Parilti": false
+    },
+    {
+      "Aktif": true,
+      "Ad": "Makro (R)",
+      "Tus": "r",
+      "Aralik": 1,
+      "Kosul": "her_zaman",
+      "Parilti": false
+    },
+    {
+      "Aktif": false,
+      "Ad": "Kalkan (E)",
+      "Tus": "e",
+      "Aralik": 2,
+      "Kosul": "hedef_varken",
+      "Parilti": false
+    }
+  ],
+  "Otohedef": {
+    "Aktif": true,
+    "HedefTus": "z",
+    "DegistirTus": "TAB",
+    "YaklasTus": "r",
+    "BeceriMesafe": 4,
+    "AtilmaTus": "q",
+    "AtilmaMesafe": 10,
+    "AtilmaAralik": 8,
+    "PortalMod": "oto",
+    "KorSaldiri": true,
+    "KorSure": 6,
+    "TakilmaSn": 4,
+    "AramaAralik": 1,
+    "OyuncuyaSaldirma": true,
+    "MaxMesafe": 40
+  },
+  "Ocr": {
+    "HedefAralik": 0.25,
+    "TpAralik": 1,
+    "OyuncuAralik": 0.5
+  },
+  "OtoKalibrasyon": true,
+  "PotAktif": true,
+  "BuffAktif": false,
+  "OlunceDurdur": true,
+  "KoyMod": "don",
+  "KoyEsik": 0.80000000000000004,
+  "OyunYard": true,
+  "OyunYardMod": "oto",
+  "OyunYardTus": "y",
+  "OyunYardKontrolDk": 5,
+  "COkuma": {
+    "Aktif": true,
+    "Tus": "c",
+    "AralikDk": 5,
+    "BosSn": 30
+  },
+  "SeviyeElle": 0,
+  "GozlemModu": false,
+  "AgDestek": true,
+  "AgKayit": true,
+  "ArsivMB": 2048,
+  "ArkaPlan": true,
+  "Arayuz": {
+    "TepsiyeKucult": true,
+    "GizliBasla": false,
+    "Ses": true,
+    "YenidenBaglan": true
+  },
+  "Guncelleme": {
+    "Otomatik": true
+  },
+  "Alan": {
+    "Aktif": false,
+    "Yaricap": 70,
+    "HaritaTus": "m",
+    "BinekTus": "h",
+    "OgretTus": "F12",
+    "Dugme": [
+      0.4375,
+      0.73055555555555551
+    ],
+    "MiniBoyut": [
+      170,
+      130
+    ],
+    "MiniEnBuyuk": true
+  },
+  "Panel": {
+    "Aktif": true,
+    "X": 20,
+    "Y": 260,
+    "Saydamlik": 0.80000000000000004
+  },
+  "Kalibrasyon": {
+    "Hp": {
+      "Sol": 113,
+      "Sag": 295,
+      "Y": 60,
+      "Renk": [
+        36,
+        23,
+        118
+      ],
+      "Dogrulandi": true
+    },
+    "Mp": {
+      "Sol": 112,
+      "Sag": 285,
+      "Y": 80,
+      "Renk": [
+        111,
+        65,
+        41
+      ],
+      "Dogrulandi": true
+    },
+    "Alanlar": {},
+    "Slot": {},
+    "PencereBoyut": [
+      1920,
+      1080
+    ]
+  },
+  "Uzak": {
+    "Aktif": true,
+    "Konu": "",
+    "Sunucu": "https://ntfy.sh",
+    "Bildirim": true
+  },
+  "Gemini": {
+    "Aktif": false,
+    "Anahtar": "",
+    "Model": "gemini-2.5-flash"
+  },
+  "Teshis": {
+    "Aktif": true,
+    "Depo": "lViRTuSl/MiSABoT",
+    "Dal": "teshis",
+    "Anahtar": ""
+  },
+  "Profil": "Otomatik",
+  "Profiller": {
+    "Kendi ayarım": {
+      "Aktif": true,
+      "MinHp": 0,
+      "Beceriler": [
+        {
+          "Aktif": true,
+          "Ad": "Beceri 1",
+          "Tus": "1",
+          "Bekleme": 0,
+          "Tekrar": 0,
+          "Cast": 0,
+          "Hedef": "hepsi",
+          "Mesafe": 5,
+          "Dovus": false
+        },
+        {
+          "Aktif": true,
+          "Ad": "Beceri 2",
+          "Tus": "2",
+          "Bekleme": 0,
+          "Tekrar": 0,
+          "Cast": 0,
+          "Hedef": "hepsi",
+          "Mesafe": 5,
+          "Dovus": false
+        },
+        {
+          "Aktif": true,
+          "Ad": "Beceri 3",
+          "Tus": "3",
+          "Bekleme": 0,
+          "Tekrar": 0,
+          "Cast": 0,
+          "Hedef": "hepsi",
+          "Mesafe": 5,
+          "Dovus": false
+        },
+        {
+          "Aktif": true,
+          "Ad": "Beceri 4",
+          "Tus": "4",
+          "Bekleme": 0,
+          "Tekrar": 0,
+          "Cast": 0,
+          "Hedef": "hepsi",
+          "Mesafe": 5,
+          "Dovus": false
+        },
+        {
+          "Aktif": true,
+          "Ad": "Beceri 5",
+          "Tus": "5",
+          "Bekleme": 0,
+          "Tekrar": 0,
+          "Cast": 0,
+          "Hedef": "hepsi",
+          "Mesafe": 5,
+          "Dovus": false
+        },
+        {
+          "Aktif": true,
+          "Ad": "Beceri F1",
+          "Tus": "F1",
+          "Bekleme": 0,
+          "Tekrar": 0,
+          "Cast": 0,
+          "Hedef": "hepsi",
+          "Mesafe": 5,
+          "Dovus": false
+        },
+        {
+          "Aktif": true,
+          "Ad": "Beceri F2",
+          "Tus": "F2",
+          "Bekleme": 0,
+          "Tekrar": 0,
+          "Cast": 0,
+          "Hedef": "hepsi",
+          "Mesafe": 5,
+          "Dovus": false
+        }
+      ]
+    },
+    "Otomatik": {
+      "Aktif": true,
+      "MinHp": 0,
+      "Beceriler": [
+        {
+          "Aktif": true,
+          "Ad": "Hancer Gırdabı",
+          "Tus": "2",
+          "Bekleme": 3,
+          "Tekrar": 0,
+          "Cast": 0.29999999999999999,
+          "Hedef": "hepsi",
+          "Mesafe": 0,
+          "Dovus": true
+        },
+        {
+          "Aktif": false,
+          "Ad": "Colgedekaybol",
+          "Tus": "3",
+          "Bekleme": 3,
+          "Tekrar": 0,
+          "Cast": 0.29999999999999999,
+          "Hedef": "hepsi",
+          "Mesafe": 0,
+          "Dovus": false
+        },
+        {
+          "Aktif": true,
+          "Ad": "Colgeyukselısı",
+          "Tus": "4",
+          "Bekleme": 3,
+          "Tekrar": 0,
+          "Cast": 0.29999999999999999,
+          "Hedef": "hepsi",
+          "Mesafe": 0,
+          "Dovus": true
+        },
+        {
+          "Aktif": true,
+          "Ad": "Olumsarmalı",
+          "Tus": "5",
+          "Bekleme": 3,
+          "Tekrar": 0,
+          "Cast": 0.29999999999999999,
+          "Hedef": "hepsi",
+          "Mesafe": 0,
+          "Dovus": false
+        },
+        {
+          "Aktif": true,
+          "Ad": "Gerl Adım",
+          "Tus": "F1",
+          "Bekleme": 3,
+          "Tekrar": 0,
+          "Cast": 0.29999999999999999,
+          "Hedef": "hepsi",
+          "Mesafe": 0,
+          "Dovus": true
+        },
+        {
+          "Aktif": true,
+          "Ad": "Colge Akını",
+          "Tus": "F2",
+          "Bekleme": 3,
+          "Tekrar": 0,
+          "Cast": 0.29999999999999999,
+          "Hedef": "hepsi",
+          "Mesafe": 0,
+          "Dovus": false
+        },
+        {
+          "Aktif": true,
+          "Ad": "Hayaletdarbe",
+          "Tus": "F3",
+          "Bekleme": 3,
+          "Tekrar": 0,
+          "Cast": 0.29999999999999999,
+          "Hedef": "hepsi",
+          "Mesafe": 0,
+          "Dovus": false
+        }
+      ]
+    }
+  }
+}
