@@ -1,0 +1,159 @@
+using System.ComponentModel;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+namespace MiSABoT;
+
+public class PotAyar { public string Tus { get; set; } = "F5"; public double Esik { get; set; } = 60; public double Bekleme { get; set; } = 1.0; public bool Aktif { get; set; } = true; }
+public class Buff { public bool Aktif { get; set; } = true; public string Ad { get; set; } = ""; public string Tus { get; set; } = ""; public double Sure { get; set; } = 60; public double Erken { get; set; } = 3; public string Mod { get; set; } = "her_zaman"; [JsonIgnore] public double Son; }
+public class Beceri
+{
+    public bool Aktif { get; set; } = true; public string Ad { get; set; } = ""; public string Tus { get; set; } = "";
+    public double Bekleme { get; set; } public double Cast { get; set; } public string Hedef { get; set; } = "hepsi"; public double Mesafe { get; set; } = 5; public bool Dovus { get; set; }
+    [JsonIgnore] public double Son;
+}
+public class SurekliTus { public bool Aktif { get; set; } = true; public string Ad { get; set; } = ""; public string Tus { get; set; } = ""; public double Aralik { get; set; } = 1.0; public string Kosul { get; set; } = "her_zaman"; public bool Parilti { get; set; } [JsonIgnore] public double Son; }
+public class Rotasyon { public bool Aktif { get; set; } = true; public double MinHp { get; set; } public List<Beceri> Beceriler { get; set; } = new(); }
+public class OtoHedef
+{
+    public bool Aktif { get; set; } = true; public string HedefTus { get; set; } = "z"; public string DegistirTus { get; set; } = "TAB"; public string YaklasTus { get; set; } = "r";
+    public double BeceriMesafe { get; set; } = 5; public string AtilmaTus { get; set; } = "q"; public double AtilmaMesafe { get; set; } = 10; public double AtilmaAralik { get; set; } = 8;
+    public string PortalMod { get; set; } = "kapali"; public bool KorSaldiri { get; set; } = true; public double KorSure { get; set; } = 6; public double TakilmaSn { get; set; } = 4;
+    public double AramaAralik { get; set; } = 1; public bool OyuncuyaSaldirma { get; set; } = true; public double MaxMesafe { get; set; }
+}
+public class OcrAyar { public double HedefAralik { get; set; } = 0.25; public double TpAralik { get; set; } = 1.0; public double OyuncuAralik { get; set; } = 0.5; }
+public class COkuma { public bool Aktif { get; set; } = true; public string Tus { get; set; } = "c"; public double AralikDk { get; set; } = 5; public double BosSn { get; set; } = 30; }
+public class ArayuzAyar { public bool TepsiyeKucult { get; set; } = true; public bool GizliBasla { get; set; } public bool Ses { get; set; } = true; public bool YenidenBaglan { get; set; } = true; }
+public class GuncellemeAyar { public bool Otomatik { get; set; } = true; }
+public class AlanAyar
+{
+    public bool Aktif { get; set; } public double Yaricap { get; set; } = 50; public string HaritaTus { get; set; } = "m"; public string BinekTus { get; set; } = "h"; public string OgretTus { get; set; } = "F12";
+    public double[] Dugme { get; set; } public int[] MiniBoyut { get; set; } public bool MiniEnBuyuk { get; set; }
+}
+public class PanelAyar { public bool Aktif { get; set; } = true; public int X { get; set; } = 20; public int Y { get; set; } = 260; public double Saydamlik { get; set; } = 0.8; }
+public class BarKalib { public int Sol { get; set; } public int Sag { get; set; } public int Y { get; set; } public int[] Renk { get; set; } public bool Dogrulandi { get; set; } }
+public class SlotKalib { public double[] Alan { get; set; } public double Ref { get; set; } public double Esik { get; set; } = 25; }
+public class Kalibrasyon
+{
+    public BarKalib Hp { get; set; } public BarKalib Mp { get; set; }
+    public Dictionary<string, double[]> Alanlar { get; set; } = new();
+    public Dictionary<string, SlotKalib> Slot { get; set; } = new();
+    public int[] PencereBoyut { get; set; }
+}
+public class UzakAyar { public bool Aktif { get; set; } = true; public string Konu { get; set; } = ""; public string Sunucu { get; set; } = "https://ntfy.sh"; public bool Bildirim { get; set; } = true; }
+public class GeminiAyar { public bool Aktif { get; set; } public string Anahtar { get; set; } = ""; public string Model { get; set; } = "gemini-2.5-flash"; }
+
+public class Ayar
+{
+    [Category("Genel"), Description("Oyun penceresinin başlığında geçen yazı.")] public string PencereBasligi { get; set; } = "Misa Online";
+    [Category("Genel"), Description("İki beceri tuşu arasındaki en az süre (sn).")] public double TusAraligi { get; set; } = 1.0;
+    [Category("Genel")] public double RenkToleransi { get; set; } = 45;
+    [Category("Pot")] public PotAyar Hp { get; set; } = new();
+    [Category("Pot")] public PotAyar Mp { get; set; } = new() { Tus = "F4", Esik = 20 };
+    [Category("Pot"), Description("HP ve MP aynı anda gerekirse iki tuşa birlikte bas.")] public bool PotBirlikte { get; set; } = true;
+    [Browsable(false)] public List<Buff> Buffler { get; set; } = new();
+    [Browsable(false)] public Rotasyon Rotasyon { get; set; } = new();
+    [Browsable(false)] public List<SurekliTus> Surekli { get; set; } = new();
+    [Category("Savaş")] public OtoHedef Otohedef { get; set; } = new();
+    [Category("Okuma")] public OcrAyar Ocr { get; set; } = new();
+    [Category("Genel")] public bool OtoKalibrasyon { get; set; } = true;
+    [Category("Pot")] public bool PotAktif { get; set; } = true;
+    [Category("Savaş")] public bool BuffAktif { get; set; } = true;
+    [Category("Durdurma"), Description("Karakter ölünce botu durdur.")] public bool OlunceDurdur { get; set; } = true;
+    [Category("Durdurma"), Description("Köye düşünce: kapali / durdur / don (alana geri koş).")] public string KoyMod { get; set; } = "kapali";
+    [Category("Durdurma")] public double KoyEsik { get; set; } = 0.8;
+    [Category("Oyun yardımcısı"), Description("Oyunun Y otomatik avcısını yönet.")] public bool OyunYard { get; set; }
+    [Category("Oyun yardımcısı"), Description("oto: süre bitince devral; acik: hep açık tut.")] public string OyunYardMod { get; set; } = "oto";
+    [Category("Oyun yardımcısı")] public string OyunYardTus { get; set; } = "y";
+    [Category("Oyun yardımcısı")] public double OyunYardKontrolDk { get; set; } = 5;
+    [Category("Okuma")] public COkuma COkuma { get; set; } = new();
+    [Category("Genel"), Description("0 ise seviye ekrandan okunur.")] public int SeviyeElle { get; set; }
+    [Category("Genel"), Description("Tuşa basmaz, yalnız izler ve öğrenir.")] public bool GozlemModu { get; set; }
+    [Category("Arayüz")] public ArayuzAyar Arayuz { get; set; } = new();
+    [Category("Güncelleme")] public GuncellemeAyar Guncelleme { get; set; } = new();
+    [Category("Alan")] public AlanAyar Alan { get; set; } = new();
+    [Category("Arayüz")] public PanelAyar Panel { get; set; } = new();
+    [Browsable(false)] public Kalibrasyon Kalibrasyon { get; set; } = new();
+    [Browsable(false)] public UzakAyar Uzak { get; set; } = new();
+    [Browsable(false)] public GeminiAyar Gemini { get; set; } = new();
+    [Browsable(false)] public string Profil { get; set; } = "Kendi ayarım";
+    [Browsable(false)] public Dictionary<string, Rotasyon> Profiller { get; set; } = new();
+
+    public static Ayar Varsayilan()
+    {
+        var a = new Ayar();
+        foreach (var t in new[] { "1", "2", "3", "4", "5", "F1", "F2" }) a.Rotasyon.Beceriler.Add(new Beceri { Ad = "Beceri " + t, Tus = t, Mesafe = 5 });
+        a.Surekli.Add(new SurekliTus { Ad = "Hedef seç (Z)", Tus = "z", Aralik = 1.0 });
+        a.Surekli.Add(new SurekliTus { Ad = "Makro (R)", Tus = "r", Aralik = 1.0 });
+        a.Surekli.Add(new SurekliTus { Ad = "Kalkan (E)", Tus = "e", Aralik = 2.0, Kosul = "hedef_varken" });
+        return a;
+    }
+}
+
+public static class Ayarlar
+{
+    public static string Klasor = AppContext.BaseDirectory;
+    public static string Dosya => Path.Combine(Klasor, "ayarlar.json");
+    public static Ayar A = Ayar.Varsayilan();
+    static readonly object k = new();
+    public static readonly JsonSerializerOptions J = new() { WriteIndented = true, PropertyNameCaseInsensitive = true, DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
+
+    public static Ayar Coz(string json)
+    {
+        var a = JsonSerializer.Deserialize<Ayar>(json, J) ?? Ayar.Varsayilan();
+        a.Hp ??= new(); a.Mp ??= new() { Tus = "F4", Esik = 20 }; a.Buffler ??= new(); a.Rotasyon ??= new(); a.Rotasyon.Beceriler ??= new(); a.Surekli ??= new();
+        a.Otohedef ??= new(); a.Ocr ??= new(); a.COkuma ??= new(); a.Arayuz ??= new(); a.Guncelleme ??= new(); a.Alan ??= new(); a.Panel ??= new();
+        a.Kalibrasyon ??= new(); a.Kalibrasyon.Alanlar ??= new(); a.Kalibrasyon.Slot ??= new(); a.Uzak ??= new(); a.Gemini ??= new(); a.Profiller ??= new();
+        foreach (var x in new[] { a.KoyMod }) if (x is not ("kapali" or "durdur" or "don")) a.KoyMod = "kapali";
+        if (a.OyunYardMod is not ("oto" or "acik")) a.OyunYardMod = "oto";
+        if (a.Otohedef.PortalMod is not ("kapali" or "acik" or "oto")) a.Otohedef.PortalMod = "kapali";
+        return a;
+    }
+    public static void Yukle()
+    {
+        foreach (var f in new[] { Dosya, Dosya + ".yedek" })
+        {
+            try { if (File.Exists(f)) { A = Coz(File.ReadAllText(f)); KonuHazirla(); return; } } catch { }
+        }
+        A = Ayar.Varsayilan(); KonuHazirla(); Kaydet();
+    }
+    static void KonuHazirla()
+    {
+        if (string.IsNullOrEmpty(A.Uzak.Konu)) A.Uzak.Konu = "misabot-" + Convert.ToHexString(System.Security.Cryptography.RandomNumberGenerator.GetBytes(8)).ToLowerInvariant();
+    }
+    /// <summary>Atomik yazım: .tmp → yerine koy, eskisi .yedek.</summary>
+    public static void Kaydet()
+    {
+        lock (k)
+        {
+            try
+            {
+                var tmp = Dosya + ".tmp"; File.WriteAllText(tmp, JsonSerializer.Serialize(A, J));
+                if (File.Exists(Dosya)) File.Replace(tmp, Dosya, Dosya + ".yedek", true); else File.Move(tmp, Dosya);
+            }
+            catch (Exception e) { Gunluk.Yaz("Ayar kaydedilemedi: " + e.Message); }
+        }
+    }
+}
+
+/// <summary>Metin günlüğü: bellekte son 500 satır + günlük.txt (1 MB'ta döner).</summary>
+public static class Gunluk
+{
+    public static readonly Kuyruk<string> Satirlar = new(500);
+    public static event Action<string> Yeni;
+    static readonly object k = new();
+    public static void Yaz(string s)
+    {
+        var l = $"{DateTime.Now:HH:mm:ss} {s}"; Satirlar.Ekle(l); D.Mesaj = s;
+        try
+        {
+            lock (k)
+            {
+                var f = Path.Combine(Ayarlar.Klasor, "gunluk.txt");
+                if (File.Exists(f) && new FileInfo(f).Length > 1_000_000) File.Move(f, f + ".1", true);
+                File.AppendAllText(f, $"{DateTime.Now:yyyy-MM-dd} {l}\n");
+            }
+        }
+        catch { }
+        try { Yeni?.Invoke(l); } catch { }
+    }
+}
