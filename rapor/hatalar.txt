@@ -263,4 +263,15 @@ File name: 'System.Text.Encoding.CodePages, Version=8.0.0.0, Culture=neutral, Pu
    konum: MiSABoT.Motor.RaporDongu()
    konum: MiSABoT.Motor.<>c__DisplayClass70_1.<Baslat>b__2()
 
+2026-12-18 19:19:55 [rapor] System.InvalidOperationException: Value must be set.
+   konum: Microsoft.Data.Sqlite.SqliteParameter.Bind(sqlite3_stmt stmt)
+   konum: Microsoft.Data.Sqlite.SqliteParameterCollection.Bind(sqlite3_stmt stmt)
+   konum: Microsoft.Data.Sqlite.SqliteCommand.<GetStatements>d__54.MoveNext()
+   konum: Microsoft.Data.Sqlite.SqliteDataReader.NextResult()
+   konum: Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader(CommandBehavior behavior)
+   konum: Microsoft.Data.Sqlite.SqliteCommand.ExecuteScalar()
+   konum: MiSABoT.Vt.OturumAc(String surum)
+   konum: MiSABoT.Motor.RaporDongu()
+   konum: MiSABoT.Motor.<>c__DisplayClass79_1.<Baslat>b__2()
+
 

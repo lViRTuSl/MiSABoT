@@ -1,0 +1,2 @@
+19:19:56 %34 (-49,-4px) skor=0,85 uyan=7/7 son=%34 sinir=%70 disari=0 bos=1 takil=0 uzak=0 hareketsiz=0 acik=1
+

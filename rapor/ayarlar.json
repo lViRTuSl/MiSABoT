@@ -22,7 +22,7 @@
     "Beceriler": [
       {
         "Aktif": true,
-        "Ad": "Hancer Gırdabı",
+        "Ad": "Hançer Girdabı",
         "Tus": "2",
         "Bekleme": 3,
         "Tekrar": 0,
@@ -33,7 +33,7 @@
       },
       {
         "Aktif": false,
-        "Ad": "Colgedekaybol",
+        "Ad": "Gölgede Kaybol",
         "Tus": "3",
         "Bekleme": 3,
         "Tekrar": 0,
@@ -44,7 +44,7 @@
       },
       {
         "Aktif": true,
-        "Ad": "Colgeyukselısı",
+        "Ad": "Gölge Yükselişi",
         "Tus": "4",
         "Bekleme": 3,
         "Tekrar": 0,
@@ -55,7 +55,7 @@
       },
       {
         "Aktif": true,
-        "Ad": "Olumsarmalı",
+        "Ad": "Ölüm Sarmalı",
         "Tus": "5",
         "Bekleme": 3,
         "Tekrar": 0,
@@ -66,7 +66,7 @@
       },
       {
         "Aktif": true,
-        "Ad": "Gerl Adım",
+        "Ad": "Geri Adım",
         "Tus": "F1",
         "Bekleme": 3,
         "Tekrar": 0,
@@ -77,7 +77,7 @@
       },
       {
         "Aktif": true,
-        "Ad": "Colge Akını",
+        "Ad": "Gölge Akını",
         "Tus": "F2",
         "Bekleme": 3,
         "Tekrar": 0,
@@ -88,7 +88,7 @@
       },
       {
         "Aktif": true,
-        "Ad": "Hayaletdarbe",
+        "Ad": "Hayalet Darbe",
         "Tus": "F3",
         "Bekleme": 3,
         "Tekrar": 0,
@@ -203,7 +203,7 @@
   "Kalibrasyon": {
     "Hp": {
       "Sol": 113,
-      "Sag": 298,
+      "Sag": 295,
       "Y": 60,
       "Renk": [
         36,
@@ -338,7 +338,7 @@
       "Beceriler": [
         {
           "Aktif": true,
-          "Ad": "Hancer Gırdabı",
+          "Ad": "Hançer Girdabı",
           "Tus": "2",
           "Bekleme": 3,
           "Tekrar": 0,
@@ -349,7 +349,7 @@
         },
         {
           "Aktif": false,
-          "Ad": "Colgedekaybol",
+          "Ad": "Gölgede Kaybol",
           "Tus": "3",
           "Bekleme": 3,
           "Tekrar": 0,
@@ -360,7 +360,7 @@
         },
         {
           "Aktif": true,
-          "Ad": "Colgeyukselısı",
+          "Ad": "Gölge Yükselişi",
           "Tus": "4",
           "Bekleme": 3,
           "Tekrar": 0,
@@ -371,7 +371,7 @@
         },
         {
           "Aktif": true,
-          "Ad": "Olumsarmalı",
+          "Ad": "Ölüm Sarmalı",
           "Tus": "5",
           "Bekleme": 3,
           "Tekrar": 0,
@@ -382,7 +382,7 @@
         },
         {
           "Aktif": true,
-          "Ad": "Gerl Adım",
+          "Ad": "Geri Adım",
           "Tus": "F1",
           "Bekleme": 3,
           "Tekrar": 0,
@@ -393,7 +393,7 @@
         },
         {
           "Aktif": true,
-          "Ad": "Colge Akını",
+          "Ad": "Gölge Akını",
           "Tus": "F2",
           "Bekleme": 3,
           "Tekrar": 0,
@@ -404,7 +404,7 @@
         },
         {
           "Aktif": true,
-          "Ad": "Hayaletdarbe",
+          "Ad": "Hayalet Darbe",
           "Tus": "F3",
           "Bekleme": 3,
           "Tekrar": 0,

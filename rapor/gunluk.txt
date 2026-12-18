@@ -1,12 +1,3 @@
-2026-12-18 18:31:58 Bar genişliği sayılarla doğrulandı
-2026-12-18 18:32:01 Bar genişliği sayılarla doğrulandı
-2026-12-18 18:32:05 Bar genişliği sayılarla doğrulandı
-2026-12-18 18:32:08 Bar genişliği sayılarla doğrulandı
-2026-12-18 18:32:13 Bar genişliği sayılarla doğrulandı
-2026-12-18 18:32:14 Bar genişliği sayılarla doğrulandı
-2026-12-18 18:32:30 Bar genişliği sayılarla doğrulandı
-2026-12-18 18:32:48 Bar genişliği sayılarla doğrulandı
-2026-12-18 18:33:04 Bar genişliği sayılarla doğrulandı
 2026-12-18 18:33:06 🔊 Yeni sürüm bulundu. İndiriliyor.
 2026-12-18 18:33:07 Bar genişliği sayılarla doğrulandı
 2026-12-18 18:33:11 Bar genişliği sayılarla doğrulandı
@@ -297,4 +288,13 @@
 2026-12-18 19:13:44 Bar genişliği sayılarla doğrulandı
 2026-12-18 19:14:48 Bar genişliği sayılarla doğrulandı
 2026-12-18 19:18:26 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:18:37 Bar genişliği sayılarla doğrulandı
+2026-12-18 19:19:03 🔊 Yeni sürüm bulundu. İndiriliyor.
+2026-12-18 19:19:14 🔊 Güncelleme indirildi. Dövüş bitince yüklenecek.
+2026-12-18 19:19:54 🔊 Güncelleme yükleniyor. Birkaç saniye içinde geri döneceğim.
+2026-12-18 19:19:54 MiSABoT kapandı (guncelleme)
+2026-12-18 19:19:54 MiSABoT v2.4.1 açıldı --guncellendi 2.4.0
+2026-12-18 19:19:55 Hata (rapor): Value must be set.
+2026-12-18 19:19:55 AKTİF
+2026-12-18 19:19:55 🔊 MiSABoT hazır.
 
