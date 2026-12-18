@@ -179,18 +179,18 @@
     "Otomatik": true
   },
   "Alan": {
-    "Aktif": false,
+    "Aktif": true,
     "Yaricap": 70,
     "HaritaTus": "m",
     "BinekTus": "h",
     "OgretTus": "F12",
     "Dugme": [
-      0.4375,
-      0.73055555555555551
+      0.44218750000000001,
+      0.73148148148148151
     ],
     "MiniBoyut": [
-      170,
-      130
+      370,
+      284
     ],
     "MiniEnBuyuk": true
   },
@@ -203,7 +203,7 @@
   "Kalibrasyon": {
     "Hp": {
       "Sol": 113,
-      "Sag": 295,
+      "Sag": 294,
       "Y": 60,
       "Renk": [
         36,
@@ -214,7 +214,7 @@
     },
     "Mp": {
       "Sol": 112,
-      "Sag": 283,
+      "Sag": 285,
       "Y": 80,
       "Renk": [
         111,
