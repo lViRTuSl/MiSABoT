@@ -94,7 +94,23 @@ public static class Karar
         if (ad.Length < 4) return ad;
         var aday = D.AdSayac.Keys.Select(k => (k, s: Metin.Benzerlik(ad, k))).Where(x => x.s >= 0.72).OrderByDescending(x => x.s).Take(5).Select(x => x.k).ToList();
         var sec = aday.Count > 0 ? aday.OrderByDescending(x => D.AdSayac[x]).ThenByDescending(x => x.Length).First() : ad;
-        D.AdSayac.AddOrUpdate(sec, 1, (_, v) => v + 1); return sec;
+        D.AdSayac.AddOrUpdate(sec, 1, (_, v) => v + 1);
+        return Duzelt.TryGetValue(Metin.Katla(sec), out var d) ? d : sec;
+    }
+    /// <summary>Elle düzeltilen yaratık adları (Ad Sözlüğü): katlanmış okunuş → doğru yazım. ad_duzelt.json'da kalır.</summary>
+    public static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string> Duzelt = DuzeltYukle();
+    static System.Collections.Concurrent.ConcurrentDictionary<string, string> DuzeltYukle()
+    {
+        try { var f = Path.Combine(Ayarlar.Klasor, "ad_duzelt.json"); if (File.Exists(f)) return new(System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(f))); } catch { }
+        return new();
+    }
+    public static void DuzeltEkle(string okunus, string dogru)
+    {
+        var k = Metin.Katla(okunus); if (k.Length < 3) return;
+        foreach (var a in D.AdSayac.Keys.Where(x => Metin.Benzerlik(Metin.Katla(x), k) >= 0.78)) Duzelt[Metin.Katla(a)] = dogru;
+        Duzelt[k] = dogru;
+        try { File.WriteAllText(Path.Combine(Ayarlar.Klasor, "ad_duzelt.json"), System.Text.Json.JsonSerializer.Serialize(Duzelt)); } catch { }
+        Vt.Yaz("UPDATE karsilasma SET ad=$1 WHERE ad=$0", okunus, dogru);
     }
     /// <summary>Okunuş kümeleri: {okunuş: temsilci} (en sık okunuş temsilci).</summary>
     public static Dictionary<string, string> AdKumele(IEnumerable<(string ad, int n)> sayac, double esik = 0.78, IDictionary<string, string> duzelt = null)

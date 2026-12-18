@@ -36,6 +36,7 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Kaynaklar\sablon\*.png" LogicalName="sablon.%(Filename).png" />
+    <EmbeddedResource Include="Kaynaklar\kilavuz.md" LogicalName="kilavuz.md" />
     <EmbeddedResource Include="Kaynaklar\sesler\*" LogicalName="sesler.%(Filename)%(Extension)" />
     <EmbeddedResource Include="Kaynaklar\ocr\*" LogicalName="ocr.%(Filename)%(Extension)" Condition="Exists('Kaynaklar\ocr\rec.onnx')" />
   </ItemGroup>

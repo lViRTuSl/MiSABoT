@@ -4,7 +4,7 @@ namespace MiSABoT;
 public partial class Motor
 {
     public static readonly string[] ANAHTARLAR = { "hp_pot", "mp_pot", "rot", "buff_aktif", "oto", "alan", "baglan", "olunce_durdur", "gozlem_modu", "oyun_yard" };
-    public const string YARDIM = "Komutlar: baslat, dur, durum, istat, ekran, merkez, yeniden, ac/kapat <hp_pot|mp_pot|rot|buff_aktif|oto|alan|baglan|olunce_durdur|gozlem_modu|oyun_yard>, portal kapali|acik|oto, koymod kapali|durdur|don, oyuny kapali|oto|acik, beceri ogren, beceri profil kendi|otomatik, guncelleme acik|kapali|kontrol, rapor";
+    public const string YARDIM = "Komutlar: baslat, dur, durum, istat, ekran, merkez, yeniden, ac/kapat <hp_pot|mp_pot|rot|buff_aktif|oto|alan|baglan|olunce_durdur|gozlem_modu|oyun_yard>, portal kapali|acik|oto, koymod kapali|durdur|don, oyuny kapali|oto|acik, beceri ogren, beceri profil kendi|otomatik, guncelleme acik|kapali|kontrol, rapor, sor <soru> (Gemini)";
     /// <summary>Arayüz istatistik grafiğini PNG olarak verir (Windows tarafı doldurur).</summary>
     public Func<byte[]> IstatResim;
     public event Action Degisti;
@@ -37,11 +37,12 @@ public partial class Motor
         var p = satir.Split(' ', 2, StringSplitOptions.RemoveEmptyEntries); var k = Metin.TrSade(p[0]).ToLowerInvariant(); var d = p.Length > 1 ? Metin.TrSade(p[1]).ToLowerInvariant().Trim() : "";
         if (uzak) { Vt.Olay("uzak", $"{k} {d}".Trim()); Ses.Soyle("Telefondan komut geldi.", 900, 5); }
         string sonuc;
-        try { sonuc = Uygula(k, d); } catch (Exception e) { Hata("komut", e); sonuc = $"hata: {e.GetType().Name}"; }
+        satirHam = p.Length > 1 ? p[1] : ""; try { sonuc = Uygula(k, d); } catch (Exception e) { Hata("komut", e); sonuc = $"hata: {e.GetType().Name}"; }
         if (uzak && k is not ("ekran" or "istat")) Uzak.Bildir($"/{k}{(d != "" ? " " + d : "")} → {sonuc}", "speech_balloon");
         Degisti?.Invoke(); return sonuc;
     }
 
+    string satirHam = "";
     string Uygula(string k, string d)
     {
         switch (k)
@@ -79,6 +80,10 @@ public partial class Motor
             case "rapor": return "rapor masaüstüne kondu: " + Path.GetFileName(RaporPaketi());
             case "durum":
                 var j = Durum(); return $"{((bool)j["acik"] ? "ÇALIŞIYOR" : "DURDU")} · Sv{j["sv"]} · HP %{j["hp"]} · {j["tp"]} · {j["oldurme"]} öldürme" + ((string)j["durma"] != "" ? $" · {j["durma"]}" : "");
+            case "sor":
+                if (!Gemini.Hazir) return "Gemini kapalı: anahtarı uygulamada Telefon sekmesine girin";
+                byte[] ek = D.Rect != null ? Png.Kodla(Yakala(D.Rect)) : null;
+                return Gemini.Sor((d == "" ? "Bu Misa Online ekranında ne oluyor? Bot takılmış olabilir mi, neden?" : satirHam) + "\nDurum: " + SaglikMetni(), ek) ?? "Gemini cevap vermedi";
             case "yardim": case "help": return YARDIM;
             default: return $"bilinmeyen komut: {k}. {YARDIM}";
         }

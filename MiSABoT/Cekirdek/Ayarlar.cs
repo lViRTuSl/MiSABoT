@@ -3,7 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 namespace MiSABoT;
 
-public class PotAyar { public string Tus { get; set; } = "F5"; public double Esik { get; set; } = 60; public double Bekleme { get; set; } = 1.0; public bool Aktif { get; set; } = true; }
+[TypeConverter(typeof(ExpandableObjectConverter))] public class PotAyar { public string Tus { get; set; } = "F5"; public double Esik { get; set; } = 60; public double Bekleme { get; set; } = 1.0; public bool Aktif { get; set; } = true; }
 public class Buff { public bool Aktif { get; set; } = true; public string Ad { get; set; } = ""; public string Tus { get; set; } = ""; public double Sure { get; set; } = 60; public double Erken { get; set; } = 3; public string Mod { get; set; } = "her_zaman"; [JsonIgnore] public double Son; }
 public class Beceri
 {
@@ -13,23 +13,23 @@ public class Beceri
 }
 public class SurekliTus { public bool Aktif { get; set; } = true; public string Ad { get; set; } = ""; public string Tus { get; set; } = ""; public double Aralik { get; set; } = 1.0; public string Kosul { get; set; } = "her_zaman"; public bool Parilti { get; set; } [JsonIgnore] public double Son; }
 public class Rotasyon { public bool Aktif { get; set; } = true; public double MinHp { get; set; } public List<Beceri> Beceriler { get; set; } = new(); }
-public class OtoHedef
+[TypeConverter(typeof(ExpandableObjectConverter))] public class OtoHedef
 {
     public bool Aktif { get; set; } = true; public string HedefTus { get; set; } = "z"; public string DegistirTus { get; set; } = "TAB"; public string YaklasTus { get; set; } = "r";
     public double BeceriMesafe { get; set; } = 5; public string AtilmaTus { get; set; } = "q"; public double AtilmaMesafe { get; set; } = 10; public double AtilmaAralik { get; set; } = 8;
     public string PortalMod { get; set; } = "kapali"; public bool KorSaldiri { get; set; } = true; public double KorSure { get; set; } = 6; public double TakilmaSn { get; set; } = 4;
     public double AramaAralik { get; set; } = 1; public bool OyuncuyaSaldirma { get; set; } = true; public double MaxMesafe { get; set; }
 }
-public class OcrAyar { public double HedefAralik { get; set; } = 0.25; public double TpAralik { get; set; } = 1.0; public double OyuncuAralik { get; set; } = 0.5; }
-public class COkuma { public bool Aktif { get; set; } = true; public string Tus { get; set; } = "c"; public double AralikDk { get; set; } = 5; public double BosSn { get; set; } = 30; }
-public class ArayuzAyar { public bool TepsiyeKucult { get; set; } = true; public bool GizliBasla { get; set; } public bool Ses { get; set; } = true; public bool YenidenBaglan { get; set; } = true; }
-public class GuncellemeAyar { public bool Otomatik { get; set; } = true; }
-public class AlanAyar
+[TypeConverter(typeof(ExpandableObjectConverter))] public class OcrAyar { public double HedefAralik { get; set; } = 0.25; public double TpAralik { get; set; } = 1.0; public double OyuncuAralik { get; set; } = 0.5; }
+[TypeConverter(typeof(ExpandableObjectConverter))] public class COkuma { public bool Aktif { get; set; } = true; public string Tus { get; set; } = "c"; public double AralikDk { get; set; } = 5; public double BosSn { get; set; } = 30; }
+[TypeConverter(typeof(ExpandableObjectConverter))] public class ArayuzAyar { public bool TepsiyeKucult { get; set; } = true; public bool GizliBasla { get; set; } public bool Ses { get; set; } = true; public bool YenidenBaglan { get; set; } = true; }
+[TypeConverter(typeof(ExpandableObjectConverter))] public class GuncellemeAyar { public bool Otomatik { get; set; } = true; }
+[TypeConverter(typeof(ExpandableObjectConverter))] public class AlanAyar
 {
     public bool Aktif { get; set; } public double Yaricap { get; set; } = 50; public string HaritaTus { get; set; } = "m"; public string BinekTus { get; set; } = "h"; public string OgretTus { get; set; } = "F12";
     public double[] Dugme { get; set; } public int[] MiniBoyut { get; set; } public bool MiniEnBuyuk { get; set; }
 }
-public class PanelAyar { public bool Aktif { get; set; } = true; public int X { get; set; } = 20; public int Y { get; set; } = 260; public double Saydamlik { get; set; } = 0.8; }
+[TypeConverter(typeof(ExpandableObjectConverter))] public class PanelAyar { public bool Aktif { get; set; } = true; public int X { get; set; } = 20; public int Y { get; set; } = 260; public double Saydamlik { get; set; } = 0.8; }
 public class BarKalib { public int Sol { get; set; } public int Sag { get; set; } public int Y { get; set; } public int[] Renk { get; set; } public bool Dogrulandi { get; set; } }
 public class SlotKalib { public double[] Alan { get; set; } public double Ref { get; set; } public double Esik { get; set; } = 25; }
 public class Kalibrasyon
