@@ -23,7 +23,8 @@ public sealed partial class AnaForm : Form
         lSurum = new Label { Dock = DockStyle.Top, Height = 40, Font = Tema.FKucuk, ForeColor = Tema.Soluk, BackColor = Tema.Kenar, AutoEllipsis = true };
         tabs.MenuAlt.Controls.Add(lSurum);
         AnaSayfa(); BecerilerSayfa(); YaratiklarSayfa(); VerimlilikSayfa(); SozlukSayfa(); OgrenilenSayfa(); TelefonSayfa(); AyarlarSayfa(); KilavuzSayfa();
-        Tema.Uygula(this);
+        Tema.Uygula(this); Tema.Olcekle(this);
+        if (!Onizlemede) { var e = Screen.FromPoint(Cursor.Position).WorkingArea; MinimumSize = new Size(Math.Min(MinimumSize.Width, e.Width), Math.Min(MinimumSize.Height, e.Height)); Size = new Size(Math.Min(Width, e.Width), Math.Min(Height, e.Height)); }
         TepsiKur(); PanelDegis();
         m.Degisti += () => { try { BeginInvoke(AnahtarlariYenile); } catch { } };
         m.BeceriBitti += s => { try { BeginInvoke(() => { IzgaralariBagla(); MessageBox.Show(this, s, "Beceri öğrenme"); }); } catch { } };
@@ -153,8 +154,8 @@ public sealed partial class AnaForm : Form
         lAg = new Label { AutoSize = true, MaximumSize = new Size(2000, 0), ForeColor = Tema.Yazi, BackColor = Tema.Kart };
         var kAg = Tema.Kartla("Ağ destek  ·  paket okuma", lAg);
         Yigin(sag, kOz, kDav, kAg, kAr, kis);
-        sag.Resize += (_, _) => { kis.MaximumSize = new Size(Math.Max(100, sag.Width - 8), 0); lAg.MaximumSize = new Size(Math.Max(100, sag.Width - 40), 0); };
-        sol.Resize += (_, _) => lUyari.MaximumSize = new Size(Math.Max(100, sol.Width - 40), 0);
+        sag.Resize += (_, _) => { kis.MaximumSize = new Size(Math.Max(100, sag.Width - Tema.S(8)), 0); lAg.MaximumSize = new Size(Math.Max(100, sag.Width - Tema.S(40)), 0); };
+        sol.Resize += (_, _) => lUyari.MaximumSize = new Size(Math.Max(100, sol.Width - Tema.S(40)), 0);
     }
 
     void Arka(Func<string> is_)

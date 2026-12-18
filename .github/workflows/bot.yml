@@ -36,9 +36,12 @@ jobs:
         shell: pwsh
         continue-on-error: true
         run: |
-          $p = Start-Process -FilePath out/MiSABoT.exe -ArgumentList '--onizleme', "$PWD/onizleme" -PassThru
-          if (-not $p.WaitForExit(120000)) { $p.Kill() }
-          Get-ChildItem onizleme
+          foreach ($o in '1', '1.25', '1.5') {
+            $p = Start-Process -FilePath out/MiSABoT.exe -ArgumentList '--onizleme', "$PWD/onizleme", $o -PassThru
+            if (-not $p.WaitForExit(180000)) { $p.Kill() }
+          }
+          Get-ChildItem onizleme | Measure-Object | Select-Object Count
+          Get-Content onizleme/rapor.txt
       - name: Onizleme dali
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         continue-on-error: true

@@ -285,6 +285,6 @@ public sealed partial class AnaForm
         istatForm?.Close();
         istatForm = new Form { Text = "MiSABoT istatistik", Width = 680, Height = 420, StartPosition = FormStartPosition.CenterParent, BackColor = Tema.Bg, FormBorderStyle = FormBorderStyle.FixedToolWindow };
         istatForm.Controls.Add(new PictureBox { Dock = DockStyle.Fill, Image = IstatCiz(), SizeMode = PictureBoxSizeMode.CenterImage });
-        istatForm.Show(this);
+        Tema.Olcekle(istatForm); istatForm.Show(this);
     }
 }

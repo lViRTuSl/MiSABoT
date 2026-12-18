@@ -19,7 +19,7 @@ public static class Program
     static void Main(string[] args)
     {
         if (args.Length >= 3 && args[0] == "--bekci") { P.I = new WinPlatform(); Ayarlar.Klasor = Path.GetDirectoryName(args[2]) + Path.DirectorySeparatorChar; Ayarlar.Yukle(); Bekci.Calis(int.Parse(args[1]), args[2]); return; }
-        if (args.Length >= 2 && args[0] == "--onizleme") { Arayuz.AnaForm.Onizle(args[1]); return; }
+        if (args.Length >= 2 && args[0] == "--onizleme") { Arayuz.AnaForm.Onizle(args[1], args.Length > 2 ? float.Parse(args[2], System.Globalization.CultureInfo.InvariantCulture) : 1f); return; }
         bool devamli = args.Contains("--guncellendi") || args.Contains("--yeniden") || args.Contains("--geri");
         using var mx = new Mutex(true, "Global\\MiSABoT", out bool ilk);
         if (!ilk && !(devamli && mx.WaitOne(20000)))
@@ -31,6 +31,7 @@ public static class Program
         Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
 #endif
         Application.EnableVisualStyles(); Application.SetCompatibleTextRenderingDefault(false);
+        try { using var g = Graphics.FromHwnd(IntPtr.Zero); Arayuz.Tema.Olcek(g.DpiX / 96f, false); } catch { }
         Application.ThreadException += (_, e) => Motor.Hata("arayuz", e.Exception);
         AppDomain.CurrentDomain.UnhandledException += (_, e) => { if (e.ExceptionObject is Exception x) Motor.Hata("cokme", x); };
 

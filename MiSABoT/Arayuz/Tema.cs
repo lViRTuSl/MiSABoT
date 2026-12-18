@@ -10,8 +10,46 @@ static class Tema
     public static readonly Color Bg = Color.FromArgb(17, 19, 24), Kenar = Color.FromArgb(12, 14, 18), Kart = Color.FromArgb(26, 29, 36), Kart2 = Color.FromArgb(38, 42, 52),
         Cizgi = Color.FromArgb(48, 53, 66), Yazi = Color.FromArgb(232, 234, 240), Soluk = Color.FromArgb(139, 147, 163), Vurgu = Color.FromArgb(99, 140, 255),
         Yesil = Color.FromArgb(52, 199, 120), Sari = Color.FromArgb(245, 183, 64), Kirmizi = Color.FromArgb(239, 83, 80), Mavi = Color.FromArgb(66, 133, 244), Mor = Color.FromArgb(156, 110, 255);
-    public static readonly Font F = new("Segoe UI", 9.75f), FKucuk = new("Segoe UI", 8.25f), FKalin = new("Segoe UI Semibold", 10f), FBuyuk = new("Segoe UI Semibold", 18f),
-        FBaslik = new("Segoe UI Semibold", 8.25f), FDeger = new("Segoe UI Semibold", 15f), FSayfa = new("Segoe UI Semibold", 17f), FIkon = new("Segoe MDL2 Assets", 12f);
+    public static Font F, FKucuk, FKalin, FBuyuk, FBaslik, FDeger, FSayfa, FIkon, FLogo;
+    /// <summary>Ekran ölçeği (125% = 1.25). Windows yazıları kendisi büyütür; sabit piksel ölçüleri S() ve Olcekle() ile büyütülür.</summary>
+    public static float O = 1f; static float Y = 1f;
+    public static int S(int v) => (int)Math.Round(v * O);
+    public static float S(float v) => v * O;
+    static Tema() => Yazilar();
+    static void Yazilar()
+    {
+        Font N(string a, float b) => new(a, b * Y);
+        F = N("Segoe UI", 9.75f); FKucuk = N("Segoe UI", 8.25f); FKalin = N("Segoe UI Semibold", 10f); FBuyuk = N("Segoe UI Semibold", 18f);
+        FBaslik = N("Segoe UI Semibold", 8.25f); FDeger = N("Segoe UI Semibold", 15f); FSayfa = N("Segoe UI Semibold", 17f); FIkon = N("Segoe MDL2 Assets", 12f); FLogo = N("Segoe UI Semibold", 15f);
+    }
+    /// <summary>Ölçeği ayarlar; denetimler kurulmadan önce çağrılmalı. yaziDa: önizlemede yazıları da büyüt (gerçek ekranda Windows büyütür).</summary>
+    public static void Olcek(float o, bool yaziDa) { O = Math.Max(1f, o); Y = yaziDa ? O : 1f; Yazilar(); }
+    /// <summary>Kurulmuş bir pencerenin sabit ölçülerini (boyut, boşluk, tablo sütunları, ızgara satırları) ölçeğe göre büyütür.</summary>
+    public static void Olcekle(Control k)
+    {
+        if (O == 1f) return;
+        k.SuspendLayout(); Ol(k); k.ResumeLayout(true);
+    }
+    static Padding P(Padding p) => new(S(p.Left), S(p.Top), S(p.Right), S(p.Bottom));
+    static Size Z(Size z) => new(S(z.Width), S(z.Height));
+    static void Ol(Control c)
+    {
+        if (c is not Form && c.Parent is not (FlowLayoutPanel or TableLayoutPanel) && c.Dock == DockStyle.None) c.Location = new Point(S(c.Left), S(c.Top));
+        c.Size = Z(c.Size);
+        c.MinimumSize = Z(c.MinimumSize); c.MaximumSize = Z(c.MaximumSize); c.Margin = P(c.Margin); if (c is not Arayuz.Kart) c.Padding = P(c.Padding);
+        if (c is TableLayoutPanel t)
+        {
+            foreach (ColumnStyle x in t.ColumnStyles) if (x.SizeType == SizeType.Absolute) x.Width = S(x.Width);
+            foreach (RowStyle x in t.RowStyles) if (x.SizeType == SizeType.Absolute) x.Height = S(x.Height);
+        }
+        if (c is DataGridView g)
+        {
+            g.ColumnHeadersHeight = S(g.ColumnHeadersHeight); g.RowTemplate.Height = S(g.RowTemplate.Height);
+            foreach (DataGridViewRow r in g.Rows) r.Height = g.RowTemplate.Height;
+        }
+        if (c is ListBox lb && lb.DrawMode != DrawMode.Normal) lb.ItemHeight = S(lb.ItemHeight);
+        foreach (Control x in c.Controls) Ol(x);
+    }
 
     [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr h, int a, ref int v, int s);
     [DllImport("uxtheme.dll", CharSet = CharSet.Unicode)] static extern int SetWindowTheme(IntPtr h, string a, string b);
@@ -82,7 +120,7 @@ static class Tema
         var l = new Label { Text = soru, Left = 16, Top = 16, Width = 440, ForeColor = Yazi }; var t = new TextBox { Left = 16, Top = 46, Width = 440, Text = deger };
         var ok = Dugme("Tamam", null, 90, DugmeTur.Birincil); ok.DialogResult = DialogResult.OK; ok.SetBounds(270, 90, 90, 34);
         var ip = Dugme("Vazgeç", null, 90); ip.DialogResult = DialogResult.Cancel; ip.SetBounds(366, 90, 90, 34);
-        f.Controls.AddRange(new Control[] { l, t, ok, ip }); f.AcceptButton = ok; f.CancelButton = ip; Uygula(f);
+        f.Controls.AddRange(new Control[] { l, t, ok, ip }); f.AcceptButton = ok; f.CancelButton = ip; Uygula(f); Olcekle(f);
         return f.ShowDialog(sahip) == DialogResult.OK ? t.Text.Trim() : null;
     }
 }
@@ -91,7 +129,7 @@ static class Tema
 sealed class Kart : Panel
 {
     public const int ARA = 12; string baslik;
-    public string Baslik { get => baslik; set { baslik = value; Padding = new Padding(18, string.IsNullOrEmpty(value) ? 14 : 40, 18, 16 + ARA); Invalidate(); } }
+    public string Baslik { get => baslik; set { baslik = value; Padding = new Padding(Tema.S(18), Tema.S(string.IsNullOrEmpty(value) ? 14 : 40), Tema.S(18), Tema.S(16 + ARA)); Invalidate(); } }
     public Color Renk = Tema.Kart; public Color? Serit;
     public Kart()
     {
@@ -101,9 +139,9 @@ sealed class Kart : Panel
     protected override void OnPaintBackground(PaintEventArgs e)
     {
         e.Graphics.Clear(Parent?.BackColor ?? Tema.Bg);
-        var r = new RectangleF(0, 0, Width - 1, Height - 1 - ARA); Tema.Doldur(e.Graphics, Renk, r, 12);
-        if (Serit is Color s) { using var b = new SolidBrush(s); e.Graphics.FillRectangle(b, 0, 12, 3, r.Height - 24); }
-        if (!string.IsNullOrEmpty(baslik)) TextRenderer.DrawText(e.Graphics, baslik.ToUpper(new System.Globalization.CultureInfo("tr-TR")), Tema.FBaslik, new Point(18, 16), Tema.Soluk);
+        var r = new RectangleF(0, 0, Width - 1, Height - 1 - Tema.S(ARA)); Tema.Doldur(e.Graphics, Renk, r, Tema.S(12f));
+        if (Serit is Color s) { using var b = new SolidBrush(s); e.Graphics.FillRectangle(b, 0, Tema.S(12f), Tema.S(3f), r.Height - Tema.S(24f)); }
+        if (!string.IsNullOrEmpty(baslik)) TextRenderer.DrawText(e.Graphics, baslik.ToUpper(new System.Globalization.CultureInfo("tr-TR")), Tema.FBaslik, new Point(Tema.S(18), Tema.S(16)), Tema.Soluk);
     }
 }
 
@@ -134,7 +172,7 @@ sealed class YDugme : Button
         FlatStyle = FlatStyle.Flat; FlatAppearance.BorderSize = 0; Cursor = Cursors.Hand; Font = Tema.F; Padding = new Padding(14, 0, 14, 0);
     }
     Color Zemin => tur switch { DugmeTur.Birincil => Tema.Vurgu, DugmeTur.Tehlike => Color.FromArgb(178, 58, 58), DugmeTur.Basari => Color.FromArgb(34, 150, 90), DugmeTur.Hayalet => Parent?.BackColor ?? Tema.Kart, _ => Tema.Kart2 };
-    public override Size GetPreferredSize(Size s) { var t = TextRenderer.MeasureText(Text, Font); return new Size(t.Width + Padding.Horizontal, Math.Max(34, t.Height + 14)); }
+    public override Size GetPreferredSize(Size s) { var t = TextRenderer.MeasureText(Text, Font); return new Size(t.Width + Padding.Horizontal, Math.Max(Tema.S(34), t.Height + Tema.S(14))); }
     protected override void OnMouseEnter(EventArgs e) { ust = true; Invalidate(); base.OnMouseEnter(e); }
     protected override void OnMouseLeave(EventArgs e) { ust = false; bas = false; Invalidate(); base.OnMouseLeave(e); }
     protected override void OnMouseDown(MouseEventArgs e) { bas = true; Invalidate(); base.OnMouseDown(e); }
@@ -144,10 +182,10 @@ sealed class YDugme : Button
         e.Graphics.Clear(Parent?.BackColor ?? Tema.Bg);
         var z = Zemin; if (tur == DugmeTur.Hayalet && ust) z = Tema.Kart2; else if (bas) z = Tema.Ac(z, -12); else if (ust) z = Tema.Ac(z, 16);
         if (!Enabled) z = Tema.Kart2;
-        Tema.Doldur(e.Graphics, z, new RectangleF(0, 0, Width - 1, Height - 1), 8);
-        if (tur == DugmeTur.Hayalet) { using var p = new Pen(Tema.Cizgi); using var yol = Tema.Yuvarlak(new RectangleF(0.5f, 0.5f, Width - 2, Height - 2), 8); e.Graphics.DrawPath(p, yol); }
+        Tema.Doldur(e.Graphics, z, new RectangleF(0, 0, Width - 1, Height - 1), Tema.S(8f));
+        if (tur == DugmeTur.Hayalet) { using var p = new Pen(Tema.Cizgi); using var yol = Tema.Yuvarlak(new RectangleF(0.5f, 0.5f, Width - 2, Height - 2), Tema.S(8f)); e.Graphics.DrawPath(p, yol); }
         var yr = Enabled ? tur is DugmeTur.Birincil or DugmeTur.Tehlike or DugmeTur.Basari ? Color.White : Tema.Yazi : Tema.Soluk;
-        TextRenderer.DrawText(e.Graphics, Text, Font, ClientRectangle, yr, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+        TextRenderer.DrawText(e.Graphics, Text, Font, new Rectangle(Tema.S(4), 0, Width - Tema.S(8), Height), yr, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
     }
 }
 
@@ -159,15 +197,15 @@ sealed class Anahtar : CheckBox
         SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
         Cursor = Cursors.Hand; Height = 34; Margin = new Padding(0, 2, 0, 2);
     }
-    public override Size GetPreferredSize(Size s) { var t = TextRenderer.MeasureText(Text, Font); return new Size(t.Width + 64, 34); }
+    public override Size GetPreferredSize(Size s) { var t = TextRenderer.MeasureText(Text, Font); return new Size(t.Width + Tema.S(64), Tema.S(34)); }
     protected override void OnCheckedChanged(EventArgs e) { Invalidate(); base.OnCheckedChanged(e); }
     protected override void OnPaint(PaintEventArgs e)
     {
         var g = e.Graphics; g.Clear(Parent?.BackColor ?? Tema.Kart);
-        int w = 38, h = 20, x = Width - w - 2, y = (Height - h) / 2;
+        int w = Tema.S(38), h = Tema.S(20), x = Width - w - 2, y = (Height - h) / 2, i = Tema.S(3);
         Tema.Doldur(g, Checked ? Tema.Vurgu : Tema.Kart2, new RectangleF(x, y, w, h), h / 2f);
-        var d = h - 6; Tema.Doldur(g, Checked ? Color.White : Tema.Soluk, new RectangleF(Checked ? x + w - d - 3 : x + 3, y + 3, d, d), d / 2f);
-        TextRenderer.DrawText(g, Text, Font, new Rectangle(0, 0, x - 8, Height), Enabled ? ForeColor : Tema.Soluk, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+        var d = h - 2 * i; Tema.Doldur(g, Checked ? Color.White : Tema.Soluk, new RectangleF(Checked ? x + w - d - i : x + i, y + i, d, d), d / 2f);
+        TextRenderer.DrawText(g, Text, Font, new Rectangle(0, 0, x - Tema.S(8), Height), Enabled ? ForeColor : Tema.Soluk, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
     }
 }
 
@@ -175,6 +213,7 @@ sealed class Anahtar : CheckBox
 sealed class Secici : Control
 {
     readonly (string k, string ad)[] l; int sec, ust = -1;
+    public string[] Adlar => l.Select(x => x.ad).ToArray();
     public event Action<string> Secildi;
     public string Deger { get => l[sec].k; set { var i = Array.FindIndex(l, x => x.k == value); if (i >= 0 && i != sec) { sec = i; Invalidate(); } } }
     public Secici(params (string k, string ad)[] l)
@@ -189,12 +228,12 @@ sealed class Secici : Control
     protected override void OnPaint(PaintEventArgs e)
     {
         var g = e.Graphics; g.Clear(Parent?.BackColor ?? Tema.Kart);
-        Tema.Doldur(g, Tema.Kart2, new RectangleF(0, 0, Width - 1, Height - 1), 8);
-        float w = (Width - 6f) / l.Length;
+        Tema.Doldur(g, Tema.Kart2, new RectangleF(0, 0, Width - 1, Height - 1), Tema.S(8f));
+        float k = Tema.S(3f), w = (Width - 2 * k) / l.Length;
         for (int i = 0; i < l.Length; i++)
         {
-            var r = new RectangleF(3 + i * w, 3, w, Height - 7);
-            if (i == sec) Tema.Doldur(g, Tema.Vurgu, r, 6); else if (i == ust) Tema.Doldur(g, Tema.Ac(Tema.Kart2, 12), r, 6);
+            var r = new RectangleF(k + i * w, k, w, Height - 2 * k - 1);
+            if (i == sec) Tema.Doldur(g, Tema.Vurgu, r, Tema.S(6f)); else if (i == ust) Tema.Doldur(g, Tema.Ac(Tema.Kart2, 12), r, Tema.S(6f));
             TextRenderer.DrawText(g, l[i].ad, Font, Rectangle.Round(r), i == sec ? Color.White : Tema.Soluk, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
         }
     }
@@ -216,10 +255,10 @@ sealed class NavOge : Control
     protected override void OnPaint(PaintEventArgs e)
     {
         var g = e.Graphics; g.Clear(Tema.Kenar);
-        if (Secili || ust) Tema.Doldur(g, Secili ? Tema.Kart2 : Tema.Kart, new RectangleF(10, 3, Width - 20, Height - 6), 8);
-        if (Secili) Tema.Doldur(g, Tema.Vurgu, new RectangleF(10, 12, 3, Height - 24), 1.5f);
-        TextRenderer.DrawText(g, Ikon ?? "", Tema.FIkon, new Rectangle(24, 0, 24, Height), Secili ? Tema.Vurgu : Tema.Soluk, TextFormatFlags.VerticalCenter | TextFormatFlags.HorizontalCenter);
-        TextRenderer.DrawText(g, Text, Font, new Rectangle(58, 0, Width - 62, Height), Secili ? Tema.Yazi : Tema.Soluk, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+        if (Secili || ust) Tema.Doldur(g, Secili ? Tema.Kart2 : Tema.Kart, new RectangleF(Tema.S(10f), Tema.S(3f), Width - Tema.S(20f), Height - Tema.S(6f)), Tema.S(8f));
+        if (Secili) Tema.Doldur(g, Tema.Vurgu, new RectangleF(Tema.S(10f), Tema.S(12f), Tema.S(3f), Height - Tema.S(24f)), Tema.S(1.5f));
+        TextRenderer.DrawText(g, Ikon ?? "", Tema.FIkon, new Rectangle(Tema.S(24), 0, Tema.S(24), Height), Secili ? Tema.Vurgu : Tema.Soluk, TextFormatFlags.VerticalCenter | TextFormatFlags.HorizontalCenter);
+        TextRenderer.DrawText(g, Text, Font, new Rectangle(Tema.S(58), 0, Width - Tema.S(62), Height), Secili ? Tema.Yazi : Tema.Soluk, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
     }
 }
 
@@ -245,7 +284,7 @@ sealed class Gezgin : Control
     public Gezgin()
     {
         TabPages = new Liste(this); Dock = DockStyle.Fill; BackColor = Tema.Bg;
-        var logo = new Label { Dock = DockStyle.Top, Height = 76, Text = "MiSABoT", Font = new Font("Segoe UI Semibold", 15f), ForeColor = Tema.Yazi, Padding = new Padding(22, 0, 0, 0), TextAlign = ContentAlignment.MiddleLeft, BackColor = Tema.Kenar };
+        var logo = new Label { Dock = DockStyle.Top, Height = 76, Text = "MiSABoT", Font = Tema.FLogo, ForeColor = Tema.Yazi, Padding = new Padding(22, 0, 0, 0), TextAlign = ContentAlignment.MiddleLeft, BackColor = Tema.Kenar };
         menu.Controls.Add(ogeler); menu.Controls.Add(MenuAlt); menu.Controls.Add(logo);
         Controls.Add(icerik); Controls.Add(menu);
     }
