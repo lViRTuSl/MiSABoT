@@ -1,0 +1,352 @@
+[
+  {
+    "kart": 1,
+    "baslik": "HAYALETDARBE",
+    "kartAdi": "HAYALERBE",
+    "etiket": "BECERIFIZIKSELYAKIN DOVUSKOMBOHAREKET",
+    "aciklama": "Art arda bes hancer kesigi.",
+    "hucre": [
+      [
+        "Aura",
+        "©7"
+      ],
+      [
+        "Hasar",
+        "337345"
+      ],
+      [
+        "Hazihk",
+        "Animda"
+      ],
+      [
+        "Bekleme",
+        "10,8"
+      ],
+      [
+        "6Vurus",
+        "»5"
+      ],
+      [
+        "+Hedef",
+        "†Hedef Gerektirmez"
+      ],
+      [
+        "*Alan",
+        "»Alan Hasan"
+      ],
+      [
+        "Hareket",
+        "vet"
+      ]
+    ],
+    "sonuc": {
+      "Ad": "Hayalet Darbe",
+      "Hazirlik": 0,
+      "Hasar": true,
+      "Yakin": true,
+      "Gorunmez": false,
+      "Uzak": false,
+      "Tur": "alan"
+    }
+  },
+  {
+    "kart": 2,
+    "baslik": "COLGE AKINI",
+    "kartAdi": "GÔLGII",
+    "etiket": "BECERIFIZIKSELYAKIN DOVUSHAREKET",
+    "aciklama": "Hedefine smlanarak ik vurus.",
+    "hucre": [
+      [
+        "Aura",
+        "©100"
+      ],
+      [
+        "Hasar",
+        "562574"
+      ],
+      [
+        "azihk",
+        "Animda"
+      ],
+      [
+        "Bekleme",
+        "10"
+      ],
+      [
+        "Vuruş",
+        "»2"
+      ],
+      [
+        "+Hedef",
+        "ctHd Grekli"
+      ],
+      [
+        "*Alan",
+        "“Tek Hedef"
+      ],
+      [
+        "Hareket",
+        "ay"
+      ]
+    ],
+    "sonuc": {
+      "Ad": "Gölge Akını",
+      "Hazirlik": 0,
+      "Hasar": true,
+      "Yakin": true,
+      "Gorunmez": false,
+      "Uzak": false,
+      "Tur": "hedefli"
+    }
+  },
+  {
+    "kart": 3,
+    "baslik": "GERl ADIM",
+    "kartAdi": "GERI",
+    "etiket": "BECERIFIZIKSELYAKIN DOVUSHAREKET",
+    "aciklama": "Gözden kaybol. hedefinin arkasmda belir. sirtma sapla ve onu sustur.",
+    "hucre": [
+      [
+        "Aura",
+        "©107"
+      ],
+      [
+        "Hasar",
+        "800812"
+      ],
+      [
+        "Bekleme",
+        "10,8"
+      ],
+      [
+        "Vurug",
+        "\"2"
+      ],
+      [
+        "+Hedef",
+        "cHd Gekli"
+      ],
+      [
+        "*Alan",
+        "Tk Hedef"
+      ],
+      [
+        "Hareket",
+        "Evet"
+      ],
+      [
+        "Susturma",
+        "1,1"
+      ]
+    ],
+    "sonuc": {
+      "Ad": "Geri Adım",
+      "Hazirlik": 0,
+      "Hasar": true,
+      "Yakin": true,
+      "Gorunmez": true,
+      "Uzak": false,
+      "Tur": "hedefli"
+    }
+  },
+  {
+    "kart": 4,
+    "baslik": "OLUMSARMALI",
+    "kartAdi": "ÖLOM S.ALI",
+    "etiket": "BECERLFIZIKSELYAKIN DOVUSKOMBO",
+    "aciklama": "lki kez vuran, dönerek yapilan bir sicrays",
+    "hucre": [
+      [
+        "Aura",
+        "7"
+      ],
+      [
+        "Hasar",
+        "829845"
+      ],
+      [
+        "azihk",
+        "Animda"
+      ],
+      [
+        "Bekleme",
+        ",7"
+      ],
+      [
+        "6Vurus",
+        "\"2"
+      ],
+      [
+        "+Hedef",
+        "†Hedef Gerektirmez"
+      ],
+      [
+        "*Alan",
+        "»Alan Hasan"
+      ],
+      [
+        "Hareket",
+        "ay"
+      ]
+    ],
+    "sonuc": {
+      "Ad": "Ölüm Sarmalı",
+      "Hazirlik": 0,
+      "Hasar": true,
+      "Yakin": true,
+      "Gorunmez": false,
+      "Uzak": false,
+      "Tur": "alan"
+    }
+  },
+  {
+    "kart": 5,
+    "baslik": "COLGEYUKSELISI",
+    "kartAdi": "CōLGE YiŞi",
+    "etiket": "BECERIFIZIKSELYAKIN DOVUSHAREKET",
+    "aciklama": "Hedefine sicçra, onu havaya kaldir ve yere çarp.",
+    "hucre": [
+      [
+        "Aura",
+        "98"
+      ],
+      [
+        "Hasar",
+        "555567"
+      ],
+      [
+        "Bekleme",
+        "12,5"
+      ],
+      [
+        "Vurug",
+        "\"2"
+      ],
+      [
+        "+Hedef",
+        "cHd Grekli"
+      ],
+      [
+        "*Alan",
+        "Tede"
+      ],
+      [
+        "HavayaKaldirma",
+        "0,97s"
+      ],
+      [
+        "Susturma",
+        ""
+      ]
+    ],
+    "sonuc": {
+      "Ad": "Gölge Yükselişi",
+      "Hazirlik": 0,
+      "Hasar": true,
+      "Yakin": true,
+      "Gorunmez": false,
+      "Uzak": false,
+      "Tur": "hedefli"
+    }
+  },
+  {
+    "kart": 6,
+    "baslik": "COLGEDEKAYBOL",
+    "kartAdi": "GOLGEDEOL",
+    "etiket": "BECERIGUCLENDIRMECIZLILIKHAREKET",
+    "aciklama": "Gözden kaybol.Ceviklik ve Hareket Hiz kazan.",
+    "hucre": [
+      [
+        "Aura",
+        "©"
+      ],
+      [
+        "Bekleme",
+        "1 67"
+      ],
+      [
+        "*Alan",
+        "Kendine"
+      ],
+      [
+        "Hareket",
+        "Evet"
+      ],
+      [
+        "Hareket Hiz",
+        "*+%20"
+      ],
+      [
+        "Kritik VuruŞans",
+        "*+%100"
+      ],
+      [
+        "eviklik",
+        "*+17"
+      ],
+      [
+        "r",
+        "15"
+      ]
+    ],
+    "sonuc": {
+      "Ad": "Gölgede Kaybol",
+      "Hazirlik": 0,
+      "Hasar": false,
+      "Yakin": false,
+      "Gorunmez": true,
+      "Uzak": false,
+      "Tur": "kapali"
+    }
+  },
+  {
+    "kart": 7,
+    "baslik": "HANCER GIRDABI",
+    "kartAdi": "HANÇERABI",
+    "etiket": "BECERIFIZIKSELYAKIN DOVUSHAREKET",
+    "aciklama": "Hançerler etrafnda döner,8 kez vurur.",
+    "hucre": [
+      [
+        "Aura",
+        "©103"
+      ],
+      [
+        "Hasar",
+        "*1.092– 1.118"
+      ],
+      [
+        "Hazihk",
+        "Animda"
+      ],
+      [
+        "Bekleme",
+        "5,8"
+      ],
+      [
+        "6Vurus",
+        "»8"
+      ],
+      [
+        "*Alan",
+        "»Alan Hasan"
+      ],
+      [
+        "Hareket",
+        "Evet"
+      ],
+      [
+        "Hareket Hizi",
+        "*-%24"
+      ]
+    ],
+    "sonuc": {
+      "Ad": "Hançer Girdabı",
+      "Hazirlik": 0,
+      "Hasar": true,
+      "Yakin": true,
+      "Gorunmez": false,
+      "Uzak": false,
+      "Tur": "alan"
+    }
+  }
+]

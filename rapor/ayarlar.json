@@ -22,65 +22,10 @@
     "Beceriler": [
       {
         "Aktif": true,
-        "Ad": "Hançer Girdabı",
-        "Tus": "2",
-        "Bekleme": 3,
-        "Tekrar": 0,
-        "Cast": 0.29999999999999999,
-        "Hedef": "hepsi",
-        "Mesafe": 0,
-        "Dovus": true
-      },
-      {
-        "Aktif": false,
-        "Ad": "Gölgede Kaybol",
-        "Tus": "3",
-        "Bekleme": 3,
-        "Tekrar": 0,
-        "Cast": 0.29999999999999999,
-        "Hedef": "hepsi",
-        "Mesafe": 0,
-        "Dovus": false
-      },
-      {
-        "Aktif": true,
-        "Ad": "Gölge Yükselişi",
-        "Tus": "4",
-        "Bekleme": 3,
-        "Tekrar": 0,
-        "Cast": 0.29999999999999999,
-        "Hedef": "hepsi",
-        "Mesafe": 0,
-        "Dovus": true
-      },
-      {
-        "Aktif": true,
-        "Ad": "Ölüm Sarmalı",
-        "Tus": "5",
-        "Bekleme": 3,
-        "Tekrar": 0,
-        "Cast": 0.29999999999999999,
-        "Hedef": "hepsi",
-        "Mesafe": 0,
-        "Dovus": false
-      },
-      {
-        "Aktif": true,
         "Ad": "Geri Adım",
-        "Tus": "F1",
-        "Bekleme": 3,
-        "Tekrar": 0,
-        "Cast": 0.29999999999999999,
-        "Hedef": "hepsi",
-        "Mesafe": 0,
-        "Dovus": true
-      },
-      {
-        "Aktif": true,
-        "Ad": "Gölge Akını",
-        "Tus": "F2",
-        "Bekleme": 3,
-        "Tekrar": 0,
+        "Tus": "2",
+        "Bekleme": 0,
+        "Tekrar": 3,
         "Cast": 0.29999999999999999,
         "Hedef": "hepsi",
         "Mesafe": 0,
@@ -89,9 +34,64 @@
       {
         "Aktif": true,
         "Ad": "Hayalet Darbe",
-        "Tus": "F3",
-        "Bekleme": 3,
-        "Tekrar": 0,
+        "Tus": "F1",
+        "Bekleme": 0,
+        "Tekrar": 3,
+        "Cast": 0.29999999999999999,
+        "Hedef": "hepsi",
+        "Mesafe": 3,
+        "Dovus": true
+      },
+      {
+        "Aktif": true,
+        "Ad": "Ölüm Sarmalı",
+        "Tus": "5",
+        "Bekleme": 0,
+        "Tekrar": 3,
+        "Cast": 0.29999999999999999,
+        "Hedef": "hepsi",
+        "Mesafe": 3,
+        "Dovus": true
+      },
+      {
+        "Aktif": true,
+        "Ad": "Hançer Girdabı",
+        "Tus": "4",
+        "Bekleme": 0,
+        "Tekrar": 3,
+        "Cast": 0.29999999999999999,
+        "Hedef": "hepsi",
+        "Mesafe": 3,
+        "Dovus": true
+      },
+      {
+        "Aktif": true,
+        "Ad": "Gölge Akını",
+        "Tus": "",
+        "Bekleme": 0,
+        "Tekrar": 3,
+        "Cast": 0.29999999999999999,
+        "Hedef": "hepsi",
+        "Mesafe": 0,
+        "Dovus": false
+      },
+      {
+        "Aktif": true,
+        "Ad": "Gölge Yükselişi",
+        "Tus": "",
+        "Bekleme": 0,
+        "Tekrar": 3,
+        "Cast": 0.29999999999999999,
+        "Hedef": "hepsi",
+        "Mesafe": 0,
+        "Dovus": false
+      },
+      {
+        "Aktif": false,
+        "Ad": "Gölgede Kaybol",
+        "Tus": "",
+        "Bekleme": 0,
+        "Tekrar": 3,
         "Cast": 0.29999999999999999,
         "Hedef": "hepsi",
         "Mesafe": 0,
@@ -185,12 +185,12 @@
     "BinekTus": "h",
     "OgretTus": "F12",
     "Dugme": [
-      0.44218750000000001,
-      0.73148148148148151
+      0.43437500000000001,
+      0.73703703703703705
     ],
     "MiniBoyut": [
-      370,
-      284
+      367,
+      279
     ],
     "MiniEnBuyuk": true
   },
@@ -203,7 +203,7 @@
   "Kalibrasyon": {
     "Hp": {
       "Sol": 113,
-      "Sag": 295,
+      "Sag": 298,
       "Y": 60,
       "Renk": [
         36,
@@ -214,7 +214,7 @@
     },
     "Mp": {
       "Sol": 112,
-      "Sag": 318,
+      "Sag": 285,
       "Y": 80,
       "Renk": [
         111,
@@ -338,65 +338,10 @@
       "Beceriler": [
         {
           "Aktif": true,
-          "Ad": "Hançer Girdabı",
-          "Tus": "2",
-          "Bekleme": 3,
-          "Tekrar": 0,
-          "Cast": 0.29999999999999999,
-          "Hedef": "hepsi",
-          "Mesafe": 0,
-          "Dovus": true
-        },
-        {
-          "Aktif": false,
-          "Ad": "Gölgede Kaybol",
-          "Tus": "3",
-          "Bekleme": 3,
-          "Tekrar": 0,
-          "Cast": 0.29999999999999999,
-          "Hedef": "hepsi",
-          "Mesafe": 0,
-          "Dovus": false
-        },
-        {
-          "Aktif": true,
-          "Ad": "Gölge Yükselişi",
-          "Tus": "4",
-          "Bekleme": 3,
-          "Tekrar": 0,
-          "Cast": 0.29999999999999999,
-          "Hedef": "hepsi",
-          "Mesafe": 0,
-          "Dovus": true
-        },
-        {
-          "Aktif": true,
-          "Ad": "Ölüm Sarmalı",
-          "Tus": "5",
-          "Bekleme": 3,
-          "Tekrar": 0,
-          "Cast": 0.29999999999999999,
-          "Hedef": "hepsi",
-          "Mesafe": 0,
-          "Dovus": false
-        },
-        {
-          "Aktif": true,
           "Ad": "Geri Adım",
-          "Tus": "F1",
-          "Bekleme": 3,
-          "Tekrar": 0,
-          "Cast": 0.29999999999999999,
-          "Hedef": "hepsi",
-          "Mesafe": 0,
-          "Dovus": true
-        },
-        {
-          "Aktif": true,
-          "Ad": "Gölge Akını",
-          "Tus": "F2",
-          "Bekleme": 3,
-          "Tekrar": 0,
+          "Tus": "2",
+          "Bekleme": 0,
+          "Tekrar": 3,
           "Cast": 0.29999999999999999,
           "Hedef": "hepsi",
           "Mesafe": 0,
@@ -405,9 +350,64 @@
         {
           "Aktif": true,
           "Ad": "Hayalet Darbe",
-          "Tus": "F3",
-          "Bekleme": 3,
-          "Tekrar": 0,
+          "Tus": "F1",
+          "Bekleme": 0,
+          "Tekrar": 3,
+          "Cast": 0.29999999999999999,
+          "Hedef": "hepsi",
+          "Mesafe": 3,
+          "Dovus": true
+        },
+        {
+          "Aktif": true,
+          "Ad": "Ölüm Sarmalı",
+          "Tus": "5",
+          "Bekleme": 0,
+          "Tekrar": 3,
+          "Cast": 0.29999999999999999,
+          "Hedef": "hepsi",
+          "Mesafe": 3,
+          "Dovus": true
+        },
+        {
+          "Aktif": true,
+          "Ad": "Hançer Girdabı",
+          "Tus": "4",
+          "Bekleme": 0,
+          "Tekrar": 3,
+          "Cast": 0.29999999999999999,
+          "Hedef": "hepsi",
+          "Mesafe": 3,
+          "Dovus": true
+        },
+        {
+          "Aktif": true,
+          "Ad": "Gölge Akını",
+          "Tus": "",
+          "Bekleme": 0,
+          "Tekrar": 3,
+          "Cast": 0.29999999999999999,
+          "Hedef": "hepsi",
+          "Mesafe": 0,
+          "Dovus": false
+        },
+        {
+          "Aktif": true,
+          "Ad": "Gölge Yükselişi",
+          "Tus": "",
+          "Bekleme": 0,
+          "Tekrar": 3,
+          "Cast": 0.29999999999999999,
+          "Hedef": "hepsi",
+          "Mesafe": 0,
+          "Dovus": false
+        },
+        {
+          "Aktif": false,
+          "Ad": "Gölgede Kaybol",
+          "Tus": "",
+          "Bekleme": 0,
+          "Tekrar": 3,
           "Cast": 0.29999999999999999,
           "Hedef": "hepsi",
           "Mesafe": 0,
