@@ -82,17 +82,21 @@ public sealed partial class AnaForm : Form
         izgara.Controls.Add(sol, 0, 0); izgara.Controls.Add(sag, 1, 0); sayfa.Controls.Add(izgara);
 
         // Durum: büyük yazı + başlat düğmesi
-        lDurum = Tema.Etiket("", Tema.FBuyuk); lMesaj = new Label { AutoSize = false, Height = 22, ForeColor = Tema.Soluk, AutoEllipsis = true };
-        bBas = Tema.Dugme("Başlat  ·  F8", () => m.AcKapa(), 170, DugmeTur.Basari); bBas.Height = 46; bBas.Font = Tema.FKalin; bBas.Dock = DockStyle.Right;
-        var ust = new Panel { Height = 62, BackColor = Tema.Kart }; var yazi = Kutu(lDurum, lMesaj); yazi.Dock = DockStyle.Fill;
-        var sarici = new Panel { Dock = DockStyle.Right, Width = 170, BackColor = Tema.Kart, Padding = new Padding(0, 8, 0, 8) }; sarici.Controls.Add(bBas); bBas.Dock = DockStyle.Fill;
-        ust.Controls.Add(yazi); ust.Controls.Add(sarici);
-        var kDurum = new Kart(); kDurum.Controls.Add(ust); ust.Dock = DockStyle.Top;
+        lDurum = new Label { Font = Tema.FBuyuk, ForeColor = Tema.Yazi, Dock = DockStyle.Fill, AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft };
+        lMesaj = new Label { AutoSize = true, ForeColor = Tema.Soluk, Margin = Padding.Empty, Padding = new Padding(0, 6, 0, 0) };
+        bBas = Tema.Dugme("Başlat  ·  F8", () => m.AcKapa(), 170, DugmeTur.Basari); bBas.Font = Tema.FKalin;
+        var ust = new Panel { Height = 48, BackColor = Tema.Kart };
+        var sarici = new Panel { Dock = DockStyle.Right, Width = 170, BackColor = Tema.Kart, Padding = new Padding(12, 1, 0, 1) }; sarici.Controls.Add(bBas); bBas.Dock = DockStyle.Fill;
+        ust.Controls.Add(lDurum); ust.Controls.Add(sarici);
+        var kDurum = new Kart(); Yigin(kDurum, ust, lMesaj);
 
-        // Sıradaki adım
-        lYap = new Label { AutoSize = false, Height = 40, ForeColor = Tema.Yazi, AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft };
-        var bk = Tema.Dugme("Kılavuzda aç", () => KilavuzAc(yapBolum), 120, DugmeTur.Hayalet); bk.Dock = DockStyle.Right;
-        var yp = new Panel { Height = 40, BackColor = Tema.Kart }; yp.Controls.Add(lYap); lYap.Dock = DockStyle.Fill; yp.Controls.Add(bk);
+        // Sıradaki adım: yazı sığdığı kadar satıra kayar, düğme sağda
+        lYap = new Label { AutoSize = true, ForeColor = Tema.Yazi, Anchor = AnchorStyles.Left, Margin = Padding.Empty };
+        var bk = Tema.Dugme("Kılavuzda aç", () => KilavuzAc(yapBolum), 0, DugmeTur.Hayalet); bk.Anchor = AnchorStyles.Right; bk.Margin = new Padding(12, 0, 0, 0);
+        var yp = new TableLayoutPanel { AutoSize = true, ColumnCount = 2, RowCount = 1, BackColor = Tema.Kart, Margin = Padding.Empty };
+        yp.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100)); yp.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize)); yp.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        yp.Controls.Add(lYap, 0, 0); yp.Controls.Add(bk, 1, 0);
+        yp.Resize += (_, _) => lYap.MaximumSize = new Size(Math.Max(100, yp.Width - bk.Width - bk.Margin.Horizontal - 4), 0);
         kYap = new Kart { Baslik = "Sıradaki adım", Serit = Tema.Sari }; kYap.Controls.Add(yp); yp.Dock = DockStyle.Top;
 
         lUyari = new Label { AutoSize = true, ForeColor = Tema.Sari, MaximumSize = new Size(2000, 0) };
@@ -145,7 +149,7 @@ public sealed partial class AnaForm : Form
         // Araçlar: iki sütunlu düğmeler
         var ar = new TableLayoutPanel { ColumnCount = 2, RowCount = 3, AutoSize = true, BackColor = Tema.Kart };
         ar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50)); ar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-        foreach (var (t, f) in new (string, Action)[] { ("Barları yeniden bul", m.OtoSifirla), ("Elle kalibre  (F9)", m.ElleKalibrasyonBaslat), ("Teşhis kaydet", () => D.Teshis = true),
+        foreach (var (t, f) in new (string, Action)[] { ("Barları bul", m.OtoSifirla), ("Elle kalibre (F9)", m.ElleKalibrasyonBaslat), ("Teşhis kaydet", () => D.Teshis = true),
                                                          ("İstatistik", IstatGoster), ("Gemini'ye sor", GeminiSor), ("Rapor paketi", () => Arka(() => "Masaüstüne kondu: " + Path.GetFileName(m.RaporPaketi()))) })
         { var b = Tema.Dugme(t, f, 0); b.AutoSize = false; b.Dock = DockStyle.Fill; b.Margin = new Padding(0, 0, 6, 6); ar.Controls.Add(b); }
         var kAr = Tema.Kartla("Araçlar", ar);
@@ -155,7 +159,7 @@ public sealed partial class AnaForm : Form
         var kAg = Tema.Kartla("Ağ destek  ·  paket okuma", lAg);
         Yigin(sag, kOz, kDav, kAg, kAr, kis);
         sag.Resize += (_, _) => { kis.MaximumSize = new Size(Math.Max(100, sag.Width - Tema.S(8)), 0); lAg.MaximumSize = new Size(Math.Max(100, sag.Width - Tema.S(40)), 0); };
-        sol.Resize += (_, _) => lUyari.MaximumSize = new Size(Math.Max(100, sol.Width - Tema.S(40)), 0);
+        sol.Resize += (_, _) => { lUyari.MaximumSize = new Size(Math.Max(100, sol.Width - Tema.S(40)), 0); lMesaj.MaximumSize = new Size(Math.Max(100, sol.Width - Tema.S(40)), 0); };
     }
 
     void Arka(Func<string> is_)

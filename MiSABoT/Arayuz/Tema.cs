@@ -30,6 +30,12 @@ static class Tema
         if (O == 1f) return;
         k.SuspendLayout(); Ol(k); k.ResumeLayout(true);
     }
+    /// <summary>Etiketi kabın genişliğine göre satıra kaydırır (sabit genişlik yerine).</summary>
+    public static T Sar<T>(T l, Control kap, int pay = 0) where T : Label
+    {
+        l.AutoSize = true; void Ayar() => l.MaximumSize = new Size(Math.Max(100, kap.ClientSize.Width - kap.Padding.Horizontal - S(pay)), 0);
+        kap.Resize += (_, _) => Ayar(); Ayar(); return l;
+    }
     static Padding P(Padding p) => new(S(p.Left), S(p.Top), S(p.Right), S(p.Bottom));
     static Size Z(Size z) => new(S(z.Width), S(z.Height));
     static void Ol(Control c)

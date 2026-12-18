@@ -22,7 +22,8 @@ public partial class AnaForm
         var rapor = new List<string>(); int yuzde = (int)Math.Round(olcek * 100);
         foreach (var (w, h) in new[] { (1240, 840), (1000, 680) })
         {
-            f.Size = new Size(Tema.S(w), Tema.S(h));
+            f.Size = new Size(Tema.S(w), Tema.S(h)); Application.DoEvents();
+            if (f.Width != Tema.S(w) || f.Height != Tema.S(h)) rapor.Add($"{yuzde}-{w}x{h} | UYARI pencere ekrana sığmadı: {f.Width}x{f.Height} (ekran {Screen.PrimaryScreen.Bounds.Size})");
             for (int i = 0; i < f.tabs.TabPages.Count; i++)
             {
                 f.tabs.SelectedIndex = i; f.Guncelle(); for (int n = 0; n < 6; n++) { Application.DoEvents(); Thread.Sleep(40); }
@@ -73,7 +74,7 @@ public partial class AnaForm
             foreach (var a in sc.Adlar) { var yw = TextRenderer.MeasureText(a, c.Font).Width; if (yw > alan - 4) r.Add($"KISA Secici'{a}' yazı {yw} > alan {alan - 4}"); }
         }
         var gor = c.Controls.Cast<Control>().Where(x => x.Visible && x.Width > 0 && x.Height > 0).ToList();
-        var sinir = c is ScrollableControl s && s.AutoScroll ? new Rectangle(0, 0, c.ClientSize.Width, int.MaxValue) : c.ClientRectangle;
+        var sinir = c is ScrollableControl s && s.AutoScroll ? new Rectangle(0, 0, c.ClientSize.Width, int.MaxValue / 2) : c.ClientRectangle;
         if (c is not (DataGridView or PropertyGrid or NumericUpDown or ComboBox or TextBoxBase or ListBox or UpDownBase))
         {
             for (int i = 0; i < gor.Count; i++)

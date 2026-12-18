@@ -172,7 +172,7 @@ durumunu gönderip ne olduğunu, neden takıldığını sorar. Anahtarı kimseyl
 
 ## Sorun giderme
 • 'Oyun penceresi bulunamadı': Ayarlar → Oyun pencere başlığı 'Misa Online' olmalı.
-• HP/MP yanlış: Araçlar → 'Barları yeniden bul'; olmazsa 'Elle kalibre (F9)'.
+• HP/MP yanlış: Araçlar → 'Barları bul'; olmazsa 'Elle kalibre (F9)'.
 • Seviye yanlış okunuyorsa: Ayarlar → Karakter seviyesi alanına gerçek seviyeyi yazın.
 • Hedef okunamıyor: teşhis satırındaki 'hedef okuma' oranına bakın; 'Teşhis kaydet' ile örnek kaydedin.
 • Tuşlar basılmıyor: sohbet açık kalmış olabilir (Enter/Esc), ya da gözlem modu açık.

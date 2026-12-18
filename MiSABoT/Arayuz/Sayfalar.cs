@@ -130,7 +130,7 @@ public sealed partial class AnaForm
         lSoz = Tema.Etiket("", null, Tema.Soluk);
         var ust = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true }; ust.Controls.AddRange(new Control[] { Tema.Dugme("Yenile", SozYenile), Tema.Dugme("Seçili adı düzelt…", SozDuzelt), lSoz });
         var alt = Tema.Etiket("Yaratık adları hedef panelindeki yazıdan OCR ile okunur; aynı yaratığın farklı okunuşları tek ada bağlanır. Türkçe harfi eksik bir adı (Kilicci → Kılıççı) seçip bir kez doğru yazın: o adın bütün okunuşları bundan sonra doğru adla kaydedilir.", Tema.FKucuk, Tema.Soluk);
-        alt.Dock = DockStyle.Bottom; alt.MaximumSize = new Size(1000, 0);
+        alt.Dock = DockStyle.Bottom; Tema.Sar(alt, s, 20);
         s.Controls.Add(gSoz); s.Controls.Add(ust); s.Controls.Add(alt);
         tabs.SelectedIndexChanged += (_, _) => { if (tabs.SelectedTab == s) SozYenile(); };
     }
@@ -158,7 +158,7 @@ public sealed partial class AnaForm
         ust.Controls.AddRange(new Control[] { Tema.Dugme("Analiz et", OgYenile), Tema.Dugme("Rapor yaz", () => Arka(() => { m.RaporYaz(); return "misabot_rapor.json ve misabot_ozet.md yazıldı."; })),
             Tema.Dugme("Klasörü aç", () => Process.Start(new ProcessStartInfo(Ayarlar.Klasor) { UseShellExecute = true })) });
         var alt = Tema.Etiket("Siz oynarken yalnız oyun tuşlarınız kaydedilir (0-9, Q/E/R, F1-F5, Z, Tab, Space; sohbette hiçbiri). Her tuş için en az 5 basış gerekir. Öğrenilenler yalnız bilgi içindir; ayarlarınıza yazılmaz.", Tema.FKucuk, Tema.Soluk);
-        alt.Dock = DockStyle.Bottom; alt.MaximumSize = new Size(1000, 0);
+        alt.Dock = DockStyle.Bottom; Tema.Sar(alt, s, 20);
         s.Controls.Add(gOg); s.Controls.Add(ust); s.Controls.Add(alt);
     }
     void OgYenile()
@@ -195,7 +195,7 @@ public sealed partial class AnaForm
                 u.Konu = "misabot-" + Uyum.RastHex(8); Ayarlar.Kaydet(); tKonu.Text = u.Konu; tKomut.Text = Uzak.KomutKonu;
             })));
         f.Controls.Add(Tema.Etiket("Konu adını bilen herkes bildirimleri görebilir ve komut gönderebilir: kimseyle paylaşmayın.", Tema.FKucuk, Tema.Sari));
-        f.Controls.Add(Tema.Etiket(Motor.YARDIM, Tema.FKucuk, Tema.Soluk)); f.Controls[^1].MaximumSize = new Size(900, 0);
+        f.Controls.Add(Tema.Etiket(Motor.YARDIM, Tema.FKucuk, Tema.Soluk)); Tema.Sar((Label)f.Controls[^1], f, 10);
 
         f.Controls.Add(Tema.Etiket(" ")); f.Controls.Add(Tema.Etiket("GEMINI (İSTEĞE BAĞLI)", Tema.FBaslik, Tema.Soluk));
         var g = a.Gemini;
