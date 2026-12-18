@@ -271,3 +271,17 @@ sealed class Gezgin : Control
     }
     public Sayfa SelectedTab => sec >= 0 ? TabPages[sec] : null;
 }
+
+/// <summary>Ayar ızgarasında True/False yerine Açık/Kapalı.</summary>
+public sealed class EvetHayir : System.ComponentModel.BooleanConverter
+{
+    public override object ConvertTo(System.ComponentModel.ITypeDescriptorContext c, System.Globalization.CultureInfo k, object v, Type t) => t == typeof(string) && v is bool b ? (b ? "Açık" : "Kapalı") : base.ConvertTo(c, k, v, t);
+    public override object ConvertFrom(System.ComponentModel.ITypeDescriptorContext c, System.Globalization.CultureInfo k, object v) => v is string s ? s == "Açık" || s.Equals("true", StringComparison.OrdinalIgnoreCase) : base.ConvertFrom(c, k, v);
+    public override StandardValuesCollection GetStandardValues(System.ComponentModel.ITypeDescriptorContext c) => new(new[] { true, false });
+}
+
+/// <summary>Alt ayar grupları: tür adı yerine boş görünür, tıklayınca açılır.</summary>
+public sealed class Acilir : System.ComponentModel.ExpandableObjectConverter
+{
+    public override object ConvertTo(System.ComponentModel.ITypeDescriptorContext c, System.Globalization.CultureInfo k, object v, Type t) => t == typeof(string) ? "" : base.ConvertTo(c, k, v, t);
+}

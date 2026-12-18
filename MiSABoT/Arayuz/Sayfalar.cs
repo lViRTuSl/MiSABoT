@@ -30,26 +30,26 @@ public sealed partial class AnaForm
     void BecerilerSayfa()
     {
         var s = new Sayfa("Beceriler"); tabs.TabPages.Add(s);
-        var t = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 7, ColumnCount = 1 };
-        foreach (var y in new[] { 22, 50, 40, 22, 25, 22, 25 }) t.RowStyles.Add(y < 30 && y != 25 ? new RowStyle(SizeType.Absolute, 26) : new RowStyle(SizeType.Percent, y));
         foreach (var g in new[] { gRot, gBuff, gSur }) { g.AllowUserToAddRows = true; g.DataError += (_, e) => e.ThrowException = false; g.CellEndEdit += (_, _) => Ayarlar.Kaydet(); g.UserDeletedRow += (_, _) => Ayarlar.Kaydet(); }
-        var ust = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true };
-        cbProfil = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 130 }; cbProfil.Items.AddRange(new object[] { "Kendi ayarım", "Otomatik" }); cbProfil.Text = a.Profil;
+        gRot.Height = 250; gBuff.Height = 190; gSur.Height = 190;
+        FlowLayoutPanel Arac(params Control[] c) { var f = new FlowLayoutPanel { AutoSize = true, WrapContents = true, BackColor = Tema.Kart, Padding = new Padding(0, 0, 0, 8) }; foreach (var x in c) { x.Margin = new Padding(0, 2, 8, 2); f.Controls.Add(x); } return f; }
+        Label Not(string t) => new Label { AutoSize = true, Font = Tema.FKucuk, ForeColor = Tema.Soluk, BackColor = Tema.Kart, Padding = new Padding(0, 2, 0, 8) , Text = t };
+        Label Orta(string t) { var l = Tema.Etiket(t); l.Padding = new Padding(0, 6, 0, 0); return l; }
+        cbProfil = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 140, FlatStyle = FlatStyle.Flat }; cbProfil.Items.AddRange(new object[] { "Kendi ayarım", "Otomatik" }); cbProfil.Text = a.Profil;
         cbProfil.SelectionChangeCommitted += (_, _) => { m.ProfilSec(cbProfil.Text); IzgaralariBagla(); };
-        nMinHp = new NumericUpDown { Width = 60, Maximum = 100, Value = (decimal)Uyum.Clamp(a.Rotasyon.MinHp, 0, 100) }; nMinHp.ValueChanged += (_, _) => { a.Rotasyon.MinHp = (double)nMinHp.Value; Ayarlar.Kaydet(); };
-        ust.Controls.AddRange(new Control[] { Tema.Etiket("ROTASYON (hedef varken üstten alta)", Tema.FBaslik, Tema.Soluk), Tema.Etiket("  Profil:"), cbProfil,
-            Tema.Dugme("Beceri öğren (V sayfası)", () => { if (!m.BeceriOgren()) MessageBox.Show(this, "Başka bir öğrenme ya da kalibrasyon sürüyor.", "MiSABoT"); else MessageBox.Show(this, "Oyuna geçin; V sayfası açılıp beceriler okunacak. F9 ile iptal.", "Beceri öğren"); }),
-            Tema.Dugme("▲", () => Tasi(-1), 34), Tema.Dugme("▼", () => Tasi(1), 34), Tema.Etiket("HP % altındaysa durdur:"), nMinHp });
-        t.Controls.Add(ust, 0, 0); t.Controls.Add(gRot, 0, 1);
-        t.Controls.Add(Tema.Etiket("BUFFLAR (mod: her_zaman · hedef_varken · uyari)", Tema.FBaslik, Tema.Soluk), 0, 2); t.Controls.Add(gBuff, 0, 3);
-        var sur = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true };
-        sur.Controls.AddRange(new Control[] { Tema.Etiket("SÜREKLİ TUŞLAR (ne zaman: her_zaman · hedef_varken · hedef_yokken)", Tema.FBaslik, Tema.Soluk),
-            Tema.Dugme("Seçili tuşun simgesini öğret", () => { if (gSur.CurrentRow?.DataBoundItem is SurekliTus x) { m.SlotOgret(x.Tus); MessageBox.Show(this, "Bot durmuşken fareyi alttaki simgenin ortasına götürün, F9'a basın.", "Simge öğret"); } }),
-            Tema.Dugme("Burası köy (öğret)", () => { m.KoyOgret(); MessageBox.Show(this, "Köyün mini haritası kaydedildi. Köyün 2-3 farklı yerinde tekrarlayın.", "Köy"); }),
-            Tema.Dugme("Alan merkezini öğret (F12)", m.AlanOgretBaslat) });
-        t.Controls.Add(sur, 0, 4); t.Controls.Add(gSur, 0, 5);
-        t.Controls.Add(Tema.Etiket("Tuş: 1-9, 0, F1-F12, q, e, r, z, TAB, SPACE, ALT+1 gibi. Değişiklikler hemen kaydedilir.", Tema.FKucuk, Tema.Soluk), 0, 6);
-        s.Controls.Add(t); IzgaralariBagla();
+        nMinHp = new NumericUpDown { Width = 64, Maximum = 100, Value = (decimal)Uyum.Clamp(a.Rotasyon.MinHp, 0, 100) }; Koyu(nMinHp); nMinHp.ValueChanged += (_, _) => { a.Rotasyon.MinHp = (double)nMinHp.Value; Ayarlar.Kaydet(); };
+        var bOgren = Tema.Dugme("Becerileri oyundan öğren", () => { if (!m.BeceriOgren()) MessageBox.Show(this, "Başka bir öğrenme ya da kalibrasyon sürüyor.", "MiSABoT"); else MessageBox.Show(this, "Oyuna geçin; V sayfası açılıp beceriler okunacak. F9 ile iptal.", "Beceri öğren"); }, 0, DugmeTur.Birincil);
+        var kRot = Tema.Kartla("Rotasyon  ·  hedef varken üstten alta", Kutu(
+            Arac(Orta("Profil"), cbProfil, bOgren, Tema.Dugme("Yukarı", () => Tasi(-1), 80, DugmeTur.Hayalet), Tema.Dugme("Aşağı", () => Tasi(1), 80, DugmeTur.Hayalet), Orta("HP % altındaysa durdur"), nMinHp),
+            gRot, Not("Tuş: 1-9, 0, F1-F12, q, e, r, z, TAB, SPACE, ALT+1 gibi. Değişiklikler hemen kaydedilir.")));
+        var kBuff = Tema.Kartla("Bufflar", Kutu(Not("Mod: her_zaman · hedef_varken · uyari"), gBuff));
+        var kSur = Tema.Kartla("Sürekli tuşlar", Kutu(
+            Arac(Tema.Dugme("Seçili tuşun simgesini öğret", () => { if (gSur.CurrentRow?.DataBoundItem is SurekliTus x) { m.SlotOgret(x.Tus); MessageBox.Show(this, "Bot durmuşken fareyi alttaki simgenin ortasına götürün, F9'a basın.", "Simge öğret"); } }),
+                 Tema.Dugme("Burası köy (öğret)", () => { m.KoyOgret(); MessageBox.Show(this, "Köyün mini haritası kaydedildi. Köyün 2-3 farklı yerinde tekrarlayın.", "Köy"); }),
+                 Tema.Dugme("Alan merkezini öğret (F12)", m.AlanOgretBaslat)),
+            Not("Ne zaman: her_zaman · hedef_varken · hedef_yokken"), gSur));
+        Yigin(s, kRot, kBuff, kSur);
+        IzgaralariBagla();
     }
 
     void Tasi(int y)
@@ -104,10 +104,10 @@ public sealed partial class AnaForm
     void VerimlilikSayfa()
     {
         var s = new Sayfa("Verimlilik"); tabs.TabPages.Add(s);
-        var ust = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true };
-        ust.Controls.AddRange(new Control[] { Tema.Dugme("Hesapla", VerimYenile), Tema.Etiket("TP %/sa yalnız aynı seviyedeki oturumlar arasında karşılaştırılabilir. Oturum: en az 10 dk · yaratık: en az 20 dövüş.", Tema.FKucuk, Tema.Soluk) });
-        s.Controls.Add(gVerYr); s.Controls.Add(Tema.Etiket("YARATIKLAR", Tema.FBaslik, Tema.Soluk)); s.Controls[^1].Dock = DockStyle.Top;
-        s.Controls.Add(gVerOt); s.Controls.Add(Tema.Etiket("OTURUMLAR", Tema.FBaslik, Tema.Soluk)); s.Controls[^1].Dock = DockStyle.Top; s.Controls.Add(ust);
+        gVerOt.Height = 280; gVerYr.Height = 280;
+        var not = Tema.Etiket("TP %/sa yalnız aynı seviyedeki oturumlar arasında karşılaştırılabilir. Oturum: en az 10 dk · yaratık: en az 20 dövüş.", Tema.FKucuk, Tema.Soluk); not.Padding = new Padding(0, 8, 0, 0);
+        var ust = new FlowLayoutPanel { AutoSize = true, BackColor = Tema.Bg, Padding = new Padding(0, 0, 0, 12) }; ust.Controls.AddRange(new Control[] { Tema.Dugme("Yeniden hesapla", VerimYenile, 0, DugmeTur.Birincil), not });
+        Yigin(s, ust, Tema.Kartla("Oturumlar", gVerOt), Tema.Kartla("Yaratıklar", gVerYr));
         tabs.SelectedIndexChanged += (_, _) => { if (tabs.SelectedTab == s && gVerOt.DataSource == null) VerimYenile(); };
     }
     static System.Data.DataTable Tablo(string[] basliklar, IEnumerable<string[]> satirlar)
@@ -217,6 +217,9 @@ public sealed partial class AnaForm
     void AyarlarSayfa()
     {
         var s = new Sayfa("Ayarlar"); tabs.TabPages.Add(s);
+        TypeDescriptor.AddAttributes(typeof(bool), new TypeConverterAttribute(typeof(EvetHayir)));
+        foreach (var p in typeof(Ayar).GetProperties()) if (p.PropertyType.IsClass && p.PropertyType != typeof(string) && !typeof(System.Collections.IEnumerable).IsAssignableFrom(p.PropertyType))
+            TypeDescriptor.AddAttributes(p.PropertyType, new TypeConverterAttribute(typeof(Acilir)));
         var pg = new PropertyGrid { Dock = DockStyle.Fill, SelectedObject = Ayarlar.A, ToolbarVisible = false, HelpVisible = true, PropertySort = PropertySort.Categorized,
             ViewBackColor = Tema.Kart, ViewForeColor = Tema.Yazi, LineColor = Tema.Kart2, CategoryForeColor = Tema.Soluk, HelpBackColor = Tema.Kart, HelpForeColor = Tema.Yazi, CategorySplitterColor = Tema.Kart2 };
         pg.PropertyValueChanged += (_, _) => { Ayarlar.Kaydet(); D.Gozlem = a.GozlemModu; D.SeviyeElle = a.SeviyeElle; AnahtarlariYenile(); };

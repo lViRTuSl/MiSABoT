@@ -44,41 +44,41 @@ public class GeminiAyar { public bool Aktif { get; set; } public string Anahtar 
 
 public class Ayar
 {
-    [Category("Genel"), Description("Oyun penceresinin başlığında geçen yazı.")] public string PencereBasligi { get; set; } = "Misa Online";
-    [Category("Genel"), Description("İki beceri tuşu arasındaki en az süre (sn).")] public double TusAraligi { get; set; } = 1.0;
-    [Category("Genel")] public double RenkToleransi { get; set; } = 45;
-    [Category("Pot")] public PotAyar Hp { get; set; } = new();
-    [Category("Pot")] public PotAyar Mp { get; set; } = new() { Tus = "F4", Esik = 20 };
-    [Category("Pot"), Description("HP ve MP aynı anda gerekirse iki tuşa birlikte bas.")] public bool PotBirlikte { get; set; } = true;
-    [Browsable(false)] public List<Buff> Buffler { get; set; } = new();
-    [Browsable(false)] public Rotasyon Rotasyon { get; set; } = new();
-    [Browsable(false)] public List<SurekliTus> Surekli { get; set; } = new();
-    [Category("Savaş")] public OtoHedef Otohedef { get; set; } = new();
-    [Category("Okuma")] public OcrAyar Ocr { get; set; } = new();
-    [Category("Genel")] public bool OtoKalibrasyon { get; set; } = true;
-    [Category("Pot")] public bool PotAktif { get; set; } = true;
-    [Category("Savaş")] public bool BuffAktif { get; set; } = true;
-    [Category("Durdurma"), Description("Karakter ölünce botu durdur.")] public bool OlunceDurdur { get; set; } = true;
-    [Category("Durdurma"), Description("Köye düşünce: kapali / durdur / don (alana geri koş).")] public string KoyMod { get; set; } = "kapali";
-    [Category("Durdurma")] public double KoyEsik { get; set; } = 0.8;
-    [Category("Oyun yardımcısı"), Description("Oyunun Y otomatik avcısını yönet.")] public bool OyunYard { get; set; }
-    [Category("Oyun yardımcısı"), Description("oto: süre bitince devral; acik: hep açık tut.")] public string OyunYardMod { get; set; } = "oto";
-    [Category("Oyun yardımcısı")] public string OyunYardTus { get; set; } = "y";
-    [Category("Oyun yardımcısı")] public double OyunYardKontrolDk { get; set; } = 5;
-    [Category("Okuma")] public COkuma COkuma { get; set; } = new();
-    [Category("Genel"), Description("0 ise seviye ekrandan okunur.")] public int SeviyeElle { get; set; }
-    [Category("Genel"), Description("Tuşa basmaz, yalnız izler ve öğrenir.")] public bool GozlemModu { get; set; }
-    [Category("Ağ destek"), Description("Oyunun şifresiz UDP trafiğini yalnız dinler (Npcap gerekir): gecikme, kayıp, kopma, harita, sunucu mesajları. Paket göndermez.")] public bool AgDestek { get; set; } = true;
-    [Category("Ağ destek"), Description("Geliştirme için oyun trafiğini kayitlar/ag klasörüne yazar (en çok 200 MB, eskiler silinir). Bilgisayardan dışarı gönderilmez.")] public bool AgKayit { get; set; } = true;
-    [Category("Genel"), Description("Oyun arka plandayken (üstü başka pencereyle kapalıyken) de okur ve tuşları oyuna doğrudan iletir. Simge durumundaki oyun okunamaz.")] public bool ArkaPlan { get; set; } = true;
-    [Category("Arayüz")] public ArayuzAyar Arayuz { get; set; } = new();
-    [Category("Güncelleme")] public GuncellemeAyar Guncelleme { get; set; } = new();
-    [Category("Alan")] public AlanAyar Alan { get; set; } = new();
-    [Category("Arayüz")] public PanelAyar Panel { get; set; } = new();
-    [Browsable(false)] public Kalibrasyon Kalibrasyon { get; set; } = new();
-    [Browsable(false)] public UzakAyar Uzak { get; set; } = new();
-    [Browsable(false)] public GeminiAyar Gemini { get; set; } = new();
-    [Browsable(false)] public string Profil { get; set; } = "Kendi ayarım";
+    [Category("Genel"), Description("Oyun penceresinin başlığında geçen yazı.")] [DisplayName("Oyun pencere başlığı")] public string PencereBasligi { get; set; } = "Misa Online";
+    [Category("Genel"), Description("İki beceri tuşu arasındaki en az süre (sn).")] [DisplayName("Tuşlar arası süre (sn)")] public double TusAraligi { get; set; } = 1.0;
+    [Category("Genel")] [DisplayName("Renk toleransı")] public double RenkToleransi { get; set; } = 45;
+    [Category("Pot")] [DisplayName("HP pot")] public PotAyar Hp { get; set; } = new();
+    [Category("Pot")] [DisplayName("MP pot")] public PotAyar Mp { get; set; } = new() { Tus = "F4", Esik = 20 };
+    [Category("Pot"), Description("HP ve MP aynı anda gerekirse iki tuşa birlikte bas.")] [DisplayName("HP ve MP pot birlikte")] public bool PotBirlikte { get; set; } = true;
+    [Browsable(false)] [DisplayName("Bufflar")] public List<Buff> Buffler { get; set; } = new();
+    [Browsable(false)] [DisplayName("Rotasyon")] public Rotasyon Rotasyon { get; set; } = new();
+    [Browsable(false)] [DisplayName("Sürekli tuşlar")] public List<SurekliTus> Surekli { get; set; } = new();
+    [Category("Savaş")] [DisplayName("Otomatik hedef")] public OtoHedef Otohedef { get; set; } = new();
+    [Category("Okuma")] [DisplayName("Yazı okuma (OCR)")] public OcrAyar Ocr { get; set; } = new();
+    [Category("Genel")] [DisplayName("Barları kendiliğinden bul")] public bool OtoKalibrasyon { get; set; } = true;
+    [Category("Pot")] [DisplayName("Pot kullan")] public bool PotAktif { get; set; } = true;
+    [Category("Savaş")] [DisplayName("Bufflar açık")] public bool BuffAktif { get; set; } = true;
+    [Category("Durdurma"), Description("Karakter ölünce botu durdur.")] [DisplayName("Ölünce durdur")] public bool OlunceDurdur { get; set; } = true;
+    [Category("Durdurma"), Description("Köye düşünce: kapali / durdur / don (alana geri koş).")] [DisplayName("Köye düşünce")] public string KoyMod { get; set; } = "kapali";
+    [Category("Durdurma")] [DisplayName("Köy benzerlik eşiği")] public double KoyEsik { get; set; } = 0.8;
+    [Category("Oyun yardımcısı"), Description("Oyunun Y otomatik avcısını yönet.")] [DisplayName("Oyunun yardımcısı")] public bool OyunYard { get; set; }
+    [Category("Oyun yardımcısı"), Description("oto: süre bitince devral; acik: hep açık tut.")] [DisplayName("Oyun yardımcısı modu")] public string OyunYardMod { get; set; } = "oto";
+    [Category("Oyun yardımcısı")] [DisplayName("Oyun yardımcısı tuşu")] public string OyunYardTus { get; set; } = "y";
+    [Category("Oyun yardımcısı")] [DisplayName("Oyun yardımcısı kontrolü (dk)")] public double OyunYardKontrolDk { get; set; } = 5;
+    [Category("Okuma")] [DisplayName("Sayı okuma")] public COkuma COkuma { get; set; } = new();
+    [Category("Genel"), Description("0 ise seviye ekrandan okunur.")] [DisplayName("Seviye (elle)")] public int SeviyeElle { get; set; }
+    [Category("Genel"), Description("Tuşa basmaz, yalnız izler ve öğrenir.")] [DisplayName("Gözlem modu")] public bool GozlemModu { get; set; }
+    [Category("Ağ destek"), Description("Oyunun şifresiz UDP trafiğini yalnız dinler (Npcap gerekir): gecikme, kayıp, kopma, harita, sunucu mesajları. Paket göndermez.")] [DisplayName("Paket okuyan destek")] public bool AgDestek { get; set; } = true;
+    [Category("Ağ destek"), Description("Geliştirme için oyun trafiğini kayitlar/ag klasörüne yazar (en çok 200 MB, eskiler silinir). Bilgisayardan dışarı gönderilmez.")] [DisplayName("Trafiği kaydet (geliştirme)")] public bool AgKayit { get; set; } = true;
+    [Category("Genel"), Description("Oyun arka plandayken (üstü başka pencereyle kapalıyken) de okur ve tuşları oyuna doğrudan iletir. Simge durumundaki oyun okunamaz.")] [DisplayName("Arka planda çalış")] public bool ArkaPlan { get; set; } = true;
+    [Category("Arayüz")] [DisplayName("Arayüz")] public ArayuzAyar Arayuz { get; set; } = new();
+    [Category("Güncelleme")] [DisplayName("Güncelleme")] public GuncellemeAyar Guncelleme { get; set; } = new();
+    [Category("Alan")] [DisplayName("Alan sınırı")] public AlanAyar Alan { get; set; } = new();
+    [Category("Arayüz")] [DisplayName("Oyun üstü panel")] public PanelAyar Panel { get; set; } = new();
+    [Browsable(false)] [DisplayName("Kalibrasyon")] public Kalibrasyon Kalibrasyon { get; set; } = new();
+    [Browsable(false)] [DisplayName("Telefon (ntfy)")] public UzakAyar Uzak { get; set; } = new();
+    [Browsable(false)] [DisplayName("Gemini")] public GeminiAyar Gemini { get; set; } = new();
+    [Browsable(false)] [DisplayName("Beceri profili")] public string Profil { get; set; } = "Kendi ayarım";
     [Browsable(false)] public Dictionary<string, Rotasyon> Profiller { get; set; } = new();
 
     public static Ayar Varsayilan()

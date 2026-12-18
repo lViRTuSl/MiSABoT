@@ -67,6 +67,8 @@ public sealed partial class AnaForm : Form
         deger.AutoSize = false; deger.Dock = DockStyle.Fill; deger.TextAlign = ContentAlignment.MiddleRight; deger.Margin = Padding.Empty;
         t.Controls.Add(l, 0, 0); t.Controls.Add(c, 1, 0); t.Controls.Add(deger, 2, 0); return t;
     }
+    /// <summary>Sayı kutusunu ve içindeki yazı kutusunu koyu yapar.</summary>
+    static void Koyu(NumericUpDown n) { n.BorderStyle = BorderStyle.FixedSingle; foreach (Control c in new Control[] { n }.Concat(n.Controls.Cast<Control>())) { c.BackColor = Tema.Kart2; c.ForeColor = Tema.Yazi; } }
     static Label Bosluk(int h) => new() { Height = h, BackColor = Color.Transparent };
 
     void AnaSayfa()
@@ -132,11 +134,12 @@ public sealed partial class AnaForm : Form
         cbKoy = Sec(KOY, a.KoyMod, v => m.Komut("koymod " + v, false));
         cbOy = Sec(OYY, a.OyunYard ? a.OyunYardMod : "kapali", v => m.Komut("oyuny " + v, false));
         nUzak = new NumericUpDown { Width = 80, Maximum = 200, DecimalPlaces = 0, Value = (decimal)Uyum.Clamp(a.Otohedef.MaxMesafe, 0, 200), Dock = DockStyle.Right };
+        Koyu(nUzak);
         nUzak.ValueChanged += (_, _) => { a.Otohedef.MaxMesafe = (double)nUzak.Value; Ayarlar.Kaydet(); };
-        var uz = new Panel { Height = 32, BackColor = Tema.Kart }; var lu = new Label { Text = "En uzak hedef (m, 0 = sınırsız)", Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft }; uz.Controls.Add(lu); uz.Controls.Add(nUzak);
+        var uz = new Panel { Height = 32, BackColor = Tema.Kart }; var lu = new Label { Text = "En uzak hedef, metre (0 sınırsız)", AutoEllipsis = true, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft }; uz.Controls.Add(lu); uz.Controls.Add(nUzak);
         chPanel = new Anahtar { Text = "Oyun üstü panel", Checked = a.Panel.Aktif, BackColor = Tema.Kart }; chPanel.Click += (_, _) => { a.Panel.Aktif = chPanel.Checked; Ayarlar.Kaydet(); PanelDegis(); };
         Label Alt(string t) => Tema.Etiket(t, Tema.FKucuk, Tema.Soluk);
-        var kDav = Tema.Kartla("Davranış", Kutu(Alt("Portal"), cbPortal, Alt("Köye düşünce"), cbKoy, Alt("Oyunun yardımcısı"), cbOy, Bosluk(4), uz, chPanel));
+        var kDav = Tema.Kartla("Davranış", Kutu(Alt("Portal"), cbPortal, Bosluk(10), Alt("Köye düşünce"), cbKoy, Bosluk(10), Alt("Oyunun yardımcısı"), cbOy, Bosluk(12), uz, chPanel));
 
         // Araçlar: iki sütunlu düğmeler
         var ar = new TableLayoutPanel { ColumnCount = 2, RowCount = 3, AutoSize = true, BackColor = Tema.Kart };
@@ -237,8 +240,8 @@ public sealed partial class AnaForm : Form
         try
         {
             var renk = D.Gozlem ? Tema.Sari : D.Donus ? Tema.Mavi : D.Acik ? Tema.Yesil : Tema.Soluk;
-            lDurum.Text = D.Gozlem ? "● Gözlemde" : D.Donus ? "● Merkeze dönüyor" : D.Acik ? (D.Onde ? "● Çalışıyor" : "● Arka planda çalışıyor") : "● Durdu"; lDurum.ForeColor = renk;
-            lMesaj.Text = D.Mesaj.Length > 100 ? D.Mesaj[..100] : D.Mesaj;
+            lDurum.Text = D.Gozlem ? "● Gözlemde" : D.Donus ? "● Merkeze dönüyor" : D.Acik ? "● Çalışıyor" : "● Durdu"; lDurum.ForeColor = renk;
+            var ms = (D.Acik && !D.Onde && D.Oyunda ? "Oyun arka planda, pencereden okunuyor  ·  " : "") + D.Mesaj; lMesaj.Text = ms.Length > 110 ? ms[..110] : ms;
             cHp.Deger = D.Hp; cMp.Deger = D.Mp; cTp.Deger = D.Tp ?? 0;
             lHp.Text = $"{D.HpSayi}  ·  %{D.Hp:0}"; lMp.Text = $"{D.MpSayi}  ·  %{D.Mp:0}";
             var hiz = HudTpHiz(); lTp.Text = $"Sv {D.Seviye?.ToString() ?? "-"}  ·  %{(D.Tp is double tp ? tp.ToString("0.00") : "-")}" + (hiz is double h ? $"  ·  {h:0.00}/dk" : "");
