@@ -31,7 +31,7 @@ public sealed partial class AnaForm
     {
         var s = new Sayfa("Beceriler"); tabs.TabPages.Add(s);
         foreach (var g in new[] { gRot, gBuff, gSur }) { g.AllowUserToAddRows = true; g.DataError += (_, e) => e.ThrowException = false; g.CellEndEdit += (_, _) => Ayarlar.Kaydet(); g.UserDeletedRow += (_, _) => Ayarlar.Kaydet(); }
-        gRot.Height = 250; gBuff.Height = 190; gSur.Height = 190;
+        Tema.Uzat(gRot, 420); Tema.Uzat(gBuff, 300); Tema.Uzat(gSur, 300);
         FlowLayoutPanel Arac(params Control[] c) { var f = new FlowLayoutPanel { AutoSize = true, WrapContents = true, BackColor = Tema.Kart, Padding = new Padding(0, 0, 0, 8) }; foreach (var x in c) { x.Margin = new Padding(0, 2, 8, 2); f.Controls.Add(x); } return f; }
         Label Not(string t) => new Label { AutoSize = true, Font = Tema.FKucuk, ForeColor = Tema.Soluk, BackColor = Tema.Kart, Padding = new Padding(0, 2, 0, 8) , Text = t };
         Label Orta(string t) { var l = Tema.Etiket(t); l.Padding = new Padding(0, 6, 0, 0); return l; }
@@ -195,7 +195,7 @@ public sealed partial class AnaForm
                 u.Konu = "misabot-" + Uyum.RastHex(8); Ayarlar.Kaydet(); tKonu.Text = u.Konu; tKomut.Text = Uzak.KomutKonu;
             })));
         f.Controls.Add(Tema.Etiket("Konu adını bilen herkes bildirimleri görebilir ve komut gönderebilir: kimseyle paylaşmayın.", Tema.FKucuk, Tema.Sari));
-        f.Controls.Add(Tema.Etiket(Motor.YARDIM, Tema.FKucuk, Tema.Soluk)); Tema.Sar((Label)f.Controls[^1], f, 10);
+        f.Controls.Add(Tema.Etiket(Motor.YARDIM, Tema.FKucuk, Tema.Soluk));
 
         f.Controls.Add(Tema.Etiket(" ")); f.Controls.Add(Tema.Etiket("GEMINI (İSTEĞE BAĞLI)", Tema.FBaslik, Tema.Soluk));
         var g = a.Gemini;
@@ -205,7 +205,7 @@ public sealed partial class AnaForm
         f.Controls.Add(chG); f.Controls.Add(Satir2("API anahtarı", tAn, Tema.Dugme("Göster", () => tAn.UseSystemPasswordChar = !tAn.UseSystemPasswordChar))); f.Controls.Add(Satir2("Model", tMo));
         f.Controls.Add(Satir2("", Tema.Dugme("Dene", () => { g.Anahtar = tAn.Text.Trim(); g.Model = tMo.Text.Trim(); Ayarlar.Kaydet(); Arka(() => Gemini.Sor("Tek kelimeyle cevap ver: merhaba") ?? "Cevap yok: anahtarı ve modeli kontrol edin."); })));
         f.Controls.Add(Tema.Etiket("Anahtar yalnız bu bilgisayardaki ayar dosyasında durur; raporlara ve rapor paketine yazılmaz. Anahtarı sohbete yazmayın.", Tema.FKucuk, Tema.Soluk));
-        s.Controls.Add(f);
+        foreach (var x in f.Controls.OfType<Label>().ToList()) Tema.Sar(x, f); s.Controls.Add(f);
     }
     static FlowLayoutPanel Satir2(string ad, params Control[] c)
     {

@@ -62,14 +62,14 @@ public sealed partial class AnaForm : Form
     /// <summary>Etiket · çubuk · değer satırı.</summary>
     static TableLayoutPanel CubukSatir(string ad, Cubuk c, Label deger)
     {
-        var t = new TableLayoutPanel { ColumnCount = 3, RowCount = 1, Height = 30, BackColor = Tema.Kart, Margin = Padding.Empty };
+        var t = new TableLayoutPanel { ColumnCount = 3, RowCount = 1, Height = 30, BackColor = Tema.Kart, Margin = Padding.Empty }; t.RowStyles.Add(new RowStyle(SizeType.Absolute, 30));
         t.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 44)); t.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100)); t.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 170));
         var l = Tema.Etiket(ad, Tema.FKalin, Tema.Soluk); l.Anchor = AnchorStyles.Left; c.Anchor = AnchorStyles.Left | AnchorStyles.Right; c.Margin = new Padding(0, 0, 14, 0);
         deger.AutoSize = false; deger.Dock = DockStyle.Fill; deger.TextAlign = ContentAlignment.MiddleRight; deger.Margin = Padding.Empty;
         t.Controls.Add(l, 0, 0); t.Controls.Add(c, 1, 0); t.Controls.Add(deger, 2, 0); return t;
     }
     /// <summary>Sayı kutusunu ve içindeki yazı kutusunu koyu yapar.</summary>
-    static void Koyu(NumericUpDown n) { n.BorderStyle = BorderStyle.FixedSingle; foreach (Control c in new Control[] { n }.Concat(n.Controls.Cast<Control>())) { c.BackColor = Tema.Kart2; c.ForeColor = Tema.Yazi; } }
+    static void Koyu(NumericUpDown n) { n.BorderStyle = BorderStyle.None; foreach (Control c in new Control[] { n }.Concat(n.Controls.Cast<Control>())) { c.BackColor = Tema.Kart2; c.ForeColor = Tema.Yazi; } }
     static Label Bosluk(int h) => new() { Height = h, BackColor = Color.Transparent };
 
     void AnaSayfa()
@@ -142,10 +142,10 @@ public sealed partial class AnaForm : Form
         nUzak = new NumericUpDown { Width = 80, Maximum = 200, DecimalPlaces = 0, Value = (decimal)Uyum.Clamp(a.Otohedef.MaxMesafe, 0, 200), Dock = DockStyle.Right };
         Koyu(nUzak);
         nUzak.ValueChanged += (_, _) => { a.Otohedef.MaxMesafe = (double)nUzak.Value; Ayarlar.Kaydet(); };
-        var uz = new Panel { Height = 32, BackColor = Tema.Kart }; var lu = new Label { Text = "En uzak hedef, metre (0 sınırsız)", AutoEllipsis = true, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft }; uz.Controls.Add(lu); uz.Controls.Add(nUzak);
+        var uz = new Panel { Height = 32, BackColor = Tema.Kart }; var lu = new Label { Text = "En uzak hedef, metre", AutoEllipsis = true, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft }; uz.Controls.Add(lu); uz.Controls.Add(nUzak);
         chPanel = new Anahtar { Text = "Oyun üstü panel", Checked = a.Panel.Aktif, BackColor = Tema.Kart }; chPanel.Click += (_, _) => { a.Panel.Aktif = chPanel.Checked; Ayarlar.Kaydet(); PanelDegis(); };
         Label Alt(string t) => Tema.Etiket(t, Tema.FKucuk, Tema.Soluk);
-        var kDav = Tema.Kartla("Davranış", Kutu(Alt("Portal"), cbPortal, Bosluk(10), Alt("Köye düşünce"), cbKoy, Bosluk(10), Alt("Oyunun yardımcısı"), cbOy, Bosluk(12), uz, chPanel));
+        var kDav = Tema.Kartla("Davranış", Kutu(Alt("Portal"), cbPortal, Bosluk(10), Alt("Köye düşünce"), cbKoy, Bosluk(10), Alt("Oyunun yardımcısı"), cbOy, Bosluk(12), uz, Alt("0: sınırsız"), Bosluk(6), chPanel));
 
         // Araçlar: iki sütunlu düğmeler
         var ar = new TableLayoutPanel { ColumnCount = 2, RowCount = 3, AutoSize = true, BackColor = Tema.Kart };

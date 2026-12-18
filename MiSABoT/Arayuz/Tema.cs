@@ -33,15 +33,22 @@ static class Tema
     /// <summary>Etiketi kabın genişliğine göre satıra kaydırır (sabit genişlik yerine).</summary>
     public static T Sar<T>(T l, Control kap, int pay = 0) where T : Label
     {
-        l.AutoSize = true; void Ayar() => l.MaximumSize = new Size(Math.Max(40, kap.ClientSize.Width - kap.Padding.Horizontal - l.Margin.Horizontal - S(pay)), 0);
+        l.AutoSize = true; void Ayar() => l.MaximumSize = new Size(Math.Max(40, kap.ClientSize.Width - kap.Padding.Horizontal - l.Margin.Horizontal - S(pay) - (kap is ScrollableControl { AutoScroll: true } ? SystemInformation.VerticalScrollBarWidth : 0)), 0);
         kap.Resize += (_, _) => Ayar(); Ayar(); return l;
+    }
+    /// <summary>Izgara yüksekliği satır sayısına göre (en çok enCok): az satırda boşluk ve kaydırma çubuğu olmaz.</summary>
+    public static void Uzat(DataGridView g, int enCok)
+    {
+        g.Tag = "uzat"; enCok = S(enCok);
+        void H() { int h = g.ColumnHeadersHeight + 2; foreach (DataGridViewRow r in g.Rows) if (r.Visible) h += r.Height; g.Height = Math.Min(enCok, Math.Max(h, g.ColumnHeadersHeight + g.RowTemplate.Height + 2)); }
+        g.RowsAdded += (_, _) => H(); g.RowsRemoved += (_, _) => H(); g.DataBindingComplete += (_, _) => H(); g.ColumnHeadersHeightChanged += (_, _) => H(); g.RowHeightChanged += (_, _) => H(); H();
     }
     static Padding P(Padding p) => new(S(p.Left), S(p.Top), S(p.Right), S(p.Bottom));
     static Size Z(Size z) => new(S(z.Width), S(z.Height));
     static void Ol(Control c)
     {
         if (c is not Form && c.Parent is not (FlowLayoutPanel or TableLayoutPanel) && c.Dock == DockStyle.None) c.Location = new Point(S(c.Left), S(c.Top));
-        c.Size = Z(c.Size);
+        c.Size = c.Tag as string == "uzat" ? new Size(S(c.Width), c.Height) : Z(c.Size);
         c.MinimumSize = Z(c.MinimumSize); c.MaximumSize = Z(c.MaximumSize); c.Margin = P(c.Margin); if (c is not Arayuz.Kart) c.Padding = P(c.Padding);
         if (c is TableLayoutPanel t)
         {
@@ -78,7 +85,12 @@ static class Tema
         if (c.Font == Control.DefaultFont) c.Font = F;
         if (c is TextBox t) t.BorderStyle = BorderStyle.FixedSingle;
         if (c is ComboBox cb) cb.FlatStyle = FlatStyle.Flat;
-        if (c is NumericUpDown n) n.BorderStyle = BorderStyle.FixedSingle;
+        if (c is NumericUpDown n) n.BorderStyle = BorderStyle.None;
+        if (c is ComboBox or ScrollBar or ListBox or RichTextBox or TextBox { Multiline: true } or UpDownBase or DataGridView or PropertyGrid || c is ScrollableControl { AutoScroll: true } || c.GetType().Name is "UpDownButtons" or "PropertyGridView")
+        {
+            var ad = c is ComboBox ? "DarkMode_CFD" : "DarkMode_Explorer"; void K() { try { SetWindowTheme(c.Handle, ad, null); } catch { } }
+            if (c.IsHandleCreated) K(); else c.HandleCreated += (_, _) => K();
+        }
         if (c is DataGridView g) Izgara(g);
         if (c is PropertyGrid pg)
         {

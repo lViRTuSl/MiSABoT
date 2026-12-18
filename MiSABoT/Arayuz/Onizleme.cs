@@ -15,10 +15,15 @@ public partial class AnaForm
         D.Hwnd = (IntPtr)1; D.Oyunda = true; D.EkranAcik = true; D.Rect = new Dikdortgen(0, 0, 1920, 1080); D.Acik = true;
         D.Hp = 82; D.Mp = 64; D.HpSayi = "7.410 / 9.025"; D.MpSayi = "866 / 1.354"; D.Seviye = 47; D.Tp = 38.42;
         D.Hedef = true; D.HedefAd = "Kulboynuz Savaşçısı"; D.HedefSv = 46; D.HedefTur = "normal"; D.HedefHp = 63; D.HedefHpSayi = (12600, 20000);
-        D.Oldurme = 37; D.TpKazanc = 4.6; D.PotSay["hp"] = 12; D.PotSay["mp"] = 5;
+        D.Oldurme = 37; D.TpKazanc = 4.6; D.AracSn = 5400; D.PotSay["hp"] = 12; D.PotSay["mp"] = 5;
         Application.EnableVisualStyles(); Application.SetCompatibleTextRenderingDefault(false);
         var f = new AnaForm(new Motor(), new Program.DevamBilgi(false, false, 0)) { StartPosition = FormStartPosition.Manual, Location = new Point(0, 0), MaximumSize = new Size(8000, 8000) };
         f.zaman.Stop();
+        if (olcek == 1f)
+        {   // Gerçek pencere görünümü (çerçeveyle), ekrana sığan boyutta
+            f.Size = new Size(1000, 680); f.Show(); f.Guncelle(); for (int n = 0; n < 8; n++) { Application.DoEvents(); Thread.Sleep(40); }
+            using var b = new Bitmap(f.Width, f.Height); f.DrawToBitmap(b, new Rectangle(0, 0, f.Width, f.Height)); b.Save(Path.Combine(klasor, "ekran-genel.png"), ImageFormat.Png); f.Hide();
+        }
         // Form ekrandan büyük olamaz (Windows sınırı); içeriği pencere istemci alanı boyutunda bir panele taşıyıp öyle çiziyoruz.
         var kap = new Panel { BackColor = Tema.Bg, Font = f.Font, ForeColor = f.ForeColor }; while (f.Controls.Count > 0) kap.Controls.Add(f.Controls[0]); kap.CreateControl();
         var rapor = new List<string>(); int yuzde = (int)Math.Round(olcek * 100);
