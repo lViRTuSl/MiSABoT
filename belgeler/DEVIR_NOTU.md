@@ -13,7 +13,7 @@ Sonraki Claude oturumu için. Başka bir oturum da bu depoya yazabilir: yazmadan
   - Oyun süreçleri: adı `misa` ile başlayan (misabot/misayardimci/misakayit hariç) + başlığında "Misa Online" geçen pencerenin süreci.
   - Bağlantılar `GetExtendedTcpTable/UdpTable` ile PID'den; tüm IPv4 bağdaştırıcılar dinlenir, paketler 1,5 sn bekletilip yalnız oyun bağlantılarına ait olanlar yazılır (yeni bağlantının ilk paketleri kaybolmasın diye).
   - Çıktı `kayitlar/<tarih>/`: `oyun.pcap` (LINKTYPE_RAW, IP'den başlar), `etiketler.csv`, `baglantilar.txt`, `rapor.txt`; hepsi Masaüstüne zip. Kullanıcı zip'i sohbete sürükler (yükleme için token gerekmesin diye).
-  - Etiketler Ctrl+Alt+1..9 (RegisterHotKey), pencerede rakamlar; 0 bitirir. 6 = sohbete "misatest" yazıldı (bilinen metin testi). Azami 60 dk.
+  - v0.2: etiket gerekmez (isteğe bağlı Ctrl+Alt+1..9 kaldı). Saniyede 1 oyun karesi `kareler/<unix_ms>.jpg` (960 px, yalnız oyun penceresi öndeyken, iç alan); paketlerde 0-7 bit kaymalı Unreal adları (`Msg_`, `PL_`, `IA_`…) canlı yazılır, `olaylar.csv`. 10 dk sonra kendiliğinden biter, Enter istemez. Trim kapalı (System.Drawing).
   - Ön analiz `Analiz.cs`: yön başına entropi, yazdırılabilir oran, uzunluk alanı tespiti, ilk bayt/boyut dağılımı, okunabilir metinler, misatest araması, etiket pencerelerinde aday boyut imzaları.
 - Derleme: `.github/workflows/kayit.yml` (windows-latest, `dotnet publish`), main'e her itmede csproj `<Version>` için `kayit-vX` release yoksa açar (etiket itme proxy'de kapalı).
 

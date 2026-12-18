@@ -52,7 +52,7 @@ static class Program
         "Işınlandı / harita değişti", "Sohbete misatest yazdı", "Karakter öldü / dirildi", "Boşta duruyorum", "Diğer" };
     static readonly string[] HARIC = { "misabot", "misayardimci", "misakayit", "chrome", "msedge", "firefox", "opera", "brave",
         "discord", "python", "explorer", "code", "obs", "steam" };
-    const long GECIKME = 1_500_000, AZAMI_SURE_SN = 3600;
+    const long GECIKME = 1_500_000, AZAMI_SURE_SN = 600;
 
     static volatile bool durdu;
     static readonly object kilit = new();
@@ -67,7 +67,9 @@ static class Program
     static long baslaUs;
     static uint kisayolTid;
     static string klasor;
-    static StreamWriter etiketYaz;
+    static StreamWriter etiketYaz, olayYaz;
+    static readonly Dictionary<string, (int Adet, long Ilk, bool Giden)> adlar = new();
+    static int kare, kareAtla;
 
     static long SimdiUs() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() * 1000;
     static string Sure(long us) { var s = Math.Max(0, (us - baslaUs) / 1_000_000); return $"{s / 60:00}:{s % 60:00}"; }
@@ -85,7 +87,7 @@ static class Program
         Console.OutputEncoding = Encoding.UTF8;
         Console.Title = "MisaKayit - ag kaydi";
         Console.CancelKeyPress += (s, e) => { e.Cancel = true; durdu = true; };
-        Yaz("MisaKayit v0.1 — oyun trafiğini yalnız DİNLER (paket göndermez, oyuna dokunmaz).\n");
+        Yaz("MisaKayit v0.2 — oyun trafiğini yalnız DİNLER (paket göndermez, oyuna dokunmaz).\n");
         try { return Calis(); }
         catch (Exception e) { Yaz("\nHATA: " + e.Message + "\nKapatmak için Enter."); Console.ReadLine(); return 1; }
     }
@@ -104,13 +106,15 @@ static class Program
         N.SetDllDirectory(npDir);
 
         while ((pidler = OyunPidleri()).Count == 0) { Yaz("Misa Online bekleniyor... (oyunu aç)"); Thread.Sleep(3000); }
-        Yaz("Oyun bulundu. Karakterle oyuna GİRDİKTEN sonra Enter'a bas (giriş ekranı kaydedilmesin).");
-        Console.ReadLine();
+        Yaz("Oyun bulundu, kayıt başlıyor. Normal oyna; 10 dakika sonra kendiliğinden biter.");
 
         klasor = Path.Combine(AppContext.BaseDirectory, "kayitlar", DateTime.Now.ToString("yyyyMMdd_HHmm"));
         Directory.CreateDirectory(klasor);
         etiketYaz = new StreamWriter(Path.Combine(klasor, "etiketler.csv"), false, new UTF8Encoding(true)) { AutoFlush = true };
         etiketYaz.WriteLine("zaman_us;sure;no;etiket");
+        olayYaz = new StreamWriter(Path.Combine(klasor, "olaylar.csv"), false, new UTF8Encoding(true)) { AutoFlush = true };
+        olayYaz.WriteLine("zaman_us;sure;yon;ad");
+        Directory.CreateDirectory(Path.Combine(klasor, "kareler"));
 
         var aygitlar = Aygitlar();
         if (aygitlar.Count == 0) throw new Exception("Ağ bağdaştırıcısı bulunamadı (Npcap). Bilgisayarı yeniden başlatıp tekrar dene.");
@@ -123,11 +127,11 @@ static class Program
         dinleyiciler.ForEach(t => t.Start());
         var karar = new Thread(() => Karar(yazici)) { IsBackground = true }; karar.Start();
         var kisa = new Thread(Kisayollar) { IsBackground = true }; kisa.Start();
+        var ekran = new Thread(Kareler) { IsBackground = true }; ekran.Start();
 
-        Yaz("\nKAYIT BAŞLADI. Oyunda bir şey yaptığın AN etiket koy (oyundayken Ctrl+Alt+rakam, bu pencerede sadece rakam):");
-        for (int i = 1; i < ETIKET.Length; i++) Yaz($"  Ctrl+Alt+{i}  {ETIKET[i]}");
-        Yaz("  Ctrl+Alt+0  Kaydı bitir   (ya da bu pencerede 0 / Ctrl+C)");
-        Yaz("İpucu: 6 için sohbete tam olarak misatest yazıp gönder, sonra 6'ya bas. 8'e basıp 20-30 sn hiçbir şey yapma.\n");
+        Yaz("\nKAYIT BAŞLADI. Etiket gerekmez: trafik + saniyede 1 oyun karesi birlikte kaydediliyor.");
+        Yaz("Işınlan, saldır, öldür, eşya topla, iksir iç... ne yaparsan. Erken bitirmek için Ctrl+Alt+0.");
+        Yaz("Oyun penceresi önde olmalı (pencereli ya da kenarlıksız tam ekran). Aşağıda pakette görülen yeni oyun adları canlı yazılır.\n");
 
         long sonDurum = SimdiUs();
         while (!durdu)
@@ -142,17 +146,20 @@ static class Program
             if (t - sonDurum > 30_000_000)
             {
                 sonDurum = t; int n; lock (kayit) n = kayit.Count;
-                Yaz($"[{Sure(t)}] oyun paketi: {n} · bağlantı: {tcpSet.Count + udpPort.Count} · etiket: {etiketler.Count}");
+                Yaz($"[{Sure(t)}] oyun paketi: {n} · ekran karesi: {kare} · tanınan ad: {adlar.Count} · kalan {Math.Max(0, AZAMI_SURE_SN - (t - baslaUs) / 1_000_000) / 60} dk");
             }
-            if ((t - baslaUs) / 1_000_000 > AZAMI_SURE_SN) { Yaz("60 dakika doldu, kayıt bitiriliyor."); durdu = true; }
+            if ((t - baslaUs) / 1_000_000 > AZAMI_SURE_SN) { Yaz("Süre doldu, kayıt bitiriliyor."); durdu = true; }
         }
 
         Yaz("\nKayıt bitiriliyor...");
         if (kisayolTid != 0) N.PostThreadMessage(kisayolTid, 0x0012, IntPtr.Zero, IntPtr.Zero);
-        karar.Join(5000);
-        yazici.Dispose(); etiketYaz.Dispose();
+        karar.Join(5000); ekran.Join(3000);
+        yazici.Dispose(); etiketYaz.Dispose(); olayYaz.Dispose();
         File.WriteAllLines(Path.Combine(klasor, "baglantilar.txt"), baglantiLog);
         string rapor = Analiz.Yap(kayit, etiketler, ETIKET, Sure);
+        var ad = new StringBuilder($"\n=== Paketlerde görülen oyun adları ({adlar.Count}) · ekran karesi {kare} ===\n");
+        foreach (var kv in adlar.OrderBy(k => k.Value.Ilk).Take(300)) ad.AppendLine($"[{Sure(kv.Value.Ilk)}] {(kv.Value.Giden ? "→" : "←")} {kv.Key} ×{kv.Value.Adet}");
+        rapor += ad.ToString();
         File.WriteAllText(Path.Combine(klasor, "rapor.txt"), rapor, new UTF8Encoding(true));
         Yaz("\n" + rapor);
 
@@ -185,6 +192,37 @@ static class Program
         if (ok < 10) Yaz("! Bazı Ctrl+Alt kısayolları alınamadı (başka program kullanıyor). Bu pencerede rakam tuşları çalışır.");
         while (N.GetMessage(out var m, IntPtr.Zero, 0, 0) > 0)
             if (m.message == 0x0312) { int i = (int)m.wParam - 100; if (i >= 0 && i <= 9) Etiket(i); }
+    }
+
+    static void AdTara(Paket p)
+    {
+        foreach (var a in Adlar.Bul(p.Ip, p.YukOff, p.YukLen))
+        {
+            try { olayYaz.WriteLine($"{p.Us};{Sure(p.Us)};{(p.Giden ? ">" : "<")};{a}"); } catch { }
+            if (adlar.TryGetValue(a, out var v)) { adlar[a] = (v.Adet + 1, v.Ilk, v.Giden); continue; }
+            adlar[a] = (1, p.Us, p.Giden);
+            Yaz($"[{Sure(p.Us)}] {(p.Giden ? "→" : "←")} {a}");
+        }
+    }
+
+    static void Kareler()
+    {
+        var dir = Path.Combine(klasor, "kareler");
+        while (!durdu)
+        {
+            long t = SimdiUs();
+            try
+            {
+                var h = Ekran.Pencere(pidler);
+                int r = Ekran.Kaydet(h, Path.Combine(dir, $"{t / 1000}.jpg"), 960, 55);
+                if (r == 0) kare++;
+                else if (r == 2 && !Ekran.SiyahUyarildi) { Ekran.SiyahUyarildi = true; Yaz("! Ekran karesi siyah geliyor: oyunu 'Kenarlıksız pencere' ya da 'Pencereli' moda al."); }
+                else kareAtla++;
+            }
+            catch (Exception e) { if (kareAtla++ == 0) Yaz("! Ekran karesi alınamadı: " + e.Message); }
+            long bekle = 1000 - (SimdiUs() - t) / 1000;
+            if (bekle > 0) Thread.Sleep((int)bekle);
+        }
     }
 
     static bool Haric(string n) => HARIC.Any(n.Contains);
@@ -367,6 +405,7 @@ static class Program
                 if (!Oyunun(p)) continue;
                 yazici.Yaz(p);
                 lock (kayit) kayit.Add(p);
+                if (p.Pr == 17 && p.YukLen > 8) AdTara(p);
             }
             if (t - sonFlush > 1_000_000) { sonFlush = t; yazici.Flush(); }
             if (son) { Thread.Sleep(300); while (bekleyen.TryDequeue(out var p)) if (Oyunun(p)) { yazici.Yaz(p); lock (kayit) kayit.Add(p); } return; }
