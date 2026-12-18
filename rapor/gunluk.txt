@@ -1,4 +1,3 @@
-2026-12-18 18:59:55 🔊 Haritayı aç ve kendi yerine sağ tıkla.
 2026-12-18 19:00:00 Bar genişliği sayılarla doğrulandı
 2026-12-18 19:00:00 🔊 Şimdi otomatik koş düğmesine tıkla.
 2026-12-18 19:00:03 Alan öğrenildi; alan takibi açık
@@ -297,4 +296,5 @@
 2026-12-18 20:24:30 Bar genişliği sayılarla doğrulandı
 2026-12-18 20:24:36 Bar genişliği sayılarla doğrulandı
 2026-12-18 20:24:43 Bar genişliği sayılarla doğrulandı
+2026-12-18 20:28:06 Bar genişliği sayılarla doğrulandı
 
